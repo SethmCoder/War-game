@@ -17,6 +17,8 @@ bool FBlackTideRoundTrip::RunTest(const FString& Parameters)
     Save->CompletedObjectives.Add("BT.Bypass");
     Save->CompletedObjectives.Add("BT.Base");
     Save->CompletedObjectives.Add("BT.Descent");
+    Save->CompletedObjectives.Add("BT.Research");
+    Save->CompletedObjectives.Add("BT.Dispatch");
     Save->CompletedObjectives.Add("BT.Vault");
     Save->CompletedObjectives.Add("BT.Wild.-16.0");
     Save->DiscoveredLocations.Add("F-4 Vault");

@@ -9,9 +9,13 @@ Follow START-HERE.txt to build. The map uses the engine Entry world. The game mo
 Start a new operation for the forest insertion. Earlier standalone saves retain their original positions and objectives. Back up old slots first if needed, as starting a new operation writes the checkpoint slot.
 
 1. **Find Saltwater.** The truck leaves the squad in a clearing 1.35 km west of the compound. Follow the track or explore the five-mile radius. M shows the road and nearby supply sites. Deer flee and boars can charge. One carbine hit stops either. Enter the west opening to end the search.
-2. **Recover the critical documents.** Check the perimeter feed, retrieve the pass, use the reader and inspect the trial console. Defeat four surface guards. Use E on the east lift panel. Clear three guards on F-4, use the vault reader and take the dossier. Return via the west lift and withdraw to the marked compound pad. Refill at the F-4 lobby or the compound pad.
+2. **Recover the critical documents.** Check the perimeter feed, retrieve the pass, use the reader and inspect the trial console. Defeat four surface guards. Use E on the east lift panel. Clear three guards on F-4 and read the dispatch log. Match the arrivals against the surface lab register to solve the vault keypad and take the dossier. Return via the west lift and withdraw to the marked compound pad. Refill at the F-4 lobby or the compound pad.
 
 The forest loads a moving five-by-five grid of 64 m sections. The terrain is procedural. Individual discoveries and defeated animals persist, while animal movement resets when a section unloads. The truck departure is scripted. The lift transfers the squad between two physical floors with a timed floor display. There are no intermediate stops. Wildlife uses temporary procedural shapes. Squad members use formation offsets and can clip scenery.
+
+## Vault access
+
+J shows recovered records during the investigation. Both records appear at the keypad. Use the number row, numeric keypad or mouse. Backspace removes a digit, Enter submits, and Esc exits. The clues and unlocked door persist through saves. Partial entries reset on exit. An incorrect code clears the digits without locking the player out.
 
 ## Field controls
 

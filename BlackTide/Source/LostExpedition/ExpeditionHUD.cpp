@@ -54,6 +54,47 @@ void AExpeditionHUD::DrawHUD()
             if(PC->GetMousePosition(MX,MY)&&MX>=Pos.X&&MY>=Pos.Y&&MX<Pos.X+Size.X&&MY<Pos.Y+Size.Y)
                 DrawRect(Gold,Pos.X,Pos.Y+Size.Y-2,Size.X,2);
         };
+        auto Records=[&](float Y)
+        {
+            FString Seals=TEXT("LAB     /     SEALS        ");
+            FString Times=TEXT("F-4      /     ARRIVALS    ");
+            for(const auto& Row:TideVault::Cargo)
+            {
+                Seals+=FString::Printf(TEXT("%s  %d       "),UTF8_TO_TCHAR(Row.Label),Row.Seal);
+                Times+=FString::Printf(TEXT("%s  %02d:%02d       "),UTF8_TO_TCHAR(Row.Label),Row.Arrival/100,Row.Arrival%100);
+            }
+            Text(Seals,100,Y,1.3);
+            Text(Done.Contains("BT.Dispatch")?Times:FString(TEXT("F-4      /     Arrival log missing. Check dispatch on the vault floor.")),100,Y+38,1.3);
+        };
+        if(PC->Panel=="Keypad")
+        {
+            Text(TEXT("SALTWATER    /    F-4     +     SECURE RECORDS"),100,74,1.45);
+            DrawRect(Gold,100*S,119*S,1080*S,2*S);
+            Text(TEXT("Enter one seal digit per shipment, earliest arrival first."),100,153,1.65);
+            Records(208);
+            const auto& Entry=PC->VaultEntry;
+            for(int I=0;I<4;++I)
+            {
+                const float X=100+I*86;
+                DrawRect(FLinearColor(.09,.17,.17),X*S,337*S,74*S,72*S);
+                Text(I<Entry.Count?FString::FromInt(Entry.Digits[I]):FString(TEXT("_")),X+25,350,2.4);
+            }
+            Text(PC->VaultMessage,100,436,1.25);
+            if(Entry.Attempts>=2)Text(TEXT("Moss    Find the earliest time. Which seal carries that name?"),100,477,1.12);
+            for(int I=0;I<12;++I)
+            {
+                const int Key=I<9?I+1:I==9?-1:I==10?0:10;
+                const float X=810+(I%3)*119,Y=337+(I/3)*61;
+                const FName Id(*FString::Printf(TEXT("Pad%d"),Key+1));
+                DrawRect(Key==10?FLinearColor(.17,.37,.29):FLinearColor(.09,.17,.17),X*S,Y*S,105*S,47*S);
+                PanelButton(Id,X+8,Y+6,105);
+                Text(Key<0?FString(TEXT("DEL")):Key==10?FString(TEXT("OK")):FString::FromInt(Key),X+36,Y+10,1.48);
+            }
+            Text(TEXT("0-9   Enter digits     Backspace   Delete     Enter   Submit"),100,554,1.15);
+            PanelButton("Resume",100,634,230);
+            Text(TEXT("Esc    Leave keypad"),100,634);
+            return;
+        }
         if (PC->Panel == "Title")
         {
             DrawRect(Gold,114*S,141*S,4*S,115*S);
@@ -107,6 +148,7 @@ void AExpeditionHUD::DrawHUD()
                 Text(TEXT("The archive door    /    Incomplete"),100,430);
                 Text(TEXT("Moss heard me give the all clear twice. I cannot account for the interval."),100,467,1.17);
             }
+            if(Done.Contains("BT.Research") && !Done.Contains("BT.Archive"))Records(520);
             if(Done.Contains("BT.Archive"))Text(TEXT("Independent record    /    Transit order recovered. Open Tab to inspect."),100,561,1.15);
         }
         else if (PC->Panel == "Map")
@@ -224,9 +266,10 @@ void AExpeditionHUD::DrawHUD()
         const auto Key=Pickup->PersistentId;
         const FString Action=Key.ToString().StartsWith(TEXT("BT.Cache."))?
             (Done.Contains(Key)?TEXT("Cache empty"):TEXT("Search field supplies")):Key=="BT.Down"?TEXT("Elevator to F-4"):
-            Key=="BT.Up"?TEXT("Return to ground floor"):Key=="BT.Vault"?TEXT("Release vault lock"):
+            Key=="BT.Up"?TEXT("Return to ground floor"):Key=="BT.Dispatch"?TEXT("Read arrival log"):
+            Key=="BT.Vault"?(Done.Contains("BT.Vault")?TEXT("Vault open"):TEXT("Use vault keypad")):
             Key=="BT.Kit" || Key=="BT.Ammo"?TEXT("Refill ammunition"):Key=="BT.Bypass"?TEXT("Disable scanner"):
-            Key=="BT.Reader"?TEXT("Use archive pass"):Key=="BT.Research"?TEXT("Check trial seal"):
+            Key=="BT.Reader"?TEXT("Use archive pass"):Key=="BT.Research"?TEXT("Copy trial seal register"):
             Key=="BT.Observed"?TEXT("View perimeter feed"):Pickup->ItemId.ToString();
         Text(TEXT("E    ")+Action,W/S/2-100,H/S/2+36);
     }
@@ -248,6 +291,11 @@ void AExpeditionHUD::NotifyHitBoxClick(FName Key)
 {
     auto* PC=Cast<AExpeditionPlayerController>(GetOwningPlayerController());
     if(!PC || PC->Panel.IsNone())return;
+    if(PC->Panel=="Keypad" && Key.ToString().StartsWith(TEXT("Pad")))
+    {
+        PC->Keypad(FCString::Atoi(*Key.ToString().Mid(3))-1);
+        return;
+    }
     if(Key=="Start")PC->BeginRaid();
     else if(Key=="Restore")PC->LoadCheckpoint();
     else if(Key=="Manual")PC->LoadManual();

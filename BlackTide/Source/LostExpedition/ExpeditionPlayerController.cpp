@@ -17,6 +17,16 @@ static bool SceneActive(AExpeditionPlayerController* PC)
 void AExpeditionPlayerController::SetupInputComponent()
 {
     Super::SetupInputComponent();
+    const FKey Top[]={EKeys::Zero,EKeys::One,EKeys::Two,EKeys::Three,EKeys::Four,EKeys::Five,EKeys::Six,EKeys::Seven,EKeys::Eight,EKeys::Nine};
+    const FKey Pad[]={EKeys::NumPadZero,EKeys::NumPadOne,EKeys::NumPadTwo,EKeys::NumPadThree,EKeys::NumPadFour,EKeys::NumPadFive,EKeys::NumPadSix,EKeys::NumPadSeven,EKeys::NumPadEight,EKeys::NumPadNine};
+    using Handler=void(AExpeditionPlayerController::*)();
+    const Handler Handlers[]={&AExpeditionPlayerController::PressDigit<0>,&AExpeditionPlayerController::PressDigit<1>,&AExpeditionPlayerController::PressDigit<2>,&AExpeditionPlayerController::PressDigit<3>,&AExpeditionPlayerController::PressDigit<4>,&AExpeditionPlayerController::PressDigit<5>,&AExpeditionPlayerController::PressDigit<6>,&AExpeditionPlayerController::PressDigit<7>,&AExpeditionPlayerController::PressDigit<8>,&AExpeditionPlayerController::PressDigit<9>};
+    for(int I=0;I<10;++I)
+    {
+        InputComponent->BindKey(Top[I],IE_Pressed,this,Handlers[I]).bExecuteWhenPaused=true;
+        InputComponent->BindKey(Pad[I],IE_Pressed,this,Handlers[I]).bExecuteWhenPaused=true;
+    }
+    InputComponent->BindKey(EKeys::BackSpace,IE_Pressed,this,&AExpeditionPlayerController::PressDigit<-1>).bExecuteWhenPaused=true;
     InputComponent->BindAction("Journal",IE_Pressed,this,&AExpeditionPlayerController::Journal).bExecuteWhenPaused=true;
     InputComponent->BindAction("SquadOrder",IE_Pressed,this,&AExpeditionPlayerController::Order);
     InputComponent->BindAction("BeginRaid",IE_Pressed,this,&AExpeditionPlayerController::BeginRaid).bExecuteWhenPaused = true;
@@ -50,6 +60,7 @@ void AExpeditionPlayerController::ShowPanel(FName Name)
 {
     if (Panel == Name || ActiveMenu) { CloseMenu(); return; }
     if (auto* Hale = Cast<AExpeditionCharacter>(GetPawn())) Hale->Lower();
+    if(Name=="Keypad"){VaultEntry={};VaultMessage.Reset();}
     Panel = Name;
     if(GetPawn())GetPawn()->DisableInput(this);
     bShowMouseCursor=bEnableClickEvents=true;
@@ -66,8 +77,19 @@ void AExpeditionPlayerController::Order()
 {
     if(Panel.IsNone())if(auto* Raid=GetWorld()->GetAuthGameMode<AExpeditionGameMode>())Raid->CommandSquad();
 }
+void AExpeditionPlayerController::Keypad(int Key)
+{
+    if(Panel!="Keypad")return;
+    if(Key!=10){VaultEntry.Press(Key);VaultMessage.Reset();return;}
+    if(VaultEntry.Count!=4){VaultMessage=TEXT("Enter all four digits.");return;}
+    auto* Raid=GetWorld()->GetAuthGameMode<AExpeditionGameMode>();
+    if(Raid && Raid->SubmitVault(this)){CloseMenu();return;}
+    VaultMessage=TEXT("Access denied. Check the order and retry.");
+}
+
 void AExpeditionPlayerController::BeginRaid()
 {
+    if(Panel=="Keypad"){Keypad(10);return;}
     if (SceneActive(this))
     {
         GetWorld()->GetAuthGameMode<AExpeditionGameMode>()->FinishScene();

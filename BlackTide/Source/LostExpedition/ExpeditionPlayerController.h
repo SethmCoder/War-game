@@ -1,5 +1,6 @@
 #pragma once
 #include "CoreMinimal.h"
+#include "VaultPuzzle.h"
 #include "GameFramework/PlayerController.h"
 #include "ExpeditionPlayerController.generated.h"
 class UUserWidget;
@@ -9,6 +10,10 @@ class LOSTEXPEDITION_API AExpeditionPlayerController : public APlayerController
     GENERATED_BODY()
 public:
     FName Panel;
+    TideVault::Entry VaultEntry;
+    FString VaultMessage;
+    void Keypad(int Key);
+    template<int Key> void PressDigit(){Keypad(Key);}
     void Journal();
     void Order();
     void BeginRaid();

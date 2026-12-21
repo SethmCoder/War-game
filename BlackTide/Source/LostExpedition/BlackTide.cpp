@@ -296,6 +296,7 @@ void AExpeditionGameMode::StartPlay()
     Box({5030,0,-1790},{80,1500,420},Concrete);
     VaultDoor=Box({3620,0,-1790},{82,300,420},Steel);
     FExpeditionScenery::Finish(CastChecked<AStaticMeshActor>(VaultDoor.Get())->GetStaticMeshComponent(),TEXT("metal_plate"),{82,300,420});
+    Station("BT.Dispatch","Dispatch",{2220,600,-2000},{74,84,137});
     Station("BT.Vault","Security",{3510,-222,-2000},{60,55,145});
     for(int I=0;I<3;++I)
     {
@@ -358,6 +359,7 @@ FVector AExpeditionGameMode::Target() const
     if(Below)
     {
         if(S->CollectedPickups.Contains("BT.Files"))return Landing+FVector(564,165,-1920);
+        if(!Done.Contains("BT.Vault") && !Done.Contains("BT.Dispatch"))return Landing+FVector(2220,600,-1932);
         if(!Done.Contains("BT.Vault"))return Landing+FVector(3510,-222,-1920);
         return Landing+Files;
     }
@@ -379,7 +381,9 @@ FString AExpeditionGameMode::Objective() const
     {
         if(S->CollectedPickups.Contains("BT.Files"))return TEXT("02   Return to the F-4 lift");
         if(!TideForest::VaultClear(Done))return TEXT("02   F-4   /   Clear the vault patrol");
-        return Done.Contains("BT.Vault")?TEXT("02   Recover the critical documents"):TEXT("02   Unlock the vault with the trial seal");
+        if(Done.Contains("BT.Vault"))return TEXT("02   Recover the critical documents");
+        if(!Done.Contains("BT.Dispatch"))return TEXT("02   Read the F-4 dispatch log");
+        return TEXT("02   Decode the vault keypad");
     }
     if(Done.Contains("BT.Research") && !S->CollectedPickups.Contains("BT.Files"))
         return TideForest::LiftClear(Done)?TEXT("02   Take the elevator to F-4"):TEXT("02   Clear perimeter and lobby guards");
@@ -411,6 +415,14 @@ bool AExpeditionGameMode::UseStation(FName Key,AExpeditionCharacter* Player)
         Notify(TEXT("Reserve replenished"));
         return true;
     }
+    if(Key=="BT.Dispatch")
+    {
+        if(!Done.Contains("BT.Descent"))return true;
+        if(!Done.Contains(Key)){Done.AddUnique(Key);Checkpoint();}
+        Notify(TEXT("Arrival log copied    /    J to compare records"));
+        Sound("Receiver",Player->GetActorLocation());
+        return true;
+    }
     if(LiftStation(Key,Player))return true;
     if(Key=="BT.Files" && Player->GetActorLocation().Z-Landing.Z>-1000)return true;
     const FName Flag=Key=="BT.Reader"?FName("BT.Access"):Key;
@@ -424,7 +436,7 @@ bool AExpeditionGameMode::UseStation(FName Key,AExpeditionCharacter* Player)
     Done.AddUnique(Flag);
     Sound("Receiver",Player->GetActorLocation());
     Checkpoint();
-    Feedback=(Key=="BT.Bypass"?FString(TEXT("Moss    Sweep disabled.  ")):Key=="BT.Research"?FString(TEXT("Ward    The trial seal matches.  ")):FString())+Feedback;
+    Feedback=(Key=="BT.Bypass"?FString(TEXT("Moss    Sweep disabled.  ")):Key=="BT.Research"?FString(TEXT("Seal register copied   /   J for records.  ")):FString())+Feedback;
     return true;
 }
 
@@ -624,12 +636,9 @@ bool AExpeditionGameMode::LiftStation(FName Key,AExpeditionCharacter* Player)
     if(Key=="BT.Vault")
     {
         if(!TideForest::VaultClear(Done)){Notify(TEXT("Vault locked    /    Clear F-4"));return true;}
-        if(Done.Contains(Key))return true;
-        Done.AddUnique(Key);
-        VaultDoor->SetActorHiddenInGame(true);
-        VaultDoor->SetActorEnableCollision(false);
-        Sound("Receiver",Player->GetActorLocation());
-        Checkpoint();
+        if(Done.Contains(Key)){Notify(TEXT("Vault already open"));return true;}
+        if(!TideVault::Ready(Done)){Notify(Objective());return true;}
+        if(auto* PC=Cast<AExpeditionPlayerController>(Player->GetController()))PC->ShowPanel("Keypad");
         return true;
     }
     if(Key!="BT.Down" && Key!="BT.Up")return false;
@@ -662,4 +671,18 @@ void AExpeditionGameMode::TravelLift(AExpeditionCharacter* Player,bool Down)
     Muster();
     Sound("Receiver",Player->GetActorLocation());
     Checkpoint();
+}
+
+bool AExpeditionGameMode::SubmitVault(AExpeditionPlayerController* PC)
+{
+    auto& Done=GetGameInstance<UExpeditionGameInstance>()->CompletedObjectives;
+    if(!PC || PC->Panel!="Keypad" || !PC->GetPawn() || InScene() || InLift() ||
+       !TideVault::Ready(Done) || FVector::Dist(PC->GetPawn()->GetActorLocation(),
+           Landing+FVector(3510,-222,-1927))>340 || !PC->VaultEntry.Submit())return false;
+    Done.AddUnique("BT.Vault");
+    VaultDoor->SetActorHiddenInGame(true);
+    VaultDoor->SetActorEnableCollision(false);
+    Sound("Receiver",PC->GetPawn()->GetActorLocation());
+    Checkpoint();
+    return true;
 }

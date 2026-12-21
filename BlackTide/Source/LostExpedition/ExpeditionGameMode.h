@@ -25,6 +25,7 @@ public:
     void StreamForest(FVector Position);
     void WildlifeTick(float Delta,AExpeditionCharacter* Player);
     bool HitWildlife(AActor* Animal);
+    bool SubmitVault(class AExpeditionPlayerController* PC);
     bool LiftStation(FName Key,AExpeditionCharacter* Player);
     void TravelLift(AExpeditionCharacter* Player,bool Down);
     bool InLift() const {return LiftTime>0;}
