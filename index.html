@@ -22,15 +22,20 @@ button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:4px}
 #downloads{padding:64px 6vw;background:linear-gradient(117deg,#132826,#071311);border-top:1px solid #ffffff36}
 #downloads h2{font-size:clamp(36px,5vw,72px);line-height:1;margin:22px 0}
 #downloads p{max-width:760px;font-size:16px;text-shadow:none;color:#c2cec7}
-.editions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5vw;margin:38px 0}
-.editions article{display:flex;flex-direction:column;align-items:flex-start;min-width:0;border-top:2px solid #738a83;padding-top:22px}
-.editions article:first-child{border-color:var(--gold)}
-.editions span,.editions small{font:12px/1.6 monospace;color:#c2cec7;overflow-wrap:anywhere}
-.editions h3{font-size:clamp(25px,3vw,40px);margin-top:14px;color:#fff9e9}
-.editions p{flex:1;margin-bottom:28px}
-.editions a{margin-bottom:16px}
-.secondary{border:1px solid #9aaea5;padding:18px 24px}
-@media(max-width:760px){.editions{grid-template-columns:1fr;gap:42px}#downloads{padding-block:44px}.cta,.secondary{font-size:11px;letter-spacing:1px}}
+.editions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:36px 0 22px}
+.editions article{display:flex;flex-direction:column;border:1px solid #ffffff28;border-top:2px solid var(--gold);background:#091615a8;padding:clamp(18px,3vw,40px);min-width:0}
+.editions small,.zip span{font:13px/1.5 monospace;letter-spacing:1px;color:#bad1ca}
+.editions h3{font-size:clamp(25px,2.6vw,42px);margin:12px 0 0;color:#fff9e9;letter-spacing:-.025em}
+.editions p{flex:1;margin-bottom:26px}
+.zip{border:1px solid #78988b;padding:14px 18px;gap:10px;margin-top:10px;transition:background .16s}
+.zip b{font-size:15px;color:var(--gold)}
+.zip span{margin-left:auto}
+.zip i{font:22px Arial;color:var(--gold)}
+.zip:hover,.zip:focus-visible{background:#264339;border-color:var(--gold)}
+#downloads .guide{padding:16px 0;border-bottom:1px solid #ffffff25;margin:0;max-width:none}
+.guide strong{color:#fff9e9}
+#downloads>a{margin-top:20px}
+@media(max-width:840px){.editions{grid-template-columns:1fr}#downloads{padding-block:44px}.zip{padding:12px}.zip span{letter-spacing:0}.cta{font-size:11px;letter-spacing:1px}}
 </style>
 <main>
 <header><div class="brand"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="30" cy="30" r="22"/><path d="M30 0L36 24 60 30 36 36 30 60 24 36 0 30 24 24Z" fill="currentColor" stroke="none"/><path d="M30 13V47L25 30Z" fill="#11201d" stroke="none"/></svg><span>The Lost Expedition</span></div>
@@ -40,32 +45,33 @@ button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:4px}
 <h1>THE LOST<br>EXPEDITION</h1>
 <p>Fourteen went into the Namarra Archipelago. Captain Elias Ward is the only confirmed survivor. The radio log records a revised bearing the team hadn’t yet reported. Find out who changed the expedition’s route.</p>
 <div class="row"><a class="cta" id="editions" href="#downloads">Project downloads ↓</a><button id="download" data-open="release"><svg width="19" height="19" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M0 3L8 2V9H0ZM10 1.8L20 0V9H10ZM0 11H8V18L0 17ZM10 11H20V20L10 18.2Z"/></svg><span>Windows release info</span></button><span class="status">In development</span></div>
-<p class="requirements">Two-mission source project &nbsp; / &nbsp; Operation Black Tide</p>
+<p class="requirements">Full campaign &nbsp; / &nbsp; Black Tide only</p>
 </section>
 <footer><button data-open="story">Explore the campaign &nbsp; →</button><div><span>NAMARRA ARCHIPELAGO &nbsp; / &nbsp; </span>CONCEPT ART</div></footer>
 </main>
 <section id="downloads" aria-labelledby="downloads-title">
 <div class="small">Development builds &nbsp; / &nbsp; Windows PC</div>
-<h2 id="downloads-title">Project downloads</h2>
-<p>All downloads contain source files. Build with Unreal Engine 5.5, Visual Studio 2022 C++ and the Windows SDK. A playable executable is still pending.</p>
+<h2 id="downloads-title">Choose your download</h2>
+<p>Choose one ZIP. Both options include the updated two-mission Black Tide. These are Unreal Engine 5.5 source projects for Windows and require compilation.</p>
 <div class="editions">
 <article>
-<span>01 &nbsp; / &nbsp; STANDALONE MISSION</span>
-<h3>Operation Black Tide</h3>
-<p>Two missions. Track the service road from a forest drop zone to Saltwater. Fight through the compound and compare the lab register with the F-4 dispatch log to unlock the vault and recover the sealed orders.</p>
-<a class="cta" id="tide" href="https://github.com/SethmCoder/War-game/archive/refs/tags/Black-Tide-UE5-5-HD.zip">Black Tide 2K ZIP ↓</a>
-<a class="secondary" id="lite" href="https://github.com/SethmCoder/War-game/archive/refs/tags/Black-Tide-UE5-5-Lite.zip">Lightweight 1K ZIP ↓</a>
-<small>Choose one ZIP. For the optional 23.36 GB of 8K source textures, run BlackTide/Download-8K.cmd on Windows before importing. Requires Python 3.10+.</small>
+<small>01 &nbsp; / &nbsp; ONE SECTION</small>
+<h3>Black Tide only</h3>
+<p>Track the convoy route through the forest, fight your way to F-4 and solve the vault puzzle. Start with BlackTide/START-HERE.txt.</p>
+<a class="zip" aria-label="Download Black Tide Low, 308 MB" href="https://github.com/SethmCoder/War-game/archive/refs/tags/Black-Tide-Low-6.zip"><b>Low</b><span>308 MB &nbsp; ZIP</span><i aria-hidden="true">↓</i></a>
+<a class="zip" aria-label="Download Black Tide High, 402 MB" href="https://github.com/SethmCoder/War-game/archive/refs/tags/Black-Tide-UE5-5-HD.zip"><b>High</b><span>402 MB &nbsp; ZIP</span><i aria-hidden="true">↓</i></a>
 </article>
 <article>
-<span>02 &nbsp; / &nbsp; CAMPAIGN ARCHIVE</span>
+<small>02 &nbsp; / &nbsp; FULL GAME SOURCE</small>
 <h3>The Lost Expedition</h3>
-<p>The earlier full project includes the prologue and five campaign parts. Download the standalone mission separately for the latest Black Tide changes.</p>
-<a class="secondary" id="source" href="https://github.com/SethmCoder/War-game/archive/refs/tags/UE5-Source-1.zip">Full project ZIP ↓</a>
-<small>Extract and open LostExpedition/START-HERE.txt</small>
+<p>Get Black Tide and all five campaign parts together. Build the two projects separately. After extraction, choose “After Black Tide” in the campaign menu.</p>
+<a class="zip" aria-label="Download Full campaign Low, 642 MB" href="https://github.com/SethmCoder/War-game/archive/refs/tags/Expedition-Full-Low-6.zip"><b>Low</b><span>642 MB &nbsp; ZIP</span><i aria-hidden="true">↓</i></a>
+<a class="zip" aria-label="Download Full campaign High, 736 MB" href="https://github.com/SethmCoder/War-game/archive/refs/tags/Expedition-Full-High-6.zip"><b>High</b><span>736 MB &nbsp; ZIP</span><i aria-hidden="true">↓</i></a>
 </article>
 </div>
-<p>Keep each project in a separate folder. The standalone mission uses its own saves. Unreal playtesting is pending.</p>
+<p class="guide"><strong>Low or High?</strong> Low keeps Black Tide’s 2K color and normal maps with lighter 1K masks. High uses 2K throughout the surface set. Campaign files are identical in both full downloads.</p>
+<p class="guide"><strong>Optional 8K originals</strong> &nbsp; Run BlackTide/Download-8K.cmd before importing to fetch 23.36 GB of additional source textures. Requires Python 3.10+.</p>
+<p class="guide"><strong>Before you start</strong> &nbsp; Install Visual Studio 2022 with Game development with C++ and the Windows SDK. For the full bundle, read START-HERE.txt at the top level. Keep both folders together. Unreal gameplay and the checkpoint transfer still need testing.</p>
 <a href="#editions">↑ Back to overview</a>
 </section>
 <dialog id="field" aria-labelledby="field-title"><button>Close ×</button>
