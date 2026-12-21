@@ -5,8 +5,8 @@
     "sha256": {
       "anti_slip_concrete_diff_2k.jpg": "e4db9adc5dd0fd65fcd05221e1ce90e8e8e339c25711ef77cf9bd8fc1b8715d6",
       "anti_slip_concrete_nor_dx_2k.jpg": "d1756bde97054ed8865f160db7a96264cd78d179a2dff7a9b1b09a9343cd6351",
-      "anti_slip_concrete_rough_1k.jpg": "9749bdf9f44c622df979a3ce13444dea04ee8fdcf8109651ac02843bf5297aab",
-      "anti_slip_concrete_ao_1k.jpg": "2e6d65820b9786d7a86061d8b70d2194d4bd8732d5559121feebf9648eb90c75"
+      "anti_slip_concrete_rough_2k.jpg": "52da4bc52310dfe4e100f79ccc04f462aafd77dd26b83e48c54e58ac9008cdd8",
+      "anti_slip_concrete_ao_2k.jpg": "acfae877deb119d50d9152c3bfc8e9068a9cf8253b90f7b67fd8e115e1d58323"
     }
   },
   "asphalt_02": {
@@ -15,8 +15,8 @@
     "sha256": {
       "asphalt_02_diff_2k.jpg": "28f5ba8690553f192c0e5e1a5ff40f34765b4b93f4cc7059b1a3e9c795b6c28c",
       "asphalt_02_nor_dx_2k.jpg": "64dc04b1fc4288e1ceea00202ad581ef6e1715b12fd7a3e30c9d8b325772fa80",
-      "asphalt_02_rough_1k.jpg": "70ba3edc65525eb4dc366cf010ca7ae0bd34e0251ff0225c2dad627a873d0712",
-      "asphalt_02_ao_1k.jpg": "c7397b4187c53203592c68d1d52ce92cc42981c2154b15b9a685f2b5205a260d"
+      "asphalt_02_rough_2k.jpg": "b9a516b61b7040a9245ac206642d5f767ad9589a0169c4a1668221429e8a998c",
+      "asphalt_02_ao_2k.jpg": "5fe1737cbbcd55f2fec3632d6170762e5733f24bbc7a7816afb22a23c710b11f"
     }
   },
   "blue_metal_plate": {
@@ -25,8 +25,8 @@
     "sha256": {
       "blue_metal_plate_diff_2k.jpg": "82855f6297ad07ea7ea4d1c501e6b56ed4c9c758653ca126bda9fd0ebba63c59",
       "blue_metal_plate_nor_dx_2k.jpg": "f3ad50635b6d8d11144624254c806210b7c16b0e94a5950e03420e41523ef6d7",
-      "blue_metal_plate_rough_1k.jpg": "37168cf57144db28dd0743dab47fbebc09147fac919d5e2b5610b069c0b13a46",
-      "blue_metal_plate_ao_1k.jpg": "453e4eb26a20b185ada77b9719037fd6e5f3fc81766cf439c785e6a17f594d7b"
+      "blue_metal_plate_rough_2k.jpg": "dd1726d8217fe4f6c3947cb20700d51774a0773e9abaeb4120769c8f6fce1d69",
+      "blue_metal_plate_ao_2k.jpg": "6e58210d25dadef4b6617a9b03f27a89e5a6013da71ebfc8651afba520e54183"
     }
   },
   "brown_mud_leaves_01": {
@@ -35,8 +35,8 @@
     "sha256": {
       "brown_mud_leaves_01_diff_2k.jpg": "29c997d77f56e4ea16d3e998a306be0c17fddb28ab4822657c7cd8249040ffda",
       "brown_mud_leaves_01_nor_dx_2k.jpg": "0b12d1cbf3fa12cf292d77034672f91aba0366c6739dd2973e083ac6bc857e0d",
-      "brown_mud_leaves_01_rough_1k.jpg": "9f84b7e7b5fdd2ff9798645fdec243b994fced05e543692761994b793211b5d0",
-      "brown_mud_leaves_01_ao_1k.jpg": "313206ae1529264d21085a0017e054010f2e37e89a7bb14296c95bbf8d760cb8"
+      "brown_mud_leaves_01_rough_2k.jpg": "9556215f5fef905c37cdf19c77aef7822f124890f8fb7dcce65d57c5eafc0ca5",
+      "brown_mud_leaves_01_ao_2k.jpg": "76c342dc7b5ee7dc5f2246e24147f16afcaa2c0b31599da4c385404416e16eb8"
     }
   },
   "concrete_block_wall": {
@@ -45,8 +45,8 @@
     "sha256": {
       "concrete_block_wall_diff_2k.jpg": "c9159f6bb8713e00bc844ddf9f4007dc85008fa59e0f5d1ea559da632749cdd1",
       "concrete_block_wall_nor_dx_2k.jpg": "7150d68fec02b2f36e05b1cbab78cbc4901ba1dbca096363f92977b938aed1d3",
-      "concrete_block_wall_rough_1k.jpg": "2aa209b29fe2522a6a03570639d31aaddacd008348238b79c2242ed1ff221664",
-      "concrete_block_wall_ao_1k.jpg": "81d53030b08387d27fbaa31624129877478b8add884eed7e87b35d996d23748d"
+      "concrete_block_wall_rough_2k.jpg": "0b4e9163cc341bf2c86a2fd32d80b6000e2054df114a211a6bae2b3ded77c118",
+      "concrete_block_wall_ao_2k.jpg": "fba985b971a6388d334006e3d2d4ef81ab92da26982fa4fae5ff56ddb25dc16c"
     }
   },
   "concrete_debris": {
@@ -55,8 +55,8 @@
     "sha256": {
       "concrete_debris_diff_2k.jpg": "e61c978d964460e1935d8811b5fd0ec625356bc70f2360bcc63c73bedb5d983a",
       "concrete_debris_nor_dx_2k.jpg": "1520d80a5ad082a57350be6f591f7c46b4562fe28a3d7426425d242c1b3d5792",
-      "concrete_debris_rough_1k.jpg": "bbdf4da5c579b1d7282021e265a0bda3df87ca2cb9972f93d0caa5c3aeca47e4",
-      "concrete_debris_ao_1k.jpg": "6faeee5ea7461376e87cc545ba0f031da250d79ab3da98ddd35c471c827b85f4"
+      "concrete_debris_rough_2k.jpg": "3e934eeb00c045de5248181f55a0a48f1bf78b6df74bc846784712f6be8bde42",
+      "concrete_debris_ao_2k.jpg": "63c4ec5bfa35dec6bd974ed1aab3e893119ddcf5cc284ca5abe3feeaeff99abd"
     }
   },
   "concrete_floor_painted": {
@@ -65,8 +65,8 @@
     "sha256": {
       "concrete_floor_painted_diff_2k.jpg": "0a2a6983d52d20ef21030c4e03b485ce0ce6d6157b94e905fd2c1ec631c8934c",
       "concrete_floor_painted_nor_dx_2k.jpg": "a8b3272c87fac724c8719a64c707c4a4b61464efefc93d3a28c4f74024ca34a5",
-      "concrete_floor_painted_rough_1k.jpg": "2bd547b54210fa2ffd48d212c0d461c8b0f7bd6fb57797c2f114dc5ca552fee9",
-      "concrete_floor_painted_ao_1k.jpg": "7c9c35ffeae9f91427c2012df8e587abbd84bb6126b06a1ac414d7de8bae5c3e"
+      "concrete_floor_painted_rough_2k.jpg": "0076e9c665473db41a409a9d0f1d6aba12aa89fbacdf027a4aded2d92bc6b895",
+      "concrete_floor_painted_ao_2k.jpg": "76c5395722cd45e56b86f8a595dc0e54f0927c8256b446c33fce249c0bbb9b7c"
     }
   },
   "concrete_moss": {
@@ -75,8 +75,8 @@
     "sha256": {
       "concrete_moss_diff_2k.jpg": "764e43763490672a2067d3bd644ab0602a9d477533e598bcc0e3b3b01d8b937a",
       "concrete_moss_nor_dx_2k.jpg": "1cee0e890d6ab51cf21487c9719276d225b91e9397e62a1ff86b4438fe4d5113",
-      "concrete_moss_rough_1k.jpg": "ca41216de508cf2afd619e2e617bbb620082b22f20e75dd80c6c415ce1e6d95c",
-      "concrete_moss_ao_1k.jpg": "333dae284718001829c2ac46b2e83e6fba21c3d929fffcf7a43866776961337f"
+      "concrete_moss_rough_2k.jpg": "59b515c94d1759ecae0aa0f47bf5dfc6584d9bcc19b3de635cb0ad0218915626",
+      "concrete_moss_ao_2k.jpg": "dea4434a0f44643db17d6ca5d0ff2e2ea96f5e352cf4c42d6896fe4bef4b97c3"
     }
   },
   "concrete_panels": {
@@ -85,8 +85,8 @@
     "sha256": {
       "concrete_panels_diff_2k.jpg": "ea71c22070e72e36c4ac46ce327abd8c8f43ca45d72a29eca0dfe999cbf26943",
       "concrete_panels_nor_dx_2k.jpg": "51c692de373afa299f3fb5c01871f906c48490984364d197dfdbe178ccb6ccad",
-      "concrete_panels_rough_1k.jpg": "256ddcddfdf011be8ba397a3ccc92fd98ba452f57fab44e5db6d1aefb5d9286f",
-      "concrete_panels_ao_1k.jpg": "c9b5dcafb9e8ec527fa89bd2b56b028c1709c18af22f355e28593524d9f9dbbe"
+      "concrete_panels_rough_2k.jpg": "c33141454cbdbedc22b128a8385a76bdb2d03351edb86e0ec140a92b78e53f86",
+      "concrete_panels_ao_2k.jpg": "98fd1fe3136f215674f641cb1b79363c493499e4249d4bb57e0c9d16c6173fa9"
     }
   },
   "concrete_pavement": {
@@ -95,8 +95,8 @@
     "sha256": {
       "concrete_pavement_diff_2k.jpg": "e5a1cecfe7765cc0b24a6ab0abf492bd21c9e7af64e97fc46ef6021d0645fbd3",
       "concrete_pavement_nor_dx_2k.jpg": "3bd5c94646943c48f813b5324affb2ebe54a76868221f2ab88b3b28957a5f85a",
-      "concrete_pavement_rough_1k.jpg": "99f81099af07b009134b6a81bf0f95ab16da09c57156cc2ed534975664a68533",
-      "concrete_pavement_ao_1k.jpg": "e8f529efda5559c428984880e265ec7e7711aa6de89f27a6b1d5ea2d44e446b8"
+      "concrete_pavement_rough_2k.jpg": "e97b7d190dcda5a842813502505bf3d1b2348b4cad57b1d51d1bcc694a92d137",
+      "concrete_pavement_ao_2k.jpg": "c5c7287990c57336c27ef68353d4cf2599e23977f7426c79c6a1a3a5982fa6be"
     }
   },
   "concrete_slab_wall": {
@@ -105,8 +105,8 @@
     "sha256": {
       "concrete_slab_wall_diff_2k.jpg": "e1f016d41ef843d2cb2d393a3102aa6192f3abece1b38a5e34b8ab8d88bf88c6",
       "concrete_slab_wall_nor_dx_2k.jpg": "4fc8ee31b2d6fd517c0a9c7d82cc94d7bdff811ae60142b6c8775cd5c1d84341",
-      "concrete_slab_wall_rough_1k.jpg": "0108afabf6b9ad59f9d63668e5a80be08435453fe382a7d749576d82f3b9fea8",
-      "concrete_slab_wall_ao_1k.jpg": "615ba9804289bb99b059137da9c5b1dfcda8de01c9e14a32090fd8a1252690ab"
+      "concrete_slab_wall_rough_2k.jpg": "43a2a628b03879c036fac7b76294e65866272102769469035b382b8618f2e84e",
+      "concrete_slab_wall_ao_2k.jpg": "fea4d8b212557f6c6cd926b0f93fef58581c43979e5045d7ede702e1837d0589"
     }
   },
   "corrugated_iron": {
@@ -115,9 +115,9 @@
     "sha256": {
       "corrugated_iron_diff_2k.jpg": "d904c2f294c0c8f0f198e115517fcdd6fc3a314d28c10e69881eac2890f028df",
       "corrugated_iron_nor_dx_2k.jpg": "d235d5ea58469f18419a35581eeda3addb32b2fccdbe32dcb0cb8c9c95cb42fc",
-      "corrugated_iron_rough_1k.jpg": "1addcfc0210fc101f9f12c8e4dbd7a7d2642a5ef76699a8a485f00b5476af357",
-      "corrugated_iron_ao_1k.jpg": "bbdbe1a1151a2868b9421845c42c171f0b377692dea0a5037884ba8315b0a780",
-      "corrugated_iron_metal_1k.jpg": "9891bffb56bc778aa71568e7d050f4cd0c4b7a90e31b8e57340dec50255f6f70"
+      "corrugated_iron_rough_2k.jpg": "5da4c3d958657b404e1d5ab1284662fe2000fabc8025030c805a5e1906f2f2b2",
+      "corrugated_iron_ao_2k.jpg": "5e9e3faff9db8d649da7782a86ca79ad5d3bf20c01d4c6c091601b495da9d5f7",
+      "corrugated_iron_metal_2k.jpg": "96cb8fce6715c455becf9e57cb0b19d5c5d6517412831559dd008c0e87584bba"
     }
   },
   "cracked_concrete_wall": {
@@ -126,8 +126,8 @@
     "sha256": {
       "cracked_concrete_wall_diff_2k.jpg": "8e5939548a3362b70fd90e612222f8ab4c0e743c1409fdd244a77cf701c93b5e",
       "cracked_concrete_wall_nor_dx_2k.jpg": "06e0a69f841cda43a5f333bbb49792968e822a1a50454b84753e3a16434d5098",
-      "cracked_concrete_wall_rough_1k.jpg": "0f18937de6a05b34797d2ddaac5a3996e922696431161d312b7304ac1b110312",
-      "cracked_concrete_wall_ao_1k.jpg": "e19ff9fc40db5a881177a548a66015c3c14795a6e62305cf8c1b9df9dfbe611b"
+      "cracked_concrete_wall_rough_2k.jpg": "5b52a84cff1272ad923b6566b8dd3555d5c3f8abd4d4b238e1848ca1deb76e5b",
+      "cracked_concrete_wall_ao_2k.jpg": "ae0b74a726a067fe8613194deca973b0ce3cedaed9ef81515d17bd8e7e7ddbd1"
     }
   },
   "damaged_concrete_floor": {
@@ -136,8 +136,8 @@
     "sha256": {
       "damaged_concrete_floor_diff_2k.jpg": "966eb64db1609b43689280ddaa8b7e501855faec050deb2ede0665fc97862783",
       "damaged_concrete_floor_nor_dx_2k.jpg": "9fbd17ed1593e0f5dc84f5bb117ad67b2363c04606a2103f3f769b5032628556",
-      "damaged_concrete_floor_rough_1k.jpg": "a672a0075b7bf5342d030d4ea9a567ca46232e2a2a65f486244ee54e5be5292d",
-      "damaged_concrete_floor_ao_1k.jpg": "12e15b42d5f023e1e85bf55e05c827b031e0d94bc16ab8229c673a2e63e233da"
+      "damaged_concrete_floor_rough_2k.jpg": "16015336fdc9b85c89ac21448782eab5f1485445234ea51794b266482fea237f",
+      "damaged_concrete_floor_ao_2k.jpg": "3dd25d923cc5de8bce93bec89bb4a1e445dc4b90920eebd121fd241065da4e96"
     }
   },
   "forest_floor": {
@@ -146,8 +146,8 @@
     "sha256": {
       "forest_floor_diff_2k.jpg": "308bc5f916dcc113bf276cbfdc411bed48b6a9ce5e3bc0c228faa3d54acf125d",
       "forest_floor_nor_dx_2k.jpg": "994b96e5bd17612d8aab9d9df2a84f685369f46da077bf8a142b19619ae92da4",
-      "forest_floor_rough_1k.jpg": "ece0b331f08c03f3edcd8ab6815b74a5ae20768beef64cd4f96a5b2fa26e116e",
-      "forest_floor_ao_1k.jpg": "da7779f149d79af3cd1aca81cae3bff94fc394d476d8ffd7ed7edf7be03eafaa"
+      "forest_floor_rough_2k.jpg": "fcc6b3ed06b2b60912c626554f5738417f8ac129ddfae8e0610d47c82a899d7f",
+      "forest_floor_ao_2k.jpg": "5cdbe664088d2ad569a7ec02c7daea33bd84935f8abae270a089768dc7e68f1d"
     }
   },
   "gravel_floor": {
@@ -156,8 +156,8 @@
     "sha256": {
       "gravel_floor_diff_2k.jpg": "98d19a873c896682fa1c2d5257262fde7630c8e0b5079485c7ca0a4e8738c42b",
       "gravel_floor_nor_dx_2k.jpg": "fec23713acd30fc7b6e96f1f8e8867e5b4485a161a3d360ef801f7e6c89acd80",
-      "gravel_floor_rough_1k.jpg": "acf3c8607bcf943ac9f9871e4f57961ce46ea0635232d78af68eebbbf5f62b4b",
-      "gravel_floor_ao_1k.jpg": "25d27ac15522a2bdf7b0aec753d2a8a3905b02618414675450dec9c329a443f0"
+      "gravel_floor_rough_2k.jpg": "696b03f23ff3e3cdee5f48fa16b1ab15ab03df1f8f19a5e661445a054d2a1fb1",
+      "gravel_floor_ao_2k.jpg": "979022f74ac07d6025aec6eea61705db1124e5600f8b8135f67e86f0aa1a8265"
     }
   },
   "gravel_road": {
@@ -166,8 +166,8 @@
     "sha256": {
       "gravel_road_diff_2k.jpg": "6313bb65816f2890a247cb9a5bae003ddef98cf55099d5abaf543a88e0ab3180",
       "gravel_road_nor_dx_2k.jpg": "f174e09346c0ae37fc56994e593c6c32e3ee5d6a5e5b97a1f1edf2d8193d7236",
-      "gravel_road_rough_1k.jpg": "de602a8ce72aea4ef931b25c9b15fb5e38636bfb32c7df91d0656f7aace193b0",
-      "gravel_road_ao_1k.jpg": "edc97d68db30ab6e3a75aebe155e958e424919d8a27691905b64cb9c49d15b27"
+      "gravel_road_rough_2k.jpg": "e03290bca670efb4bc0276a3e1198a2ea4fee27dac87d553b18f336068a461db",
+      "gravel_road_ao_2k.jpg": "09fa2cf680b55b7d42ca4b0aef6d6a36bc9346681e6d3767f7d01532c31468e2"
     }
   },
   "green_metal_rust": {
@@ -176,8 +176,8 @@
     "sha256": {
       "green_metal_rust_diff_2k.jpg": "727515554ffb6410be82d3625a2837fe46612cb186ec391f77c50bd52c4d7ab2",
       "green_metal_rust_nor_dx_2k.jpg": "f7e9dadbda5d3fd92ee50fc1845401602c8b76115c563b1351b5063fbc648f6d",
-      "green_metal_rust_rough_1k.jpg": "f214f22608dd75aa3e7b4da8bffac97c344cbacbc50f49ba0beb0236701a622c",
-      "green_metal_rust_ao_1k.jpg": "3a6becabbe4b66c169e1a7216234b30bb561c011d24f2ed93529bb712fbfbdcc"
+      "green_metal_rust_rough_2k.jpg": "0a691b35df773ab86dbbc86b787f8efaa81497780820abec0832b1e7aac309a6",
+      "green_metal_rust_ao_2k.jpg": "3d33ff3a82c9b52080b0ee8667b019f388f2f14d7ecc3d06f4826d1a62103378"
     }
   },
   "hangar_concrete_floor": {
@@ -186,8 +186,8 @@
     "sha256": {
       "hangar_concrete_floor_diff_2k.jpg": "8662d6f8f1c40277a507fa259cd79392346e598de68add790b4102170092e34d",
       "hangar_concrete_floor_nor_dx_2k.jpg": "ac7109f718c2b00d040a3a6528d5678cd02694a872065359d2ea910b932fa749",
-      "hangar_concrete_floor_rough_1k.jpg": "84c37e42dd93de6c3743c7bca3558a7264cc6b8be3d0ae74babe0cdf98d5f877",
-      "hangar_concrete_floor_ao_1k.jpg": "90d9f5e3a4146f28cc74a64e199eb62ec6d4e1b68084a0fbd910bed9fc553dfe"
+      "hangar_concrete_floor_rough_2k.jpg": "c0cfc35bf55275e0787ccabde0329ffd5c3fb4d594e162b94cc1554206f4fee0",
+      "hangar_concrete_floor_ao_2k.jpg": "101513b4276100b77a548149894a6a41c3d1e86ff3bb67758fd4c84e287b6351"
     }
   },
   "metal_grate_rusty": {
@@ -196,9 +196,9 @@
     "sha256": {
       "metal_grate_rusty_diff_2k.jpg": "7ba7b58b5e743d9bd5892551cf087c60239d0aefdf06156f08e0da15010aec60",
       "metal_grate_rusty_nor_dx_2k.jpg": "cf7b8af0af57e7ed5f52f58e61a9c3eb86c433816d705f6d8999296d7ab7d396",
-      "metal_grate_rusty_rough_1k.jpg": "5784f8e8e8d309382b343b17344ec7a9902ec84b737a6be5f9a4b36195715a8b",
-      "metal_grate_rusty_ao_1k.jpg": "f836917f48726621ef025e69f6f1235287f6776d4208f589960b17ba16265a56",
-      "metal_grate_rusty_metal_1k.jpg": "95be3c731680ce48dc2264cba41ae661355f616337684ca15ae8d63956094dfe"
+      "metal_grate_rusty_rough_2k.jpg": "45a8a52a6471a5b9af07e726c6ceaa96ee9819b362e1b35fa45723643b444819",
+      "metal_grate_rusty_ao_2k.jpg": "905e391bb3eb8f65fba25cb05ffdc263cdd5ed023aa718db4c9ce57ca76d6dd5",
+      "metal_grate_rusty_metal_2k.jpg": "45602fdc7ab2021d8f5c100bd5c37054475100a950383266b592b75a32b06944"
     }
   },
   "metal_plate": {
@@ -207,9 +207,9 @@
     "sha256": {
       "metal_plate_diff_2k.jpg": "864c9a653acd1f5034c9bbe7f955b18cc9687a81bbdfa805e7a2319939676910",
       "metal_plate_nor_dx_2k.jpg": "9732b2099e8b16e902d7f1bb956f2536329fb88ad4496972ec6533e8bbdc8b32",
-      "metal_plate_rough_1k.jpg": "756308485ce742a52831453c296452f48cf0adead7d85adfffd34c08dce23ec1",
-      "metal_plate_ao_1k.jpg": "715f90d663af5366ff7839369161b6ad42786aed5f3fc1409ba20fa635aaeacd",
-      "metal_plate_metal_1k.jpg": "ad13cd09b12dd7b14efd3796f17d9be969644497620d9351cb7cafb450979b19"
+      "metal_plate_rough_2k.jpg": "3cdc139df4ec5b304dd986278c1fb026c67c42e6623f0ee5caa7f373d51c7bef",
+      "metal_plate_ao_2k.jpg": "31e586f0bde9f28331077b30495f0f324aa9f91a9d656205d03242d1d3e2e439",
+      "metal_plate_metal_2k.jpg": "cc24a1f9aeaae8ef82266b86b6a875391312be113fbab03f6cb0697e5be00fdd"
     }
   },
   "muddy_tracks": {
@@ -218,8 +218,8 @@
     "sha256": {
       "muddy_tracks_diff_2k.jpg": "09d45e99ae5338b4cdb0aa1897519bc096bc38a4249c5042512e5ee74b21125c",
       "muddy_tracks_nor_dx_2k.jpg": "8dbc556c3a369dcf97bbe542444a851a4b9eb9675e0ddd5b79c622306b38b11d",
-      "muddy_tracks_rough_1k.jpg": "5bb7c249f17492e44206ba82b8157a04c93812b8a49eb309d6e76049f6c64be2",
-      "muddy_tracks_ao_1k.jpg": "2361557fea6fcd3db2bf0b598bc7d87803fa774fc8a4fc7ab721bd68794efd98"
+      "muddy_tracks_rough_2k.jpg": "3b14301b357373eec83330655b98261918eb9483627e8d936807d80df566ba5e",
+      "muddy_tracks_ao_2k.jpg": "d2c8bdfc9d20c011817ec41da8036bce14a6fe8e4514973cbb734311f5f06c50"
     }
   },
   "painted_concrete": {
@@ -228,8 +228,8 @@
     "sha256": {
       "painted_concrete_diff_2k.jpg": "558ae59b4b9d159f24686e4ee0a768ea89cbc02f08ede82b91445d57850748b8",
       "painted_concrete_nor_dx_2k.jpg": "7d40dc763a842821e5883633ae1b9722d40aa64c3928fe2f5a146bc299650420",
-      "painted_concrete_rough_1k.jpg": "6b05b85c31f8ab4fe8ddab10968c2b99b1a699ec2e53695a9436347bf982d676",
-      "painted_concrete_ao_1k.jpg": "db9e43683c659a52caacb9098b7c89069600b22c1aaed8ed834f6b2b55c289ff"
+      "painted_concrete_rough_2k.jpg": "136ef5e95e17a8103a2bf311c5f55008a1ca56e57bf5904160491f0a7cde0b65",
+      "painted_concrete_ao_2k.jpg": "6837ea793c47144c95ccb340ff01cf4b53e3a694daf0c324ee3f1acad687fb6b"
     }
   },
   "rock_wall_03": {
@@ -238,8 +238,8 @@
     "sha256": {
       "rock_wall_03_diff_2k.jpg": "2fd8496986659dac6c9fa82b9f9b46830c9e627dd74e311a480070225cbe1f5f",
       "rock_wall_03_nor_dx_2k.jpg": "9bb382588747f53fd4c0fcbcc42f76d0ea0f811da801f82793bee66349f67cb0",
-      "rock_wall_03_rough_1k.jpg": "78be750130296392ec88df1a208d58269c676b8fdfc6f1a613bc07e8852a0a52",
-      "rock_wall_03_ao_1k.jpg": "8798493bb540a430e4041ea71f7a790a6665ef5f46698f4116e642a219647ce2"
+      "rock_wall_03_rough_2k.jpg": "7cd0068d052b31adfd02dbadfd9ef979e932784c0484aa68c46c792c135ec130",
+      "rock_wall_03_ao_2k.jpg": "c3c77a73e3c4118248c22a524edbccc6318dfdf1c7d5bd23f9ab5a67eb57fad5"
     }
   },
   "rubber_tiles": {
@@ -248,8 +248,8 @@
     "sha256": {
       "rubber_tiles_diff_2k.jpg": "a14ed9c9b8235a71ce2d7d0d5d0d949a07b8e895d2b78cb3589a6c755bd95215",
       "rubber_tiles_nor_dx_2k.jpg": "60b0adb951606d8503296269c3412c5acfc04dd7c3a79ab531a009fdd85d2cc5",
-      "rubber_tiles_rough_1k.jpg": "a5b1f7f48bcb1d7d4d6ac87e19a0566a58b097e29292704649c46da60dc207a4",
-      "rubber_tiles_ao_1k.jpg": "47c711325701606fe01cebff7bc5a112c0bc2f1bd9ebc3563f6f6e3c8ad057e9"
+      "rubber_tiles_rough_2k.jpg": "5679ff2440d15093bd60df56460199f3b31cdee14bb7bf1983be3af8b8fa60c2",
+      "rubber_tiles_ao_2k.jpg": "c835737880d737ce1dc9263ebdf80e525d2efba60ff85d9ae6feec4123d28eff"
     }
   },
   "rusted_shutter": {
@@ -258,8 +258,8 @@
     "sha256": {
       "rusted_shutter_diff_2k.jpg": "a4742b708c2249a0b35f45c423456bfa5f5ee10dfcfc14c1c88a29e3752d1223",
       "rusted_shutter_nor_dx_2k.jpg": "c922dad9b368c072ec3bb56ee73a923514dbe45fe9b70727d3d425325eaf70c0",
-      "rusted_shutter_rough_1k.jpg": "57c48aa649a2e7576ac29dae264b43d200369a5d3750dc2209e95a89477e1fb3",
-      "rusted_shutter_ao_1k.jpg": "5c9c84b2b630d92c0c6bcab545267b4b231038ec95f3ef454ccd71b04c10078e"
+      "rusted_shutter_rough_2k.jpg": "4444086fd37eaf2c03b85e6fe8020d53cc681d3307bb31f51b9700644962c83a",
+      "rusted_shutter_ao_2k.jpg": "625f9538a88972c44cd16ac29fce2213244fd7889451ed36c86b4c0e0e72399e"
     }
   },
   "rusty_corrugated_iron": {
@@ -268,8 +268,8 @@
     "sha256": {
       "rusty_corrugated_iron_diff_2k.jpg": "fe43b2ea9e4a13974e5fbbba677ae2a09b8883066dab7106e2cc090b2835b433",
       "rusty_corrugated_iron_nor_dx_2k.jpg": "15ed2c98c8b6865ad39f91a434d1830169ff03f07bdb4a46cc47a3c904747235",
-      "rusty_corrugated_iron_rough_1k.jpg": "dfb122cf86a75c33087ef5e6f727b68cb6e1cf5d388f8d10c9bf36822ab36afb",
-      "rusty_corrugated_iron_ao_1k.jpg": "8e26eb9bea813c11a4d45c25ec7205312f5ae67de2017d18af9f55e6069e493b"
+      "rusty_corrugated_iron_rough_2k.jpg": "d5d5eda48f321f8f7b69c5642b4f37c76692f9a66a7cdc6673843b6640690477",
+      "rusty_corrugated_iron_ao_2k.jpg": "609bee8ab43e67c9cc9803e395cfa4ddee7c3bcf66f17606bb964496152abdbc"
     }
   },
   "rusty_metal": {
@@ -278,8 +278,8 @@
     "sha256": {
       "rusty_metal_diff_2k.jpg": "4971f98ec43391b57f86016e8e9f1afdb6d730ed8057b0a5002138d135bceeae",
       "rusty_metal_nor_dx_2k.jpg": "7315fc6878f23180157fd868e0f09229fa5bac11953f71794b8b18cca69cb65e",
-      "rusty_metal_rough_1k.jpg": "a1b382605b896f2ef591e58527747d3ea7f3f73b8c24d3cdd934dcd4111edfe7",
-      "rusty_metal_ao_1k.jpg": "e2d8cc9a8648d724bbdb014b2ec98eda2599f7ea848e831d1d8923609e9b1300"
+      "rusty_metal_rough_2k.jpg": "a1f6d2a30414918b075fc880eda6f51d937e77c86abd15c0dcadfa61166c75f4",
+      "rusty_metal_ao_2k.jpg": "2e746d7cd46659cb7a372f9c0eff8f8653be96b77d39af22c62e5958aa5a2a04"
     }
   }
 }

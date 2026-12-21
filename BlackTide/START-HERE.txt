@@ -5,7 +5,7 @@ Two-mission standalone source for Unreal Engine 5.5 on Windows
 2. Install Unreal Engine 5.5 and Visual Studio 2022 with Game development with C++ and Windows SDK.
 
 Optional 8K source pack (23.36 GB downloaded from Poly Haven)
-Low includes 2K color and normal maps with 1K masks. High includes all 2K maps.
+Choose one ZIP. HD includes 2K surfaces and Lite includes 1K surfaces.
 For either edition you can skip the optional download and proceed directly to step 3.
 For the full source set, install Python 3.10+ and run Download-8K.cmd in a fresh
 extraction before importing. Alternatively, from the BlackTide folder run

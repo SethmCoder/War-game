@@ -18,8 +18,8 @@ def digest(path):
 
 def resolution(surfaces):
     suffixes={Path(name).stem.rsplit('_',1)[1] for data in surfaces.values() for name in data['sha256']}
-    require(suffixes=={'1k','2k'},'Mixed or unsupported texture resolution')
-    return '_2k'
+    require(suffixes in ({'1k'},{'2k'}),'Mixed or unsupported texture resolution')
+    return '_'+suffixes.pop()
 
 def catalogue(art):
     folder=art/'Scenery'
@@ -44,8 +44,8 @@ def check(art):
     for key,src in surfaces.items():
         require(src['license']=='CC0 1.0' and src['source']=='https://polyhaven.com/a/'+key,key)
         allowed.add(LIB+'Materials/M_'+key)
-        for channel in ('diff','nor_dx','rough','ao')+ (('metal',) if key+'_metal_1k.jpg' in src['sha256'] else ()):
-            name=key+'_'+channel+(suffix if channel in ('diff','nor_dx') else '_1k')
+        for channel in ('diff','nor_dx','rough','ao')+ (('metal',) if key+'_metal'+suffix+'.jpg' in src['sha256'] else ()):
+            name=key+'_'+channel+suffix
             require(name+'.jpg' in src['sha256'],name)
             allowed.add(LIB+'Textures/'+name)
     # The editor writes one manifest after validating each new mesh and its dependency tree.
