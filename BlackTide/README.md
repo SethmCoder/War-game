@@ -6,7 +6,7 @@ Follow START-HERE.txt to build. The map uses the engine Entry world. The game mo
 
 ## Environment textures
 
-HD and Lite use the same 28 surfaces and 115 maps. Both support the optional 8K source download described in START-HERE.txt. The master size is a transfer estimate for unimported PNGs. Unreal package size and video memory usage are unmeasured.
+High and Low use the same 28 surfaces and 115 maps. Both support the optional 8K source download described in START-HERE.txt. The master size is a transfer estimate for unimported PNGs. Unreal package size and video memory usage are unmeasured.
 
 In Unreal, compare foliage clearings with shaded ground, inspect the track and cell edges for seams, and check the new rubber flooring, shutter, retaining wall and vault finishes. Verify normal direction under moving lights. Review streaming pool usage and shader compilation on the target PC before choosing a profile.
 

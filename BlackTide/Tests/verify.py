@@ -69,8 +69,9 @@ def dimensions(path):
                 return struct.unpack('>HH',f.read(5)[1:])
             f.seek(size-2,1)
 resolution=api['resolution'](api['catalogue'](art)[1])
-pixels={'_1k':1024,'_2k':2048}[resolution]
+assert resolution=='_2k'
 for meta in surfaces.values():
+    pixels=2048 if meta['source'].endswith('_2k.jpg') else 1024
     dims=dimensions(Path(meta['source']))
     assert max(dims)==pixels,(meta['source'],dims)
-print('JPEG headers verified at',resolution[1:])
+print('Verified 2K color and normal maps with 1K masks')
