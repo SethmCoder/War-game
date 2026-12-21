@@ -1,0 +1,13 @@
+{
+  "source": "https://polyhaven.com/a/ammo_box",
+  "license": "CC0 1.0",
+  "meshes": 5,
+  "materials": 1,
+  "sha256": {
+    "ammo_box_1k.gltf": "05dd0a1f2a09d170c1274e7d28d001177920d5c325de6c7460f10d4f314b5638",
+    "textures/ammo_box_nor_gl_1k.jpg": "5fc921d93f97646944b4bacae9e8eed1325091103766a8e6477c54bf199e5579",
+    "textures/ammo_box_diff_1k.jpg": "6a21a1ca96526f97bd05b52808986152d3266a056d1dbe90204bf191697f0f56",
+    "textures/ammo_box_arm_1k.jpg": "fc4ce56bc139d7482ea6e59e5410a19f58af07631d02840a6f0bbf08a1b33189",
+    "ammo_box.bin": "7f7211c643fe5fc4e7ec033e644e4fdea18188e15bc55a27972b72e6ff7e1d03"
+  }
+}

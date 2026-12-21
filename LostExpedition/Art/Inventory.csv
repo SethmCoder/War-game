@@ -1,0 +1,18 @@
+source,usage,section,status,origin,format,bytes,sha256,package
+concrete/concrete_diff_1k.jpg,concrete diff,S01,CC0,concrete/LICENSE.md,1024x1024 RGB JPEG,543902,046c0e2aebe31e6043a6bc074e779f6a345f1d823d0ca1c69446c5cabadefa8a,/Game/Expedition/Shared/Textures/concrete_diff_1k
+concrete/concrete_nor_gl_1k.jpg,concrete nor_gl,S01,CC0,concrete/LICENSE.md,1024x1024 RGB JPEG,114447,298a0e93040c9d76d239a894bdf28a9787755ea5f22baa068ffa8075369ee428,/Game/Expedition/Shared/Textures/concrete_nor_gl_1k
+concrete/concrete_rough_1k.jpg,concrete rough,S01,CC0,concrete/LICENSE.md,1024x1024 L JPEG,215714,0dc74e17295160cf2fc214bf22a57fddc68f261e2cbacebb706f5b3fa5d07458,/Game/Expedition/Shared/Textures/concrete_rough_1k
+forest_floor/forest_floor_diff_1k.jpg,forest_floor diff,S01,CC0,forest_floor/LICENSE.md,1024x1024 RGB JPEG,1329853,f12e5adea1741f9eb7a528bfc621f8267885b9530b74c3a8afdb823899bdbf0b,/Game/Expedition/Shared/Textures/forest_floor_diff_1k
+forest_floor/forest_floor_nor_gl_1k.jpg,forest_floor nor_gl,S01,CC0,forest_floor/LICENSE.md,1024x1024 RGB JPEG,1380104,681f3de8c756c4d19bcda33039f953295498f38b1425ce9d56b37d6f97f6e518,/Game/Expedition/Shared/Textures/forest_floor_nor_gl_1k
+forest_floor/forest_floor_rough_1k.jpg,forest_floor rough,S01,CC0,forest_floor/LICENSE.md,1024x1024 RGB JPEG,736353,ece0b331f08c03f3edcd8ab6815b74a5ae20768beef64cd4f96a5b2fa26e116e,/Game/Expedition/Shared/Textures/forest_floor_rough_1k
+Blade.wav,Blade,Shared,synth,sound_design.py,PCM16 mono 24000 Hz 0.360s,17324,f0be3ce6e9ad86a8ebc1f2ce21c05603c41af413dea612d4687dcda89ccb4c17,/Game/Expedition/Shared/Audio/Effects/Blade
+Breakers.wav,Breakers,Shared,synth,ambience.py,PCM16 mono 24000 Hz 12.000s,576044,ce17942682df3e393bc2c60366c66e163374531588a6c9dc791655d5199efdaa,/Game/Expedition/Shared/Audio/Ambience/Breakers
+Canopy.wav,Canopy,Shared,synth,ambience.py,PCM16 mono 24000 Hz 12.000s,576044,1c90c8bf698df1770795487dec9d19be10dd8b92dab4d806040e9353a1b5579f,/Game/Expedition/Shared/Audio/Ambience/Canopy
+Carbine.wav,Carbine,Shared,synth,sound_design.py,PCM16 mono 24000 Hz 0.820s,39404,ac304d0422b96a19f5ece49a28413ccd5875754f1aa6b961170233f626d8b831,/Game/Expedition/Shared/Audio/Effects/Carbine
+Impact.wav,Impact,Shared,synth,sound_design.py,PCM16 mono 24000 Hz 1.800s,86444,7458e6351b71f2da2e7bf018d641a9e446f22ece00dec635b6577a718dc1b9fa,/Game/Expedition/Shared/Audio/Effects/Impact
+LeafStep.wav,LeafStep,Shared,synth,sound_design.py,PCM16 mono 24000 Hz 0.340s,16364,5704d5f5d8fb447f47b9f40c648c2b7479f96fe7a59b8459da199caa5f6d36e3,/Game/Expedition/Shared/Audio/Effects/LeafStep
+Monsoon.wav,Monsoon,Shared,synth,ambience.py,PCM16 mono 24000 Hz 12.000s,576044,c1ebd8311a2fc2405a69be4cc5f0c430995c0546b1d6a5b61945758c79594a4a,/Game/Expedition/Shared/Audio/Ambience/Monsoon
+Pattern.wav,Pattern,Shared,synth,pattern.py,PCM16 mono 24000 Hz 6.000s,288044,b3e8f102a2eeec84a3eef04cc73bfc42cac88cda66744f8e1f46ddf6a1ed2bee,/Game/Expedition/Shared/Audio/Recordings/Pattern
+Receiver.wav,Receiver,Shared,synth,sound_design.py,PCM16 mono 24000 Hz 1.300s,62444,64e4b97bb15b1c917b13e86384ffe148a388163eaaa7f3e78a00301134d69303,/Game/Expedition/Shared/Audio/Effects/Receiver
+Step.wav,Step,Shared,synth,sound_design.py,PCM16 mono 24000 Hz 0.210s,10124,af481825d4cb1a48eaf5a2f23e333ec5bb3e3a942f19c5705ff773bc225cb70c,/Game/Expedition/Shared/Audio/Effects/Step
+Propeller.wav,Propeller,S04,synth,propeller.py,PCM16 mono 24000 Hz 12.000s,576044,198068a7a0fbb92382be4c85f771d418b99d6f3d202ac169edda9961d3c08672,/Game/Expedition/Shared/Audio/Ambience/Propeller

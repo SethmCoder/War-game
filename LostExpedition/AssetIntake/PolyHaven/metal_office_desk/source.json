@@ -1,0 +1,13 @@
+{
+  "source": "https://polyhaven.com/a/metal_office_desk",
+  "license": "CC0 1.0",
+  "meshes": 9,
+  "materials": 1,
+  "sha256": {
+    "metal_office_desk_1k.gltf": "f07032a5ee89aacceebf10fd9fa192c22775ae81861cfb0bdb1594497179373c",
+    "textures/metal_office_desk_nor_gl_1k.jpg": "f57eb004937e46392151b803e0cb1d88983958d01ad11d93df78a82cfcc6c407",
+    "textures/metal_office_desk_diff_1k.jpg": "1f02e3e77e8f82a3600664c991bd45c1c187452d61e9ede4336c6f90f7fa3139",
+    "textures/metal_office_desk_arm_1k.jpg": "752916dd9bf8a163dc7e0d3673900791ee6d558bbe23894263ac92b42387f51b",
+    "metal_office_desk.bin": "65b558f41a75ad4822e31cc2a97eb34ed359199279a6bfbd650deb27cef78767"
+  }
+}

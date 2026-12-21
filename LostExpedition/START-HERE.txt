@@ -1,0 +1,11 @@
+Developer source only. Extract the whole folder to a short writable path such as C:\Games. Keep a backup.
+Use UE 5.5, Visual Studio 2022 with Game development with C++ and Windows SDK.
+Open PowerShell in LostExpedition. Run .\BuildWindows.ps1 -Stage Check
+For a custom engine append -Engine "D:\Epic\UE_5.5"
+Close the editor before running .\BuildWindows.ps1 -Stage Import
+This includes the editor build and approved art import. Check the log and receipt under Saved.
+Open LostExpedition.uproject and test Standalone Game. Repeat Import to check for duplicates.
+Close the editor. Run .\BuildWindows.ps1 -Stage Development
+Test the whole archived Windows folder under Builds. Keep source, Art and AssetIntake private.
+The five held voices are omitted. Do not import the separate candidate library wholesale.
+The Windows steps have not been executed on the development Mac.

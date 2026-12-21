@@ -1,0 +1,13 @@
+{
+  "source": "https://polyhaven.com/a/medical_box",
+  "license": "CC0 1.0",
+  "meshes": 5,
+  "materials": 1,
+  "sha256": {
+    "medical_box_1k.gltf": "ae52391cf95b6ec6505530ad00c098a5bafb173f39371296da3ce9db6808f01f",
+    "textures/medical_box_nor_gl_1k.jpg": "9afa38d3139b6cd9c022e371e3c53d2e8c21ab6cb2326a08e9457c506d82058c",
+    "textures/medical_box_diff_1k.jpg": "64627e4be15f9a83a2d160b62e54bb9963f225c2312671b3d6d82928f7de19a9",
+    "textures/medical_box_arm_1k.jpg": "eb61c506d05506fabd141a1a0caa130e305f81bb75847ab5dba7eaf621ad49c4",
+    "medical_box.bin": "0104f7edd5da4cd1847bf4b3c23d6d4af14c16670827387b1f33048c554da189"
+  }
+}

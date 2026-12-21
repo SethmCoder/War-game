@@ -1,0 +1,13 @@
+{
+  "source": "https://polyhaven.com/a/old_bed_frame",
+  "license": "CC0 1.0",
+  "meshes": 1,
+  "materials": 1,
+  "sha256": {
+    "old_bed_frame_1k.gltf": "661055e76d292ae5ec812f05077a6870414527c2d63947574ea8fc739e16de08",
+    "textures/old_bed_frame_nor_gl_1k.jpg": "4c3d5132ae537a70d30216bb6055273fd00735e13b6c9d5064e0e545227ecba1",
+    "textures/old_bed_frame_diff_1k.jpg": "eb9929f07eb43f530562a6ba05d0653f937474ab76e0e5dccea40ec64744a6e0",
+    "textures/old_bed_frame_arm_1k.jpg": "c1f265ff346ede024bd869f7aaab9421212ebc9bedd4e0478cf0c2bec9dd315e",
+    "old_bed_frame.bin": "1dcb3b5d335bd55d9f5a494adb284260042fc663e5c21b9b581a8b301dfffdd3"
+  }
+}

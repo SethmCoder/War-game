@@ -1,0 +1,10 @@
+{
+  "source": "https://polyhaven.com/a/muddy_tracks",
+  "license": "CC0 1.0",
+  "sha256": {
+    "muddy_tracks_diff_1k.jpg": "7867c9bfc6f6e85d51debddda3974ed68225e96b2cdb385a5518616102710730",
+    "muddy_tracks_rough_1k.jpg": "5bb7c249f17492e44206ba82b8157a04c93812b8a49eb309d6e76049f6c64be2",
+    "muddy_tracks_nor_dx_1k.jpg": "06285caf68ac4f5bce2f1acbcb36b68ac2bb91072e85c7421b5c28a18f1633a0",
+    "muddy_tracks_ao_1k.jpg": "2361557fea6fcd3db2bf0b598bc7d87803fa774fc8a4fc7ab721bd68794efd98"
+  }
+}

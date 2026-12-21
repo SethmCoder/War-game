@@ -1,0 +1,13 @@
+{
+  "source": "https://polyhaven.com/a/metal_tool_chest",
+  "license": "CC0 1.0",
+  "meshes": 7,
+  "materials": 1,
+  "sha256": {
+    "metal_tool_chest_1k.gltf": "2f66fbb723cd52382f73daec184b68d9b36842a488ecaf120e5c3a6354e9dea4",
+    "metal_tool_chest.bin": "c2bde4e96af4aad171e57e00ff78f0aa9e3b603286a2c74cd6d7c2a20c487342",
+    "textures/metal_tool_chest_nor_gl_1k.jpg": "bc5a4009a544a9504849b951afd984d6ac7c5adb0d43c5a08c0a834f8e811a01",
+    "textures/metal_tool_chest_arm_1k.jpg": "d5552ee63ac9bc53527ee1bf19bcbd31d8424bcc15fe9861f79bba917e857828",
+    "textures/metal_tool_chest_diff_1k.jpg": "da37ba2a8d064637c7206cb091597275986e788ce379bee58a96c949cce06511"
+  }
+}

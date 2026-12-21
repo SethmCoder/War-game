@@ -1,0 +1,13 @@
+{
+  "source": "https://polyhaven.com/a/old_military_crate",
+  "license": "CC0 1.0",
+  "meshes": 5,
+  "materials": 1,
+  "sha256": {
+    "old_military_crate_1k.gltf": "ef4b69dca61542c4d724c4807233161129150220695742b5137ed65d8d2e1f24",
+    "textures/old_military_crate_nor_gl_1k.jpg": "88935171626be79c4a44d0c52a33bc8d88b7b232ae48157d639a9ada0ab6e92b",
+    "textures/old_military_crate_diff_1k.jpg": "9e74a72787364fee09a450e442db97a687d237051e98f8ed709af516434e895d",
+    "textures/old_military_crate_arm_1k.jpg": "7b3a94f18f15783d9940fe4bd25316e8daffd0bdcbdfbe3e234b3cbb636bf5da",
+    "old_military_crate.bin": "80eb5ad690aaa6f4f401df0f8e323666bf8f3f9943c7cb703eb37002f5084ce1"
+  }
+}

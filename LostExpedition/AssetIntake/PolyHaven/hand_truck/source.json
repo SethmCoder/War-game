@@ -1,0 +1,13 @@
+{
+  "source": "https://polyhaven.com/a/hand_truck",
+  "license": "CC0 1.0",
+  "meshes": 1,
+  "materials": 1,
+  "sha256": {
+    "hand_truck_1k.gltf": "303029ba829f2975ebed80f6f36e38d57cec87379e7214fcfb7d8e6e921c8e58",
+    "textures/hand_truck_nor_gl_1k.jpg": "8674bbaa5562c24efceef0ab77f374ffe32fa583ef5dc2a44846305aa0fd8f79",
+    "textures/hand_truck_diff_1k.jpg": "a1c528e0c88a03a96b89215eab228083f9dd66a502174936bccc0fe427ce345a",
+    "textures/hand_truck_arm_1k.jpg": "30ceadb1fa303f36dc0372a5681203e69715546219838e1bc0634c274407204c",
+    "hand_truck.bin": "2a7ca50cdfac207defa68f71600f37e7cdd05d35bc94139df5269ea7d8b7a214"
+  }
+}

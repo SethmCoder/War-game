@@ -1,0 +1,10 @@
+{
+  "source": "https://polyhaven.com/a/coast_sand_02",
+  "license": "CC0 1.0",
+  "sha256": {
+    "coast_sand_02_diff_1k.jpg": "6854bc49936d7b2971b579095c21342ad2c8fd1495aa3382b840335202964f53",
+    "coast_sand_02_rough_1k.jpg": "f2b99b9f81c7bd467107f61551ab6517cfa090efcdb10cc19bc2fc4ea347fd7f",
+    "coast_sand_02_nor_dx_1k.jpg": "a74fd1ad4a4c3e00d6e41631b2f62f554344c9e08e923a0a5e40589a32283e50",
+    "coast_sand_02_ao_1k.jpg": "e68c7f1d4ac588ab8e561121fdd7cf594cccfa97164be20bb64bbd1288ac1e3a"
+  }
+}

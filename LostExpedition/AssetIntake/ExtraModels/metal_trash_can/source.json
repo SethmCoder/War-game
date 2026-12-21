@@ -1,0 +1,16 @@
+{
+  "source": "https://polyhaven.com/a/metal_trash_can",
+  "license": "CC0 1.0",
+  "meshes": 8,
+  "materials": 3,
+  "sha256": {
+    "metal_trash_can_1k.gltf": "ccdc55ecfe43db2174c9257891e92551882a874564bb9a7908cafc5268b46c0c",
+    "textures/metal_trash_can_diff_1k.jpg": "920c895a31b1cd2c000123c0592c70c33d46562752987da98070e7e0eebb662f",
+    "textures/metal_trash_can_rust_diff_1k.jpg": "51c44248305b111d978f7e0cbfe4a71ab7f49549968ce37c54b635d74c2cfba1",
+    "textures/metal_trash_can_arm_1k.jpg": "b23dcdb2ed40c1c6cfbd2d2779c6f075025b7269bfbbed2a70c6bdb7167e47fb",
+    "textures/metal_trash_can_rust_nor_gl_1k.jpg": "a5497588e00e5e56db72e701457fc8a46d3a1fa7d9dd7bf9d79e02cada09e84b",
+    "textures/metal_trash_can_nor_gl_1k.jpg": "b977f17aa9d4718ffc91a62868b7171b4479578b8cffd1d32001d92552af81a4",
+    "metal_trash_can.bin": "a9b9f526b655bef865933335f2cfc8c8f0bd1a35fda05b290a93e3061f2b6c8a",
+    "textures/metal_trash_can_rust_arm_1k.jpg": "31a6269e98a3a8b2a2d6db8f58724e0151d5312b5137e6d59b5a2ba873989159"
+  }
+}

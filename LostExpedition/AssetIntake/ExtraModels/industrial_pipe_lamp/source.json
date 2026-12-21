@@ -1,0 +1,14 @@
+{
+  "source": "https://polyhaven.com/a/industrial_pipe_lamp",
+  "license": "CC0 1.0",
+  "meshes": 3,
+  "materials": 2,
+  "sha256": {
+    "industrial_pipe_lamp_1k.gltf": "c5a84037c9183d2966c5659213a0d5190f8fce305153829d81028f6589330af7",
+    "textures/industrial_pipe_lamp_emission_1k.jpg": "fca3fb29d89214d49842cde79125727ff308b4ba1b3912c5ebcc65846cd0cc10",
+    "textures/industrial_pipe_lamp_nor_gl_1k.jpg": "deb1517375d6a054671990ae63735b8b2808038c7406136f0a61ee848acd3377",
+    "textures/industrial_pipe_lamp_diff_1k.jpg": "630c5732f1027a6acd369bac3b44c040ecbaff8f21e491a480c36715f15205ce",
+    "textures/industrial_pipe_lamp_arm_1k.jpg": "ed862bc1d71322cd38efde6e4b1aa6b24b9e85eb950b7e0fc82a98b1c619f7fa",
+    "industrial_pipe_lamp.bin": "75690aa977d3bb011633ed649e058eb43ffef283f3a374f4842e411b25f82775"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "source": "https://polyhaven.com/a/drawer_cabinet",
+  "license": "CC0 1.0",
+  "meshes": 5,
+  "materials": 1,
+  "sha256": {
+    "drawer_cabinet_1k.gltf": "899581e6a041644139a138f909c6ba001684cc55b5d1702e08f01094e20d0617",
+    "textures/drawer_cabinet_arm_1k.jpg": "8f8eefaaadcee247204c5658c2f4d9cac598222336918b01eb48e4190317788c",
+    "textures/drawer_cabinet_nor_gl_1k.jpg": "26d0904ad341353e095ef619d157a5f416be014500475976f1144827cc849faa",
+    "textures/drawer_cabinet_diff_1k.jpg": "0fe270409b54a5609662dda14afaa94af4bd3267dcd83dd824e05fa880d96efb",
+    "drawer_cabinet.bin": "3460b9fe00ffbe779b7f7f2de3b159c214cfec275c06194add0eebd951ee14e9"
+  }
+}

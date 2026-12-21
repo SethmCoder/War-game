@@ -1,0 +1,11 @@
+{
+  "source": "https://polyhaven.com/a/metal_grate_rusty",
+  "license": "CC0 1.0",
+  "sha256": {
+    "metal_grate_rusty_diff_1k.jpg": "dc24176c7cdc8f526611fca206e852179b5fe2be157eea8a180ddd8985347df8",
+    "metal_grate_rusty_rough_1k.jpg": "5784f8e8e8d309382b343b17344ec7a9902ec84b737a6be5f9a4b36195715a8b",
+    "metal_grate_rusty_nor_dx_1k.jpg": "480997f4b4a88375bff6a6f1f691b690b080e786d050b42d78200fdab30d3751",
+    "metal_grate_rusty_metal_1k.jpg": "95be3c731680ce48dc2264cba41ae661355f616337684ca15ae8d63956094dfe",
+    "metal_grate_rusty_ao_1k.jpg": "f836917f48726621ef025e69f6f1235287f6776d4208f589960b17ba16265a56"
+  }
+}

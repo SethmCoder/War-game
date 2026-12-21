@@ -1,0 +1,13 @@
+{
+  "source": "https://polyhaven.com/a/metal_stool_01",
+  "license": "CC0 1.0",
+  "meshes": 1,
+  "materials": 1,
+  "sha256": {
+    "metal_stool_01_1k.gltf": "e69a99778cacbbf0a2447971d8917a2463b411cdd2a50ff2c53c2230b4c43881",
+    "textures/metal_stool_01_nor_gl_1k.jpg": "55d71cb01dd9afba245d4513728ce0cde8b112d5a7e1695a68578445c7b02b82",
+    "textures/metal_stool_01_diff_1k.jpg": "d11949df1f0c59b5a85145395703a2aa7617e76b80759a5ef80b09e1798acb3d",
+    "textures/metal_stool_01_arm_1k.jpg": "eb13e80e9fe232d022b4136e817d4590a7279d8da327d35e525e1aa4cf30e334",
+    "metal_stool_01.bin": "a57dae498990e7b56cba33b64721d1d0b940ca6352248de149740cd4678d451d"
+  }
+}

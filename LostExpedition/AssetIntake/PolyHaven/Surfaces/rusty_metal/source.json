@@ -1,0 +1,10 @@
+{
+  "source": "https://polyhaven.com/a/rusty_metal",
+  "license": "CC0 1.0",
+  "sha256": {
+    "rusty_metal_diff_1k.jpg": "b532f22a08a9c36b5adf785373e213cd635a2d3769cb61196bbf5404cce7cd43",
+    "rusty_metal_rough_1k.jpg": "a1b382605b896f2ef591e58527747d3ea7f3f73b8c24d3cdd934dcd4111edfe7",
+    "rusty_metal_nor_dx_1k.jpg": "c7c52b591ff2f5d09438c245683f9713519925c16d0535ff081975b2691073e0",
+    "rusty_metal_ao_1k.jpg": "e2d8cc9a8648d724bbdb014b2ec98eda2599f7ea848e831d1d8923609e9b1300"
+  }
+}
