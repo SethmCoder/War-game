@@ -36,6 +36,11 @@ button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:4px}
 .guide strong{color:#fff9e9}
 #downloads>a{margin-top:20px}
 @media(max-width:840px){.editions{grid-template-columns:1fr}#downloads{padding-block:44px}.zip{padding:12px}.zip span{letter-spacing:0}.cta{font-size:11px;letter-spacing:1px}}
+.zip{width:100%}.zip:disabled{opacity:.55;cursor:wait}
+#transfer{border:1px solid #78988b;padding:18px;color:var(--gold);overflow-wrap:anywhere}
+#transfer progress{width:100%;accent-color:var(--gold);margin-top:12px}
+#transfer button{display:inline-flex;margin-right:20px}
+[hidden],#transfer [hidden]{display:none}
 </style>
 <main>
 <header><div class="brand"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="30" cy="30" r="22"/><path d="M30 0L36 24 60 30 36 36 30 60 24 36 0 30 24 24Z" fill="currentColor" stroke="none"/><path d="M30 13V47L25 30Z" fill="#11201d" stroke="none"/></svg><span>The Lost Expedition</span></div>
@@ -59,18 +64,20 @@ button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:4px}
 <h3>Black Tide only</h3>
 <p>Track the convoy route through the forest, fight your way to F-4 and solve the vault puzzle. Start with BlackTide/START-HERE.txt.</p>
 <a class="zip" aria-label="Download Black Tide Low, 308 MB" href="https://github.com/SethmCoder/War-game/archive/refs/tags/Black-Tide-Low-6.zip"><b>Low</b><span>308 MB &nbsp; ZIP</span><i aria-hidden="true">↓</i></a>
-<a class="zip" aria-label="Download Black Tide High, 402 MB" href="https://github.com/SethmCoder/War-game/archive/refs/tags/Black-Tide-UE5-5-HD.zip"><b>High</b><span>402 MB &nbsp; ZIP</span><i aria-hidden="true">↓</i></a>
+<button class="zip" data-pack="tide" aria-label="Download Black Tide High, 23.77 GB"><b>High</b><span>23.77 GB &nbsp; ZIP</span><i aria-hidden="true">↓</i></button>
 </article>
 <article>
 <small>02 &nbsp; / &nbsp; FULL GAME SOURCE</small>
 <h3>The Lost Expedition</h3>
 <p>Get Black Tide and all five campaign parts together. Build the two projects separately. After extraction, choose “After Black Tide” in the campaign menu.</p>
 <a class="zip" aria-label="Download Full campaign Low, 642 MB" href="https://github.com/SethmCoder/War-game/archive/refs/tags/Expedition-Full-Low-6.zip"><b>Low</b><span>642 MB &nbsp; ZIP</span><i aria-hidden="true">↓</i></a>
-<a class="zip" aria-label="Download Full campaign High, 736 MB" href="https://github.com/SethmCoder/War-game/archive/refs/tags/Expedition-Full-High-6.zip"><b>High</b><span>736 MB &nbsp; ZIP</span><i aria-hidden="true">↓</i></a>
+<button class="zip" data-pack="full" aria-label="Download Full campaign High, 24.23 GB"><b>High</b><span>24.23 GB &nbsp; ZIP</span><i aria-hidden="true">↓</i></button>
 </article>
 </div>
-<p class="guide"><strong>Low or High?</strong> Low keeps Black Tide’s 2K color and normal maps with lighter 1K masks. High uses 2K throughout the surface set. Campaign files are identical in both full downloads.</p>
-<p class="guide"><strong>Optional 8K originals</strong> &nbsp; Run BlackTide/Download-8K.cmd before importing to fetch 23.36 GB of additional source textures. Requires Python 3.10+.</p>
+<div id="transfer" hidden><output aria-live="polite"></output><progress aria-label="ZIP progress" max="1" value="0" hidden></progress>
+<div><button id="retry" hidden>Retry file</button><button id="cancel" hidden>Cancel download</button></div></div>
+<p class="guide"><strong>Low</strong> &nbsp; Includes 2K color and normal maps with lighter 1K masks. No additional texture download is needed.</p>
+<p class="guide"><strong>High</strong> &nbsp; Includes all 115 original 8K Black Tide maps and the 2K set in one ZIP. Use desktop Chrome or Edge, choose a save location and keep this tab open until the ZIP finishes. Allow at least 50 GB of free space for the ZIP and extraction, plus room for Unreal.</p>
 <p class="guide"><strong>Before you start</strong> &nbsp; Install Visual Studio 2022 with Game development with C++ and the Windows SDK. For the full bundle, read START-HERE.txt at the top level. Keep both folders together. Unreal gameplay and the checkpoint transfer still need testing.</p>
 <a href="#editions">↑ Back to overview</a>
 </section>
@@ -100,6 +107,12 @@ button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:4px}
 <h3>Will I need Unreal Engine?</h3><p>Yes for the source ZIP. To build it on Windows, install Unreal Engine 5.5, Visual Studio 2022 with Game development with C++, and the Windows SDK. The future standalone release will include the runtime files players need.</p>
 <h3>What PC do I need?</h3><p>Minimum hardware requirements are pending performance testing.</p></dialog>
 <dialog id="release" aria-label="Windows release"><button>Close ×</button><h2>Windows PC</h2><p>The Windows build is still in development. The source ZIP includes the Unreal project and assets. It requires compilation before play. A standalone Windows download will follow packaging and testing. No release date has been announced.</p></dialog>
+<script defer src="lib/crc32.umd.min.js"></script>
+<script defer src="lib/md5.umd.min.js"></script>
+<script defer src="lib/sha256.umd.min.js"></script>
+<script defer src="catalog.js"></script>
+<script defer src="archive.js"></script>
+<script defer src="download.js"></script>
 <script src="release.js"></script>
 <script>
 document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.open).showModal());
