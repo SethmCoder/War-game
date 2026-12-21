@@ -1,0 +1,11 @@
+{
+  "source": "https://polyhaven.com/a/corrugated_iron",
+  "license": "CC0 1.0",
+  "sha256": {
+    "corrugated_iron_diff_1k.jpg": "7f3649dd0d056a55a910146f09b1d5298370696a90f511a255fb4c5715bb4b58",
+    "corrugated_iron_rough_1k.jpg": "1addcfc0210fc101f9f12c8e4dbd7a7d2642a5ef76699a8a485f00b5476af357",
+    "corrugated_iron_nor_dx_1k.jpg": "c4128f6553f1cbd805bc14c2cf74587a2173c519671368942e1a5097dba29aee",
+    "corrugated_iron_metal_1k.jpg": "9891bffb56bc778aa71568e7d050f4cd0c4b7a90e31b8e57340dec50255f6f70",
+    "corrugated_iron_ao_1k.jpg": "bbdbe1a1151a2868b9421845c42c171f0b377692dea0a5037884ba8315b0a780"
+  }
+}

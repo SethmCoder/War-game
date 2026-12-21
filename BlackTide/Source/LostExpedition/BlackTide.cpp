@@ -1,0 +1,411 @@
+#include "ExpeditionGameMode.h"
+#include "ExpeditionScenery.h"
+#include "Sound/SoundWave.h"
+#include "Components/AudioComponent.h"
+#include "FieldKit.h"
+#include "ProceduralMeshComponent.h"
+#include "BlackTideRules.h"
+#include "ArchiveGuard.h"
+
+#include "Camera/CameraActor.h"
+#include "ExpeditionGameInstance.h"
+#include "ExpeditionCharacter.h"
+#include "ExpeditionPickup.h"
+#include "Components/StaticMeshComponent.h"
+#include "Engine/StaticMeshActor.h"
+#include "Engine/StaticMesh.h"
+#include "Engine/DirectionalLight.h"
+#include "Engine/SkyLight.h"
+#include "Components/SkyLightComponent.h"
+#include "Engine/ExponentialHeightFog.h"
+#include "Components/ExponentialHeightFogComponent.h"
+#include "Components/DirectionalLightComponent.h"
+#include "Components/SkyAtmosphereComponent.h"
+#include "GameFramework/Controller.h"
+#include "Engine/PointLight.h"
+#include "Components/LightComponent.h"
+#include "Materials/MaterialInstanceDynamic.h"
+#include "Kismet/GameplayStatics.h"
+#include "GameFramework/CharacterMovementComponent.h"
+#include "EngineUtils.h"
+#include "GameFramework/PlayerStart.h"
+#include "ExpeditionPlayerController.h"
+
+namespace
+{
+    const FVector Pass(1000,-480,112), Files(4420,0,112);
+
+    BlackTide::Phase Stage(const UExpeditionGameInstance& State)
+    {
+        return BlackTide::Current(State.CollectedPickups.Contains("BT.Pass"),
+            State.CollectedPickups.Contains("BT.Files"), State.CompletedObjectives.Contains("BT.Extracted"));
+    }
+
+    void Paint(UStaticMeshComponent* Mesh, FLinearColor Tint)
+    {
+        if (auto* Mat = Mesh->CreateDynamicMaterialInstance(0))
+            Mat->SetVectorParameterValue(TEXT("Color"), Tint);
+    }
+}
+
+void AExpeditionGameMode::InitGame(const FString& MapName,const FString& Options,FString& ErrorMessage)
+{
+    Super::InitGame(MapName,Options,ErrorMessage);
+    if (GetWorld()->GetMapName().EndsWith(TEXT("Entry")))
+        GetWorld()->SpawnActor<APlayerStart>(FVector(0,0,100),FRotator::ZeroRotator);
+}
+
+void AExpeditionGameMode::StartPlay()
+{
+    Super::StartPlay();
+    auto* World = GetWorld();
+    auto* Player = Cast<AExpeditionCharacter>(UGameplayStatics::GetPlayerPawn(this,0));
+    if (!Player || !Block || !World->GetMapName().EndsWith(TEXT("Entry"))) return;
+    Landing = Player->GetActorLocation() - FVector(0,0,100);
+    auto Box = [&](FVector Center, FVector Size, FLinearColor Tint, bool Solid = true)
+    {
+        AStaticMeshActor* Actor = World->SpawnActor<AStaticMeshActor>();
+        auto* Mesh = Actor->GetStaticMeshComponent();
+        Mesh->SetMobility(EComponentMobility::Movable);
+        Mesh->SetStaticMesh(Block);
+        Mesh->SetCollisionProfileName(Solid ? TEXT("BlockAllDynamic") : TEXT("NoCollision"));
+        Actor->SetActorLocation(Landing + Center);
+        Actor->SetActorScale3D(Size / 100.);
+        Paint(Mesh,Tint);
+        if(Tint==FLinearColor(.29,.32,.31))
+            FExpeditionScenery::Finish(Mesh,Size.Z>250 ? TEXT("cracked_concrete_wall") : TEXT("asphalt_02"),Size);
+        return Actor;
+    };
+    const FLinearColor Concrete(.29,.32,.31), Steel(.08,.12,.13), Amber(1,.53,.05);
+    World->SpawnActor<ASkyAtmosphere>();
+    auto* Sun = World->SpawnActor<ADirectionalLight>(FVector(0,0,4000),FRotator(-48,35,0));
+    Sun->GetLightComponent()->SetMobility(EComponentMobility::Movable);
+    Sun->GetLightComponent()->SetIntensity(6);
+    if (auto* Light = Cast<UDirectionalLightComponent>(Sun->GetLightComponent()))
+    {
+        Light->SetLightColor(FLinearColor(1,.91,.77));
+        Light->SetDynamicShadowDistanceMovableLight(8500.f);
+        Light->SetDynamicShadowCascades(3);
+    }
+    auto* Mist = World->SpawnActor<AExponentialHeightFog>(Landing,FRotator::ZeroRotator);
+    auto* Humidity = Mist->GetComponent();
+    Humidity->SetMobility(EComponentMobility::Movable);
+    Humidity->SetFogDensity(.033f);
+    Humidity->SetFogHeightFalloff(.19f);
+    Humidity->SetStartDistance(1150.f);
+    Humidity->SetFogInscatteringColor(FLinearColor(.47,.58,.62));
+    for(const TCHAR* Name:{TEXT("Carbine"),TEXT("Impact"),TEXT("Receiver"),TEXT("Step"),TEXT("Canopy"),TEXT("Breakers")})
+    {
+        const FString Path=FString::Printf(TEXT("/Game/Expedition/Shared/Audio/%s.%s"),Name,Name);
+        if(auto* Wave=LoadObject<USoundWave>(nullptr,*Path)) Clips.Add(FName(Name),Wave);
+    }
+    for(FName Loop:{FName("Canopy"),FName("Breakers")})
+        if(auto* Wave=Clips.FindRef(Loop).Get())UGameplayStatics::SpawnSound2D(this,Wave,.22f);
+    auto* Sky=World->SpawnActor<ASkyLight>();
+    Sky->GetLightComponent()->SetMobility(EComponentMobility::Movable);
+    Sky->GetLightComponent()->SetIntensity(.65f);
+    Sky->GetLightComponent()->RecaptureSky();
+    FExpeditionScenery Detail(World->SpawnActor<AActor>(),Landing);
+    for(int Side:{-1,1})
+    {
+        for(int i=0;i<12;++i)
+        {
+            const double X=-540.+i*495;
+            Detail.Place(FString::Printf(TEXT("island_tree_0%d"),1+i%3),{X,Side*(1760.+i%3*130),-65},i*113,1.4+i%4*.23);
+            Detail.Place(TEXT("fern_02_0"),{X,Side*1430.,0},i*47,1.1);
+            Detail.Place(TEXT("fern_02_2"),{X+58,Side*1390.,0},i*71,.9);
+        }
+        Detail.Place(TEXT("concrete_road_barrier_02"),{950,Side*1150.,0},90,1,true);
+        Detail.Place(TEXT("industrial_wall_lamp"),{3342,Side*275.,265},90);
+        Detail.Place(TEXT("hanging_industrial_lamp"),{4100,Side*430.,334},0,.75);
+    }
+    Detail.Place(TEXT("metal_tool_chest"),{3180,-1390,0},90,1,true);
+    Detail.Place(TEXT("portable_generator"),{2710,-1350,0},20,1,true);
+    Detail.Place(TEXT("metal_jerrycan_green"),{2610,-1350,0},12,1,true);
+    Detail.Place(TEXT("barrel_03"),{2510,-1350,0},0,1,true);
+    Detail.Place(TEXT("hand_truck"),{4800,1220,0},110,1,true);
+    Detail.Place(TEXT("wooden_military_crate"),{4770,90,0},90,1,true);
+    Detail.Place(TEXT("metal_office_desk"),{4960,390,0},90,1,true);
+    Detail.Place(TEXT("vintage_radio_transceiver"),{4960,400,79},90);
+    Detail.Place(TEXT("desk_lamp_arm_01"),{4960,325,79},110);
+    Detail.Place(TEXT("medical_box"),{4900,1080,0},15,1,true);
+    Detail.Place(TEXT("worn_metal_rack"),{4950,-310,0},90,1,true);
+    Detail.Place(TEXT("ammo_box"),{3160,1330,0},0,1,true);
+    Box({2200,0,-60},{6000,3200,120},Concrete);
+    Box({0,0,1},{540,540,2},Amber,false);
+    for (int Side : {-1,1})
+    {
+        Box({2200,Side*1550.,200},{6000,100,400},Steel);
+        Box({4200,Side*820.,220},{1700,60,440},Concrete);
+        Box({3380,Side*490.,220},{60,680,440},Concrete);
+        FieldKit::Attach(Box({2200+Side*380.,Side*450.,85},{380,420,170},Steel)->GetStaticMeshComponent(),"ArchiveFreight");
+    }
+    Box({-750,0,200},{100,3100,400},Steel);
+    Box({5150,0,200},{100,3100,400},Steel);
+    FExpeditionScenery::Finish(Box({4200,0,460},{1800,1750,40},Steel)->GetStaticMeshComponent(),TEXT("corrugated_iron"),{1800,1750,40});
+    auto* GateProxy = Box({3380,0,220},{50,300,440},Amber,true);
+    Gate=GateProxy;
+    if (auto* Panel=FieldKit::Build(GateProxy->GetStaticMeshComponent(),"ArchiveGate"))
+    {
+        Panel->SetRelativeLocationAndRotation(FVector(0,0,-50),FRotator(0,90,0));
+        GateProxy->GetStaticMeshComponent()->SetVisibility(false,false);
+    }
+    // Lead-in lines and perimeter marks leave the landing zone legible at night.
+    for(int Side : {-1,1})
+    {
+        Box({0,Side*135.,4},{320,32,4},Steel,false);
+        for(int i=0;i<7;++i)
+            Box({1100.+i*315,Side*174.,1.5},{172,9,3},Amber,false);
+    }
+    Box({0,0,4},{32,250,4},Steel,false);
+    Scanner = Box({2200,0,3},{1600,250,5},FLinearColor(1,.04,.015),false);
+    auto* Light = World->SpawnActor<APointLight>(Landing+FVector(4150,0,350),FRotator::ZeroRotator);
+    Light->GetLightComponent()->SetMobility(EComponentMobility::Movable);
+    Light->GetLightComponent()->SetIntensity(4500);
+    auto Pickup = [&](FVector At, FName Id, FName Item)
+    {
+        Box(At-FVector(0,0,65),{95,125,94},Steel);
+        FTransform Transform(FRotator::ZeroRotator,Landing+At,FVector(.38,.52,.36));
+        auto* Object = World->SpawnActorDeferred<AExpeditionPickup>(
+            AExpeditionPickup::StaticClass(),Transform,nullptr,nullptr,ESpawnActorCollisionHandlingMethod::AlwaysSpawn);
+        Object->ItemId = Item;
+        Object->PersistentId = Id;
+        Object->Mesh->SetStaticMesh(Block);
+        Paint(Object->Mesh,Amber);
+        Object->FinishSpawning(Transform);
+        FieldKit::Attach(Object->Mesh,Id=="BT.Pass"?"Pass":Id=="BT.Files"?"Dossier":"TraumaCase");
+    };
+    // Two side wings open west onto the perimeter lane. Leave the patrol corridor clear.
+    auto Prop=[&](FVector Floor,FVector Size,FName Model)
+    {
+        auto* Proxy=Box(Floor+FVector(0,0,Size.Z*.5),Size,Steel);
+        FieldKit::Attach(Proxy->GetStaticMeshComponent(),Model);
+    };
+    for (int Side : {-1,1})
+    {
+        const double Y=Side*1170.;
+        Box({4230,Y,375},{1700,680,30},Steel);
+        Box({3380,Y+Side*228,180},{40,200,360},Concrete);
+        Box({3380,Y-Side*228,180},{40,200,360},Concrete);
+        auto* Lamp=World->SpawnActor<APointLight>(Landing+FVector(4120,Y,298),FRotator::ZeroRotator);
+        Lamp->GetLightComponent()->SetMobility(EComponentMobility::Movable);
+        Lamp->GetLightComponent()->SetIntensity(3500);
+
+        // Staggered checkpoint parapets leave the central fire lane and both flanks open.
+        Box({730,Side*570.,52},{46,355,104},Concrete);
+        Prop({3040,Side*1300.,0},{215,132,108},"StoresChest");
+    }
+    for (int i=0;i<4;++i) Prop({3620.+350*i,1390,0},{220,100,66},"BarracksCot");
+    Prop({290,-1260,0},{495,224,250},"SaltwaterTruck");
+    Prop({4780,930,0},{130,70,192},"Locker");
+    Prop({4880,-1410,0},{195,78,330},"SwitchRack");
+    Prop({3720,-1330,0},{154,76,128},"FieldDesk");
+    Prop({4670,-990,0},{74,84,164},"BriefingBoard");
+    Prop({2960,-1430,0},{44,44,840},"LatticeMast");
+    Prop({2960,-1430,745},{80,470,170},"RelayArray");
+    Box({2780,-1140,325},{490,660,24},Steel);
+    Box({2990,-1130,156},{40,652,312},Concrete);
+    Prop({4750,-585,0},{74,84,155},"Microscope");
+    Prop({4810,560,0},{154,76,128},"FieldDesk");
+    Box({4330,-610,140},{22,370,280},Concrete);
+    auto Station=[&](FName Id,FName Model,FVector Foot,FVector Size)
+    {
+        const FTransform Pose(FRotator::ZeroRotator,Landing+Foot+FVector(0,0,Size.Z*.5),Size/100.);
+        auto* Site=World->SpawnActorDeferred<AExpeditionPickup>(AExpeditionPickup::StaticClass(),
+            Pose,nullptr,nullptr,ESpawnActorCollisionHandlingMethod::AlwaysSpawn);
+        Site->ItemId=Id;
+        Site->PersistentId=Id;
+        Site->Mesh->SetStaticMesh(Block);
+        Site->Mesh->SetCollisionProfileName(TEXT("BlockAllDynamic"));
+        Site->FinishSpawning(Pose);
+        FieldKit::Attach(Site->Mesh,Model);
+    };
+    Station("BT.Reader","Security",{3280,-227,0},{55,50,145});
+    Station("BT.Kit","StoresChest",{190,390,0},{220,132,108});
+    Station("BT.Observed","Dispatch",{865,905,0},{74,84,137});
+    Station("BT.Bypass","SignalDesk",{2750,-1080,0},{74,84,136});
+    Station("BT.Research","Terminal",{4020,-560,0},{74,84,136});
+    Pickup(Pass,"BT.Pass","Archive pass");
+    Pickup(Files,"BT.Files","Namarra dossier");
+    Pickup({800,480,112},"BT.Med","Field dressing");
+    FieldKit::Attach(Box({480,-260,68},{85,235,136},Steel)->GetStaticMeshComponent(),"FuelBank");
+    ShotCamera = World->SpawnActor<ACameraActor>();
+    for (int Index=0; Index<3; ++Index)
+        Guards.Add(World->SpawnActor<AArchiveGuard>());
+    for (int Index=0;Index<7;++Index)
+        Squad.Add(World->SpawnActor<AArchiveGuard>());
+    SyncWorld();
+    if (auto* PC = Cast<AExpeditionPlayerController>(Player->GetController())) PC->ShowPanel("Title");
+}
+
+void AExpeditionGameMode::Sound(FName Key,FVector Where)
+{
+    if(auto* Wave=Clips.FindRef(Key).Get()) UGameplayStatics::PlaySoundAtLocation(this,Wave,Where,.65f);
+}
+
+FVector AExpeditionGameMode::Target() const
+{
+    const auto* S=GetGameInstance<UExpeditionGameInstance>();
+    const auto& B=BlackTide::Briefs[int(BlackTide::Next(S->CollectedPickups,S->CompletedObjectives))];
+    return Landing+FVector(B.X,B.Y,100);
+}
+FString AExpeditionGameMode::Objective() const
+{
+    const auto* S=GetGameInstance<UExpeditionGameInstance>();
+    return UTF8_TO_TCHAR(BlackTide::Briefs[int(BlackTide::Next(S->CollectedPickups,S->CompletedObjectives))].Text);
+}
+
+bool AExpeditionGameMode::UseStation(FName Key,AExpeditionCharacter* Player)
+{
+    auto* S=GetGameInstance<UExpeditionGameInstance>();
+    auto& Done=S->CompletedObjectives;
+    auto& Taken=S->CollectedPickups;
+    const FName Flag=Key=="BT.Reader"?FName("BT.Access"):Key;
+    if(Done.Contains(Flag)){Notify(TEXT("Already recorded"));return true;}
+    if(!BlackTide::Allowed(TCHAR_TO_UTF8(*Key.ToString()),Taken,Done)){Notify(Objective());return true;}
+    if(Key=="BT.Bypass")S->DiscoveredLocations.AddUnique("Signals");
+    if(Key=="BT.Kit") Player->Gun.Spare=BlackTide::Resupply(Player->Gun.Spare);
+    else if(Key=="BT.Reader"){Gate->SetActorHiddenInGame(true);Gate->SetActorEnableCollision(false);}
+    else if(Key=="BT.Observed")S->DiscoveredLocations.AddUnique("Perimeter");
+    else if(Key=="BT.Research")S->DiscoveredLocations.AddUnique("Saltwater");
+    else if(Key!="BT.Bypass")return false;
+    Done.AddUnique(Flag);
+    Sound("Receiver",Player->GetActorLocation());
+    Checkpoint();
+    Feedback=(Key=="BT.Bypass"?FString(TEXT("Moss    Sweep disabled.  ")):Key=="BT.Research"?FString(TEXT("Ward    The trial seal matches.  ")):FString())+Feedback;
+    return true;
+}
+
+void AExpeditionGameMode::StartRaid()
+{
+    if (!Gate) return;
+    auto* State = GetGameInstance<UExpeditionGameInstance>();
+    auto* P = CastChecked<AExpeditionCharacter>(UGameplayStatics::GetPlayerPawn(this,0));
+    State->CollectedPickups.Reset();
+    State->CompletedObjectives.Reset();
+    State->DiscoveredLocations.Reset();
+    P->Inventory.Reset();
+    P->EquippedWeapon = "Carbine";
+    P->AddItem("Carbine");
+    P->Gun = {};
+    P->Gun.Spare=24;
+    P->Health = P->Stamina = 100;
+    P->UnCrouch();
+    P->SetActorLocationAndRotation(Landing+FVector(0,0,100),FRotator::ZeroRotator);
+    P->GetController()->SetControlRotation(FRotator(-10,0,0));
+    for (TActorIterator<AExpeditionPickup> It(GetWorld()); It; ++It) It->SetCollected(false);
+    Feedback.Empty();
+    SyncWorld();
+    Checkpoint();
+    BeginScene(RaidCombat::Scene::Contact);
+}
+
+void AExpeditionGameMode::SyncWorld()
+{
+    if (!Gate) return;
+    FinishScene();
+    DeployGuards();
+    Gunshot = UnderAim = false;
+    RaidOver = Stage(*GetGameInstance<UExpeditionGameInstance>()) == BlackTide::Phase::Extracted;
+    Muster();
+    const bool Open=GetGameInstance<UExpeditionGameInstance>()->CompletedObjectives.Contains("BT.Access");
+    Gate->SetActorEnableCollision(!Open);
+    Gate->SetActorHiddenInGame(Open);
+    Suspicion = Exposure = Clock = 0;
+    if (auto* P = Cast<AExpeditionCharacter>(UGameplayStatics::GetPlayerPawn(this,0)))
+    {
+        P->ResetAction();
+        P->GetCharacterMovement()->StopMovementImmediately();
+    }
+}
+
+void AExpeditionGameMode::Checkpoint()
+{
+    auto* State = GetGameInstance<UExpeditionGameInstance>();
+    Feedback = State->SaveCampaign(Cast<AExpeditionCharacter>(UGameplayStatics::GetPlayerPawn(this,0)),1)
+        ? TEXT("Checkpoint saved") : TEXT("Checkpoint failed");
+}
+
+void AExpeditionGameMode::Tick(float Delta)
+{
+    Super::Tick(Delta);
+    if (!Gate) return;
+    if (InScene()) { Direct(Delta); return; }
+    auto* P = Cast<AExpeditionCharacter>(UGameplayStatics::GetPlayerPawn(this,0));
+    if (!P) return;
+    auto* State = GetGameInstance<UExpeditionGameInstance>();
+    const auto Phase = Stage(*State);
+    const FVector Local = P->GetActorLocation()-Landing;
+    if (Phase == BlackTide::Phase::Extracted)
+    {
+        Scanner->SetActorHiddenInGame(true);
+        P->GetCharacterMovement()->StopMovementImmediately();
+        return;
+    }
+    const bool Active=!State->CompletedObjectives.Contains("BT.Bypass");
+    Scanner->SetActorHiddenInGame(!Active);
+    if(Feedback!=LastFeedback){LastFeedback=Feedback;Fade=5;}
+    else if((Fade-=Delta)<=0)Feedback.Reset();
+    if(BlackTide::InjuryDue(BlackTide::Next(State->CollectedPickups,State->CompletedObjectives),Local.X))
+    {
+        State->CompletedObjectives.AddUnique("BT.Concussion");
+        P->Health=BlackTide::BlastHealth(P->Health);
+        Sound("Impact",P->GetActorLocation());
+        Checkpoint();
+        BeginScene(RaidCombat::Scene::Blast);
+        return;
+    }
+    if (Phase == BlackTide::Phase::Escape && !State->CompletedObjectives.Contains("BT.Archive"))
+    {
+        State->CompletedObjectives.Add("BT.Archive");
+        State->DiscoveredLocations.AddUnique("Namarra Archipelago");
+        Checkpoint();
+        BeginScene(RaidCombat::Scene::Dossier);
+        return;
+    }
+    if (BlackTide::CanExtract(Phase,Local.X,Local.Y,Local.Z))
+    {
+        State->CompletedObjectives.AddUnique("BT.Extracted");
+        Exposure = 0;
+        Checkpoint();
+        Scanner->SetActorHiddenInGame(true);
+        RaidOver = true;
+        BeginScene(RaidCombat::Scene::Extraction);
+        return;
+    }
+    UnderAim = false;
+    Suspicion=0;
+    const float PreviousHealth = P->Health;
+    for (AArchiveGuard* Guard : Guards)
+    {
+        const bool Heard = Gunshot && FVector::Dist2D(P->GetActorLocation(),Guard->GetActorLocation()) < 2600;
+        Guard->Advance(Delta,P,Heard,false);
+        Suspicion=FMath::Max(Suspicion,Guard->Senses.Awareness);
+        UnderAim |= Guard->Brain.State == RaidCombat::Mode::Aim;
+    }
+    SquadTick(Delta,P);
+    Gunshot = false;
+    if (P->Health < PreviousHealth) Feedback = TEXT("Taking fire   /   Break sight");
+    Clock += Delta;
+    const float Sweep = 1400.f * FMath::Sin(Clock * (Phase == BlackTide::Phase::Escape ? .25f : .18f));
+    Scanner->SetActorLocation(Landing+FVector(2200,Sweep,3));
+    // The sensor looks down the lane from the archive side. Crates interrupt its sight.
+    const bool Seen = Active && BlackTide::InScanner(Local.X,Local.Y,Local.Z,Sweep) &&
+        !GetWorld()->LineTraceTestByChannel(Landing+FVector(3160,Sweep,150),P->GetActorLocation(),
+            ECC_Visibility,FCollisionQueryParams(NAME_None,false,P));
+    Exposure = BlackTide::Exposure(Exposure,Seen,Delta);
+    if (Exposure >= 1)
+    {
+        Exposure = 0;
+        P->Health -= 25;
+        Feedback = TEXT("Detected   /   Take cover");
+    }
+    if (P->Health <= 0)
+    {
+        if(State->LoadCampaign(P,1)){SyncWorld();Feedback=TEXT("Checkpoint restored");return;}
+        P->Health = 100;
+        P->SetActorLocation(Landing+FVector(Phase == BlackTide::Phase::Escape ? 3900 : 0,0,100));
+        SyncWorld();
+        Feedback = TEXT("Regrouped");
+    }
+}

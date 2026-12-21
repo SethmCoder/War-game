@@ -1,0 +1,33 @@
+{
+  "cracked_concrete_wall": {
+    "source": "https://polyhaven.com/a/cracked_concrete_wall",
+    "license": "CC0 1.0",
+    "sha256": {
+      "cracked_concrete_wall_diff_1k.jpg": "f910cbaff5a0fbd778a8c41947ac826f2313e70e9b4077bc39221a417fa8d5b4",
+      "cracked_concrete_wall_rough_1k.jpg": "0f18937de6a05b34797d2ddaac5a3996e922696431161d312b7304ac1b110312",
+      "cracked_concrete_wall_nor_dx_1k.jpg": "18d6ff94afa6c26c0e4269edae6a3f15c6cd800b3a09749b2aff24795da448be",
+      "cracked_concrete_wall_ao_1k.jpg": "e19ff9fc40db5a881177a548a66015c3c14795a6e62305cf8c1b9df9dfbe611b"
+    }
+  },
+  "asphalt_02": {
+    "source": "https://polyhaven.com/a/asphalt_02",
+    "license": "CC0 1.0",
+    "sha256": {
+      "asphalt_02_diff_1k.jpg": "1aa5ce99f58a625c71d48cfc3e68b65ca85ccb00f39e045c0a928608a0ea25ed",
+      "asphalt_02_rough_1k.jpg": "70ba3edc65525eb4dc366cf010ca7ae0bd34e0251ff0225c2dad627a873d0712",
+      "asphalt_02_nor_dx_1k.jpg": "789ceaee56f6e85b7e5837e8b0fd472ff3637ec7c72b1002b7b56eaf667d9b8c",
+      "asphalt_02_ao_1k.jpg": "c7397b4187c53203592c68d1d52ce92cc42981c2154b15b9a685f2b5205a260d"
+    }
+  },
+  "corrugated_iron": {
+    "source": "https://polyhaven.com/a/corrugated_iron",
+    "license": "CC0 1.0",
+    "sha256": {
+      "corrugated_iron_diff_1k.jpg": "7f3649dd0d056a55a910146f09b1d5298370696a90f511a255fb4c5715bb4b58",
+      "corrugated_iron_rough_1k.jpg": "1addcfc0210fc101f9f12c8e4dbd7a7d2642a5ef76699a8a485f00b5476af357",
+      "corrugated_iron_nor_dx_1k.jpg": "c4128f6553f1cbd805bc14c2cf74587a2173c519671368942e1a5097dba29aee",
+      "corrugated_iron_metal_1k.jpg": "9891bffb56bc778aa71568e7d050f4cd0c4b7a90e31b8e57340dec50255f6f70",
+      "corrugated_iron_ao_1k.jpg": "bbdbe1a1151a2868b9421845c42c171f0b377692dea0a5037884ba8315b0a780"
+    }
+  }
+}

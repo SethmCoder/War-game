@@ -1,0 +1,202 @@
+#include "ExpeditionHUD.h"
+#include "ExpeditionGameInstance.h"
+#include "ExpeditionCharacter.h"
+#include "ExpeditionPlayerController.h"
+#include "ExpeditionGameMode.h"
+#include "ExpeditionPickup.h"
+#include "Engine/Canvas.h"
+#include "Engine/World.h"
+
+void AExpeditionHUD::DrawHUD()
+{
+    auto* PC = Cast<AExpeditionPlayerController>(GetOwningPlayerController());
+    auto* Player = PC ? Cast<AExpeditionCharacter>(PC->GetPawn()) : nullptr;
+    auto* Raid = GetWorld()->GetAuthGameMode<AExpeditionGameMode>();
+    if (!Player || !Raid || !Canvas) return;
+    const float W = Canvas->SizeX, H = Canvas->SizeY;
+    const float S = FMath::Min(W/1280.f,H/720.f);
+    const FLinearColor Ink(.01,.024,.025,.88), Paper(.9,.95,.89), Gold(1,.68,.18);
+    auto Text = [&](FString Value, float X, float Y, float Size = 1.4f)
+    {
+        DrawText(Value,Paper,X*S,Y*S,nullptr,Size*S);
+    };
+    if (Raid->InScene())
+    {
+        DrawRect(FLinearColor::Black,0,0,W,80*S);
+        DrawRect(FLinearColor::Black,0,H-80*S,W,80*S);
+        if(!Raid->Subtitle.IsEmpty())Text(Raid->Subtitle,60,H/S-52,1.32);
+        Text(TEXT("Enter    Skip"),W/S-160,32,1.1);
+        return;
+    }
+    const auto* Campaign=PC->GetGameInstance<UExpeditionGameInstance>();
+    const auto& Done=Campaign->CompletedObjectives;
+    const FVector Here = Player->GetActorLocation();
+    const FVector Goal = Raid->Target();
+    if (PC->Panel != NAME_None)
+    {
+        DrawRect(Ink,0,0,W,H);
+        const auto PanelButton=[&](FName Key,float X,float Y,float Width)
+        {
+            const FVector2D Pos((X-8)*S,(Y-6)*S),Size(Width*S,36*S);
+            AddHitBox(Pos,Size,Key,true);
+            float MX=0,MY=0;
+            if(PC->GetMousePosition(MX,MY)&&MX>=Pos.X&&MY>=Pos.Y&&MX<Pos.X+Size.X&&MY<Pos.Y+Size.Y)
+                DrawRect(Gold,Pos.X,Pos.Y+Size.Y-2,Size.X,2);
+        };
+        if (PC->Panel == "Title")
+        {
+            DrawRect(Gold,114*S,141*S,4*S,115*S);
+            Text(TEXT("THE LOST EXPEDITION     /     STANDALONE MISSION"),142,143,1.2);
+            Text(TEXT("OPERATION BLACK TIDE"),142,178,3.5);
+            Text(TEXT("SALTWATER ARCHIVE     /     CAPT. ELIAS WARD     /     8 PERSONNEL"),142,263);
+            PanelButton("Start",120,335,340);
+            if(Campaign->HasCampaign(1))PanelButton("Restore",120,400,365);
+            if(Campaign->HasCampaign(0))PanelButton("Manual",545,400,300);
+            PanelButton("Screen",120,455,197);
+            PanelButton("Exit",325,455,230);
+            Text(TEXT("Enter    New operation"),120,335,1.8);
+            if(Campaign->HasCampaign(1)) Text(TEXT("F8    Restore checkpoint"),120,400);
+            if(Campaign->HasCampaign(0)) Text(TEXT("F9    Manual save"),545,400);
+            Text(TEXT("F11    Fullscreen"),120,455);
+            Text(TEXT("Q    Exit game"),325,455);
+            Text(Raid->Feedback,120,560);
+            return;
+        }
+        Text(TEXT("BLACK TIDE    /    ")+PC->Panel.ToString().ToUpper(),100,70,2);
+        PanelButton("Resume",100,640,196);
+        Text(TEXT("Esc    Resume"),100,640);
+        if(PC->Panel=="Inventory" && Player->Inventory.Contains("Field dressing"))PanelButton("Heal",100,340,390);
+        if (PC->Panel == "Inventory")
+        {
+            int Row = 0;
+            for (const auto& Item : Player->Inventory)
+                Text(FString::Printf(TEXT("%s    x%d"),*Item.Key.ToString(),Item.Value),100,160+40*Row++);
+            if (!Row) Text(TEXT("Pack empty"),100,160);
+            if (Player->Inventory.Contains("Field dressing")) Text(TEXT("H    Apply dressing   +35 HP"),100,340);
+            if (Player->Inventory.Contains("Namarra dossier"))
+            {
+                Text(TEXT("TRANSIT ORDER   /   NAMARRA"),100,410);
+                Text(TEXT("Weapons trials moved offshore. Naval clearance required."),100,450);
+                Text(TEXT("The seal on this copy matches no Directorate filing code."),100,490);
+            }
+        }
+        else if (PC->Panel=="Journal")
+        {
+            Text(TEXT("MEMORY ARCHIVE    /    CAPTAIN ELIAS WARD"),100,142,1.65);
+            if(!Done.Contains("BT.Kit") && !Done.Contains("BT.Observed"))Text(TEXT("No recollections recorded."),100,217);
+            if(Done.Contains("BT.Kit")){
+                Text(TEXT("The military past    /    Personal account"),100,210);
+                Text(TEXT("Reyes caught me checking every pouch again. Arlen took the rear count."),100,247,1.17);
+            }
+            if(Done.Contains("BT.Observed")){
+                Text(TEXT("The field telephone    /    Recollection"),100,320);
+                Text(TEXT("At the river, two spotters called clear. It was one voice carried back along the line."),100,357,1.17);
+            }
+            if(Done.Contains("BT.Concussion")){
+                Text(TEXT("The archive door    /    Incomplete"),100,430);
+                Text(TEXT("Moss heard me give the all clear twice. I cannot account for the interval."),100,467,1.17);
+            }
+            if(Done.Contains("BT.Archive"))Text(TEXT("Independent record    /    Transit order recovered. Open Tab to inspect."),100,561,1.15);
+        }
+        else if (PC->Panel == "Map")
+        {
+            Text(TEXT("LOCAL PLAN    /    Archive to the east"),100,140);
+            auto Mark = [&](FVector V,float X,float Y,FLinearColor Color)
+            {
+                FVector D = V-Raid->Landing;
+                DrawRect(Color,(260+D.X*.15-X*.075)*S,(380+D.Y*.15-Y*.075)*S,X*.15*S,Y*.15*S);
+            };
+            Mark(Raid->Landing+FVector(2200,0,0),6000,3200,FLinearColor(.09,.16,.14));
+            if(Done.Contains("BT.Observed") || Done.Contains("BT.Access"))
+            {
+                Mark(Raid->Landing+FVector(4200,0,0),1700,1640,FLinearColor(.28,.36,.32));
+                for(int Side:{-1,1}) Mark(Raid->Landing+FVector(2200+Side*380.,Side*450.,0),380,420,FLinearColor(.15,.23,.22));
+                Mark(Raid->Landing+FVector(2750,-1080,0),140,140,Done.Contains("BT.Bypass")?Paper:Gold);
+                Text(TEXT("Signals"),704,187,1.0);
+            }
+            if(Done.Contains("BT.Observed") || Done.Contains("BT.Access") || !Done.Contains("BT.Kit"))
+                Mark(Goal,130,130,Gold);
+            Mark(Here,75,75,Paper);
+            Text(TEXT("White    Ward        Gold    Objective"),600,640);
+        }
+        else
+        {
+            Text(Raid->Objective(),100,150);
+            Text(TEXT("J    Memory archive          G    Squad order"),100,190);
+            Text(TEXT("Tab    Inventory       M    Local plan       F11    Fullscreen"),100,230);
+            Text(TEXT("F5    Save       F9    Load manual save       F8    Load checkpoint"),100,280);
+            Text(TEXT("WASD    Move       Shift    Sprint       Ctrl    Crouch       Space    Jump"),100,370);
+            Text(TEXT("Mouse    Look       Wheel    Zoom       E    Interact"),100,420);
+            Text(TEXT("Right mouse    Aim       Left mouse    Fire       R    Reload"),100,465);
+            Text(TEXT("G    Hold or follow       Avoid the red sweep       Q    Title"),100,505);
+            Text(Raid->Feedback,100,550);
+            int Index=0;
+            for(FName Key:{FName("Pack"),FName("Plan"),FName("Journal"),FName("Save"),FName("Manual"),FName("Restore"),FName("Exit")})
+            {
+                const float Y=148+Index*56;
+                const TCHAR* Labels[]={TEXT("Inventory"),TEXT("Local plan"),TEXT("Memories"),TEXT("Save game"),TEXT("Load save"),TEXT("Checkpoint"),TEXT("Title")};
+                PanelButton(Key,1000,Y,192);
+                Text(Labels[Index],1000,Y,1.22f);
+                ++Index;
+            }
+        }
+        return;
+    }
+    if(Raid->RaidOver)
+    {
+        const auto* State=PC->GetGameInstance<UExpeditionGameInstance>();
+        DrawRect(Ink,120*S,148*S,990*S,420*S);
+        Text(TEXT("OPERATION COMPLETE"),164,190,3);
+        Text(TEXT("Saltwater Archive    /    Intelligence recovered"),164,281);
+        Text(TEXT("Namarra Archipelago. Six islands. A classified naval program."),164,324);
+        Text(State->CompletedObjectives.Contains("BT.Bypass")?TEXT("Signals    /    Scanner disabled"):TEXT("Signals    /    Scanner left active"),164,376);
+        Text(TEXT("Enter    Return to title"),164,486,1.6);
+        return;
+    }
+    if(Raid->Suspicion>.02f)DrawRect(Gold,W/2-70*S,H*.23f,140*S*Raid->Suspicion,4*S);
+    Text(Raid->Orders.Hold?TEXT("G    Regroup"):TEXT("G    Hold position"),29,87,1.05);
+    DrawRect(Ink,20*S,20*S,224*S,56*S);
+    DrawRect(FLinearColor(.75,.14,.1),32*S,32*S,2*S*Player->Health,12*S);
+    DrawRect(FLinearColor(.36,.68,.32),32*S,54*S,2*S*Player->Stamina,8*S);
+    DrawRect(Ink,W-470*S,20*S,450*S,56*S);
+    Text(Raid->Objective(),W/S-456,28,1.25);
+    Text(FString::Printf(TEXT("%.0f m   /   M   Local plan"),FVector::Dist2D(Here,Goal)/100.),W/S-456,52,1.1);
+    DrawRect(Paper,W/2-2,H/2-2,4,4);
+    if (auto* Pickup = Cast<AExpeditionPickup>(Player->InteractionTarget()))
+    {
+        const auto Key=Pickup->PersistentId;
+        const FString Action=Key=="BT.Kit"?TEXT("Check kit"):Key=="BT.Bypass"?TEXT("Disable scanner"):
+            Key=="BT.Reader"?TEXT("Use archive pass"):Key=="BT.Research"?TEXT("Check trial seal"):
+            Key=="BT.Observed"?TEXT("View perimeter feed"):Pickup->ItemId.ToString();
+        Text(TEXT("E    ")+Action,W/S/2-100,H/S/2+36);
+    }
+    if (Raid->Exposure > 0)
+        DrawRect(Gold,W/2-100*S,H*.35f,200*S*Raid->Exposure,6*S);
+    Text(Raid->Feedback,28,H/S-55);
+    if (Raid->UnderAim) Text(TEXT("IN SIGHTS"),W/S/2-48,H/S*.29,1.15);
+    if (Player->EquippedWeapon=="Carbine")
+    {
+        const auto& Gun = Player->Gun;
+        const FString Status = Gun.Reloading ? TEXT("Reloading") : Gun.Loaded ? TEXT("Carbine") :
+            Gun.Spare ? TEXT("R    Reload") : TEXT("Empty");
+        Text(FString::Printf(TEXT("%s    %d / %d"),*Status,Gun.Loaded,Gun.Spare),W/S-230,H/S-55);
+    }
+    else Text(Player->EquippedWeapon.IsNone() ? FString(TEXT("Unarmed")) : Player->EquippedWeapon.ToString(),W/S-160,H/S-55);
+}
+
+void AExpeditionHUD::NotifyHitBoxClick(FName Key)
+{
+    auto* PC=Cast<AExpeditionPlayerController>(GetOwningPlayerController());
+    if(!PC || PC->Panel.IsNone())return;
+    if(Key=="Start")PC->BeginRaid();
+    else if(Key=="Restore")PC->LoadCheckpoint();
+    else if(Key=="Manual")PC->LoadManual();
+    else if(Key=="Save")PC->SaveManual();
+    else if(Key=="Screen")PC->Fullscreen();
+    else if(Key=="Exit")PC->ExitGame();
+    else if(Key=="Heal")PC->Heal();
+    else if(Key=="Resume")PC->CloseMenu();
+    else if(Key=="Pack")PC->OpenInventory();
+    else if(Key=="Plan")PC->OpenMap();
+    else if(Key=="Journal")PC->Journal();
+}
