@@ -1,0 +1,155 @@
+{
+  "cracked_concrete_wall": {
+    "source": "https://polyhaven.com/a/cracked_concrete_wall",
+    "license": "CC0 1.0",
+    "sha256": {
+      "cracked_concrete_wall_diff_1k.jpg": "f910cbaff5a0fbd778a8c41947ac826f2313e70e9b4077bc39221a417fa8d5b4",
+      "cracked_concrete_wall_rough_1k.jpg": "0f18937de6a05b34797d2ddaac5a3996e922696431161d312b7304ac1b110312",
+      "cracked_concrete_wall_nor_dx_1k.jpg": "18d6ff94afa6c26c0e4269edae6a3f15c6cd800b3a09749b2aff24795da448be",
+      "cracked_concrete_wall_ao_1k.jpg": "e19ff9fc40db5a881177a548a66015c3c14795a6e62305cf8c1b9df9dfbe611b"
+    }
+  },
+  "asphalt_02": {
+    "source": "https://polyhaven.com/a/asphalt_02",
+    "license": "CC0 1.0",
+    "sha256": {
+      "asphalt_02_diff_1k.jpg": "1aa5ce99f58a625c71d48cfc3e68b65ca85ccb00f39e045c0a928608a0ea25ed",
+      "asphalt_02_rough_1k.jpg": "70ba3edc65525eb4dc366cf010ca7ae0bd34e0251ff0225c2dad627a873d0712",
+      "asphalt_02_nor_dx_1k.jpg": "789ceaee56f6e85b7e5837e8b0fd472ff3637ec7c72b1002b7b56eaf667d9b8c",
+      "asphalt_02_ao_1k.jpg": "c7397b4187c53203592c68d1d52ce92cc42981c2154b15b9a685f2b5205a260d"
+    }
+  },
+  "corrugated_iron": {
+    "source": "https://polyhaven.com/a/corrugated_iron",
+    "license": "CC0 1.0",
+    "sha256": {
+      "corrugated_iron_diff_1k.jpg": "7f3649dd0d056a55a910146f09b1d5298370696a90f511a255fb4c5715bb4b58",
+      "corrugated_iron_rough_1k.jpg": "1addcfc0210fc101f9f12c8e4dbd7a7d2642a5ef76699a8a485f00b5476af357",
+      "corrugated_iron_nor_dx_1k.jpg": "c4128f6553f1cbd805bc14c2cf74587a2173c519671368942e1a5097dba29aee",
+      "corrugated_iron_metal_1k.jpg": "9891bffb56bc778aa71568e7d050f4cd0c4b7a90e31b8e57340dec50255f6f70",
+      "corrugated_iron_ao_1k.jpg": "bbdbe1a1151a2868b9421845c42c171f0b377692dea0a5037884ba8315b0a780"
+    }
+  },
+  "concrete_moss": {
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/concrete_moss",
+    "sha256": {
+      "concrete_moss_diff_1k.jpg": "7a3f88bcdf20c2b6b1851549594611c0c24677d4f42c669a21d4367b8f5aeacc",
+      "concrete_moss_nor_dx_1k.jpg": "16f2d9c04c49aa863f6a7f17706146a47204735b72d8a71203046e84b128a579",
+      "concrete_moss_rough_1k.jpg": "ca41216de508cf2afd619e2e617bbb620082b22f20e75dd80c6c415ce1e6d95c",
+      "concrete_moss_ao_1k.jpg": "333dae284718001829c2ac46b2e83e6fba21c3d929fffcf7a43866776961337f"
+    }
+  },
+  "forest_floor": {
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/forest_floor",
+    "sha256": {
+      "forest_floor_diff_1k.jpg": "f12e5adea1741f9eb7a528bfc621f8267885b9530b74c3a8afdb823899bdbf0b",
+      "forest_floor_nor_dx_1k.jpg": "d06df3ff9f49436cfd7313db1191a69333e6fe0146fe822e02c487f47570b087",
+      "forest_floor_rough_1k.jpg": "ece0b331f08c03f3edcd8ab6815b74a5ae20768beef64cd4f96a5b2fa26e116e",
+      "forest_floor_ao_1k.jpg": "da7779f149d79af3cd1aca81cae3bff94fc394d476d8ffd7ed7edf7be03eafaa"
+    }
+  },
+  "muddy_tracks": {
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/muddy_tracks",
+    "sha256": {
+      "muddy_tracks_diff_1k.jpg": "7867c9bfc6f6e85d51debddda3974ed68225e96b2cdb385a5518616102710730",
+      "muddy_tracks_nor_dx_1k.jpg": "06285caf68ac4f5bce2f1acbcb36b68ac2bb91072e85c7421b5c28a18f1633a0",
+      "muddy_tracks_rough_1k.jpg": "5bb7c249f17492e44206ba82b8157a04c93812b8a49eb309d6e76049f6c64be2",
+      "muddy_tracks_ao_1k.jpg": "2361557fea6fcd3db2bf0b598bc7d87803fa774fc8a4fc7ab721bd68794efd98"
+    }
+  },
+  "gravel_road": {
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/gravel_road",
+    "sha256": {
+      "gravel_road_diff_1k.jpg": "bccbb077a825bdd0eb6f607939578a6ee549822824278fb3a828f6eed3d05d45",
+      "gravel_road_nor_dx_1k.jpg": "2685806f076d8f604b5ce7640d503f7e33ea6c22b1fc135d69cea3dc16495ce7",
+      "gravel_road_rough_1k.jpg": "de602a8ce72aea4ef931b25c9b15fb5e38636bfb32c7df91d0656f7aace193b0",
+      "gravel_road_ao_1k.jpg": "edc97d68db30ab6e3a75aebe155e958e424919d8a27691905b64cb9c49d15b27"
+    }
+  },
+  "hangar_concrete_floor": {
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/hangar_concrete_floor",
+    "sha256": {
+      "hangar_concrete_floor_diff_1k.jpg": "8c365cc65bc3026045c4e3ecba9642cbe0bee1cf705edafe4a8fed5b78c08a4d",
+      "hangar_concrete_floor_nor_dx_1k.jpg": "09fe55cc4664f786c880a2d5f37fd6e721732c84fee41c98e2bbe2c523639f13",
+      "hangar_concrete_floor_rough_1k.jpg": "84c37e42dd93de6c3743c7bca3558a7264cc6b8be3d0ae74babe0cdf98d5f877",
+      "hangar_concrete_floor_ao_1k.jpg": "90d9f5e3a4146f28cc74a64e199eb62ec6d4e1b68084a0fbd910bed9fc553dfe"
+    }
+  },
+  "metal_grate_rusty": {
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/metal_grate_rusty",
+    "sha256": {
+      "metal_grate_rusty_diff_1k.jpg": "dc24176c7cdc8f526611fca206e852179b5fe2be157eea8a180ddd8985347df8",
+      "metal_grate_rusty_nor_dx_1k.jpg": "480997f4b4a88375bff6a6f1f691b690b080e786d050b42d78200fdab30d3751",
+      "metal_grate_rusty_rough_1k.jpg": "5784f8e8e8d309382b343b17344ec7a9902ec84b737a6be5f9a4b36195715a8b",
+      "metal_grate_rusty_ao_1k.jpg": "f836917f48726621ef025e69f6f1235287f6776d4208f589960b17ba16265a56",
+      "metal_grate_rusty_metal_1k.jpg": "95be3c731680ce48dc2264cba41ae661355f616337684ca15ae8d63956094dfe"
+    }
+  },
+  "concrete_panels": {
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/concrete_panels",
+    "sha256": {
+      "concrete_panels_diff_1k.jpg": "f7f9d5102b2daa199b42cae7d67d0b7a2977d98d80f45c302f93454224ebd140",
+      "concrete_panels_nor_dx_1k.jpg": "af31aa1f65dc1bb6da3dd772e90a448c0941ad1aba0ed0534dcd9066e23075b8",
+      "concrete_panels_rough_1k.jpg": "256ddcddfdf011be8ba397a3ccc92fd98ba452f57fab44e5db6d1aefb5d9286f",
+      "concrete_panels_ao_1k.jpg": "c9b5dcafb9e8ec527fa89bd2b56b028c1709c18af22f355e28593524d9f9dbbe"
+    }
+  },
+  "green_metal_rust": {
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/green_metal_rust",
+    "sha256": {
+      "green_metal_rust_diff_1k.jpg": "4509ab0cb1cf6bf9b9f970450a41f83ebd9bff178006deae568ff34b404856fc",
+      "green_metal_rust_nor_dx_1k.jpg": "b182f962f2c08263f38ecfe20a400ce0bb27702bbb4d2b7c50dfb6e89d230e80",
+      "green_metal_rust_rough_1k.jpg": "f214f22608dd75aa3e7b4da8bffac97c344cbacbc50f49ba0beb0236701a622c",
+      "green_metal_rust_ao_1k.jpg": "3a6becabbe4b66c169e1a7216234b30bb561c011d24f2ed93529bb712fbfbdcc"
+    }
+  },
+  "concrete_floor_painted": {
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/concrete_floor_painted",
+    "sha256": {
+      "concrete_floor_painted_diff_1k.jpg": "f99ff99ed191e924d3bcbf4f345bb9973467ae18dceddee34bc013f01702c358",
+      "concrete_floor_painted_nor_dx_1k.jpg": "9af8be113c001f8e7ecbd6a07e858ebf29dbdc9d1c8e77ac8c4b868acca655a7",
+      "concrete_floor_painted_rough_1k.jpg": "2bd547b54210fa2ffd48d212c0d461c8b0f7bd6fb57797c2f114dc5ca552fee9",
+      "concrete_floor_painted_ao_1k.jpg": "7c9c35ffeae9f91427c2012df8e587abbd84bb6126b06a1ac414d7de8bae5c3e"
+    }
+  },
+  "anti_slip_concrete": {
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/anti_slip_concrete",
+    "sha256": {
+      "anti_slip_concrete_diff_1k.jpg": "d3ec34d5eea2fe9cba9e9e11787488c49be6610dd8a07460ad310960eac60f24",
+      "anti_slip_concrete_nor_dx_1k.jpg": "3fa841d1c2c861699eca54ff20b5bc6adce33c1d72937d64524c79cb550a0d8d",
+      "anti_slip_concrete_rough_1k.jpg": "9749bdf9f44c622df979a3ce13444dea04ee8fdcf8109651ac02843bf5297aab",
+      "anti_slip_concrete_ao_1k.jpg": "2e6d65820b9786d7a86061d8b70d2194d4bd8732d5559121feebf9648eb90c75"
+    }
+  },
+  "metal_plate": {
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/metal_plate",
+    "sha256": {
+      "metal_plate_diff_1k.jpg": "c6b6739eac2c75ccc898e753d7833df24eafbdb9aa92fb6eabfb92abd1a680a5",
+      "metal_plate_nor_dx_1k.jpg": "25b0cff20c06bd12877276bdff95e7bf1fa21b5cb1cb34264b39bea2b6b0c025",
+      "metal_plate_rough_1k.jpg": "756308485ce742a52831453c296452f48cf0adead7d85adfffd34c08dce23ec1",
+      "metal_plate_ao_1k.jpg": "715f90d663af5366ff7839369161b6ad42786aed5f3fc1409ba20fa635aaeacd",
+      "metal_plate_metal_1k.jpg": "ad13cd09b12dd7b14efd3796f17d9be969644497620d9351cb7cafb450979b19"
+    }
+  },
+  "rusty_corrugated_iron": {
+    "license": "CC0 1.0",
+    "source": "https://polyhaven.com/a/rusty_corrugated_iron",
+    "sha256": {
+      "rusty_corrugated_iron_diff_1k.jpg": "2525deb17323eefe39e8a90c6384033e31832b6aa9736bea27f81f4148508087",
+      "rusty_corrugated_iron_nor_dx_1k.jpg": "24d33eaed7e2eb151f847e34e2b9691f197f1623094e8153df0bc7878e588409",
+      "rusty_corrugated_iron_rough_1k.jpg": "dfb122cf86a75c33087ef5e6f727b68cb6e1cf5d388f8d10c9bf36822ab36afb",
+      "rusty_corrugated_iron_ao_1k.jpg": "8e26eb9bea813c11a4d45c25ec7205312f5ae67de2017d18af9f55e6069e493b"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+THE LOST EXPEDITION  /  OPERATION BLACK TIDE
+Standalone mission source for Unreal Engine 5.5 on Windows
+
+1. Extract the entire ZIP to a short writable folder. Keep this separate from the full game.
+2. Install Unreal Engine 5.5 and Visual Studio 2022 with Game development with C++ and Windows SDK.
+Optional 8K production source pack (12.675 GB transferred from Poly Haven)
+Use a fresh extraction, Python 3.10+ and enough space for both source and Unreal caches.
+Before the first import run this in PowerShell in the BlackTide folder
+    py -3 Art/masters.py --download
+Repeat to recover after interruptions. Completed files are verified and skipped.
+The importer selects the 8K originals after verification and limits game textures
+to 2048 pixels for memory. Without this step it uses the included 1K files.
+Use separate extractions for the two profiles. Keep the Masters folder after import.
+
+3. Open PowerShell beside LostExpedition.uproject. Close Unreal Editor before running the commands.
+   .\BuildWindows.ps1 -Stage Check
+   .\BuildWindows.ps1 -Stage Import
+   For a custom engine path append -Engine "D:\Epic\UE_5.5" to each command.
+4. Open LostExpedition.uproject in Unreal 5.5. Use Standalone Game on the Entry map.
+5. Enter starts the operation. Esc displays controls. See README.md for tests and controls.
+
+The import stage builds the editor module, imports scenery and audio and checks the results.
+If import fails, inspect Saved\Logs. Preserve the failure log. Do not publish an unverified package.
+For a separate Windows development build, close UE and run .\BuildWindows.ps1 -Stage Development.
+The whole resulting folder under Builds must stay together.
+This source release has not yet been compiled or playtested in Unreal.
