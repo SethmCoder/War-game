@@ -18,6 +18,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:4px}
 .breakdown div{display:grid;gap:6px;font:13px monospace}
 .breakdown strong{font:bold 32px Arial;color:var(--gold)}
 @media(max-width:490px){nav button{letter-spacing:1px}dialog{padding:18px}.breakdown div{font-size:11px}dialog h2{font-size:24px;clear:both}footer button{letter-spacing:1px}}
+.requirements{font-size:14px;line-height:1.6;color:#dae2da}.row{row-gap:10px}#download{letter-spacing:1px}
 </style>
 <main>
 <header><div class="brand"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="30" cy="30" r="22"/><path d="M30 0L36 24 60 30 36 36 30 60 24 36 0 30 24 24Z" fill="currentColor" stroke="none"/><path d="M30 13V47L25 30Z" fill="#11201d" stroke="none"/></svg><span>The Lost Expedition</span></div>
@@ -26,7 +27,8 @@ button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:4px}
 <div class="small">A third-person military adventure</div>
 <h1>THE LOST<br>EXPEDITION</h1>
 <p>Fourteen went into the Namarra Archipelago. Captain Elias Ward is the only confirmed survivor. The radio log records a revised bearing the team hadn’t yet reported. Find out who changed the expedition’s route.</p>
-<div class="row"><button class="cta" id="download" data-open="release"><svg width="19" height="19" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M0 3L8 2V9H0ZM10 1.8L20 0V9H10ZM0 11H8V18L0 17ZM10 11H20V20L10 18.2Z"/></svg><span>Windows release info</span></button><span class="status">In development</span></div>
+<div class="row"><a class="cta" id="source" href="https://github.com/SethmCoder/War-game/archive/refs/tags/UE5-Source-1.zip">Download source ZIP ↓</a><button id="download" data-open="release"><svg width="19" height="19" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M0 3L8 2V9H0ZM10 1.8L20 0V9H10ZM0 11H8V18L0 17ZM10 11H20V20L10 18.2Z"/></svg><span>Windows release info</span></button><span class="status">In development</span></div>
+<p class="requirements">Unreal Engine 5.5 project • Requires C++ build tools. <br>Extract the ZIP and open LostExpedition/START-HERE.txt.</p>
 </section>
 <footer><button data-open="story">Explore the campaign &nbsp; →</button><div><span>NAMARRA ARCHIPELAGO &nbsp; / &nbsp; </span>CONCEPT ART</div></footer>
 </main>
@@ -53,9 +55,9 @@ button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:4px}
 <h3>05 &nbsp; The Joint Operation</h3><p>Scout the coast from the air and get a clinic convoy to the pier. Your choices will shape the final record.</p></dialog>
 <dialog id="help" aria-label="Frequently asked questions"><button>Close ×</button><h2>FAQ</h2>
 <h3>Can I play in a browser?</h3><p>The game is being built for Windows PC. Once it’s released, download the game and launch it on your computer.</p>
-<h3>Will I need Unreal Engine?</h3><p>No. The planned Windows release will include the runtime files players need.</p>
+<h3>Will I need Unreal Engine?</h3><p>Yes for the source ZIP. To build it on Windows, install Unreal Engine 5.5, Visual Studio 2022 with Game development with C++, and the Windows SDK. The future standalone release will include the runtime files players need.</p>
 <h3>What PC do I need?</h3><p>Minimum hardware requirements are pending performance testing.</p></dialog>
-<dialog id="release" aria-label="Windows release"><button>Close ×</button><h2>Windows PC</h2><p>The Windows build is still in development. A download will appear here once the game is packaged and tested. No release date has been announced.</p></dialog>
+<dialog id="release" aria-label="Windows release"><button>Close ×</button><h2>Windows PC</h2><p>The Windows build is still in development. The source ZIP includes the Unreal project and assets. It requires compilation before play. A standalone Windows download will follow packaging and testing. No release date has been announced.</p></dialog>
 <script src="release.js"></script>
 <script>
 document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.open).showModal());
@@ -71,7 +73,7 @@ function releaseURL(value){
 const downloadURL=releaseURL(window.windowsBuild);
 if(downloadURL){
  const b=document.querySelector('#download'),a=document.createElement('a');
- a.href=downloadURL;a.className='cta';a.append(...b.childNodes);a.querySelector('span').textContent='Download for Windows';b.replaceWith(a);
+ a.href=downloadURL;a.className='cta';a.append(...b.childNodes);a.querySelector('span').textContent='Download for Windows';b.replaceWith(a);document.getElementById('source').before(a);
  document.querySelector('.status').textContent='Windows PC';
  document.querySelector('#help p').textContent='Download the Windows ZIP, extract the entire folder and run LostExpedition.exe. Keep the game files together.';
 }
