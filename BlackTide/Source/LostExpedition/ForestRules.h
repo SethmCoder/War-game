@@ -31,6 +31,12 @@ namespace TideForest
         return -6.+blend*(680.+400.*std::sin(x*.00012)*std::cos(y*.00019)
             +270.*std::sin((x+y)*.00031)+90.*std::cos((x-y)*.00066));
     }
+    // Continuous in world coordinates so neighboring streamed cells share edge values.
+    inline double Moisture(double x,double y)
+    {
+        const double pools=.31*std::sin(x/1120.+std::cos(y/2000.))+.24*std::cos((x-y)/760.);
+        return std::clamp(.57+pools-Height(x,y)/2150.,0.,1.);
+    }
     inline bool Inside(double x,double y){return std::hypot(x-Drop,y)<=Radius;}
     inline bool Compound(double x,double y){return x>=-700 && x<=5100 && std::abs(y)<=1500;}
     enum class Response { Rest,Flee,Charge,Bite };

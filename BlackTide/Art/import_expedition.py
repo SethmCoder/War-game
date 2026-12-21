@@ -65,7 +65,8 @@ def build_surface(key):
     maps = {}
     for channel in ('diff','rough','nor_dx','ao')+(('metal',) if key+'_metal'+suffix in rows else ()):
         settings = {'srgb': channel=='diff'}
-        if suffix=='_8k': settings['max_texture_size']=2048
+        if suffix=='_8k':
+            settings['max_texture_size']=4096 if channel in ('diff','nor_dx') else 2048
         if channel in ('nor_gl','nor_dx'):
             settings.update(compression_settings=ue.TextureCompressionSettings.TC_NORMALMAP,flip_green_channel=channel=='nor_gl')
         if channel in ('rough','ao','metal'):
@@ -99,12 +100,28 @@ def build_surface(key):
     if 'metal' in maps:
         hookups.append(('metal',types.SAMPLERTYPE_MASKS,props.MP_METALLIC))
     hookups.append(('ao',types.SAMPLERTYPE_MASKS,props.MP_AMBIENT_OCCLUSION))
+    # Use the continuous moisture field from the terrain mesh for all four PBR inputs.
+    moisture=node(ue.MaterialExpressionVertexColor,-240,-400) if key=='forest_floor' else None
     for i,(channel,sampler,pin) in enumerate(hookups):
         sample = node(ue.MaterialExpressionTextureSample,-320,i*290)
         sample.set_editor_property('texture', maps[channel])
         sample.set_editor_property('sampler_type', sampler)
         link(coords,sample,'UVs')
-        if not graph.connect_material_property(sample,'R' if channel in ('rough','ao','metal') else 'RGB',pin):
+        output='R' if channel in ('rough','ao','metal') else 'RGB'
+        if moisture is not None:
+            wet=node(ue.MaterialExpressionTextureSample,-320,i*440+200)
+            wet.set_editor_property('texture',checked(paths['brown_mud_leaves_01_'+channel+suffix],ue.Texture2D))
+            wet.set_editor_property('sampler_type',sampler)
+            link(coords,wet,'UVs')
+            blend=node(ue.MaterialExpressionLinearInterpolate,90,i*340)
+            for src,out,dest in ((sample,output,'A'),(wet,output,'B'),(moisture,'R','Alpha')):
+                require(graph.connect_material_expressions(src,out,blend,dest),'Forest blend '+channel)
+            sample,output=blend,''
+            if channel=='nor_dx':
+                normal=node(ue.MaterialExpressionNormalize,340,i*340)
+                link(blend,normal,'')
+                sample=normal
+        if not graph.connect_material_property(sample,output,pin):
             raise RuntimeError(channel)
     graph.recompile_material(mat)
     require(assets.save_loaded_asset(mat,False),'Material save failed: '+path)
@@ -125,7 +142,7 @@ for key in rows:
 # Each GLB is self-contained and has exactly one mesh. Never merge imports into an existing folder.
 scenery=runpy.run_path(str(root/'scenery.py'))
 models,surfaces=scenery['catalogue'](root)
-suffix='_1k'
+suffix=scenery['resolution'](surfaces)
 if (root/'Masters/READY').is_file():
     suffix='_8k'
     masters=runpy.run_path(str(root/'masters.py'))
@@ -136,12 +153,15 @@ if (root/'Masters/READY').is_file():
 else:
     rows.update(scenery['surface_rows'](root))
 paths.update({key:r['package'] for key,r in rows.items() if key not in paths})
-for key in surfaces:
+# Import the leaf litter before building the forest material that samples it.
+for key in sorted(surfaces,key=lambda k:k=='forest_floor'):
     path=scenery['LIB']+'Materials/M_'+key
     paths['M_'+key]=path
     build_surface(key)
     expected={paths[key+'_'+c+suffix] for c in ('diff','rough','nor_dx','ao')}
     if key+'_metal'+suffix in paths:expected.add(paths[key+'_metal'+suffix])
+    if key=='forest_floor':
+        expected.update(paths['brown_mud_leaves_01_'+c+suffix] for c in ('diff','rough','nor_dx','ao'))
     require(expected<=dependencies(path),'Incomplete surface: '+key)
 
 def import_model(key,info):

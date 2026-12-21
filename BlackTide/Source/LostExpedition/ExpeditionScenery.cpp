@@ -68,8 +68,9 @@ bool FExpeditionScenery::Finish(UStaticMeshComponent* Mesh,const FString& Key,FV
     if(!Surface)return false;
     auto* Material=Mesh->CreateDynamicMaterialInstance(0,Surface);
     if(!Material)return false;
-    Material->SetScalarParameterValue(TEXT("TileU"),FMath::Max(Size.X,Size.Y)/Repeat);
-    Material->SetScalarParameterValue(TEXT("TileV"),FMath::Max(FMath::Min(Size.X,Size.Y),Size.Z)/Repeat);
+    const bool Horizontal=Size.Z<=FMath::Min(Size.X,Size.Y);
+    Material->SetScalarParameterValue(TEXT("TileU"),(Horizontal?Size.X:FMath::Max(Size.X,Size.Y))/Repeat);
+    Material->SetScalarParameterValue(TEXT("TileV"),(Horizontal?Size.Y:Size.Z)/Repeat);
     return true;
 }
 

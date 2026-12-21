@@ -37,6 +37,8 @@ namespace
         TArray<FVector> Points,Normals;
         TArray<int32> Triangles;
         TArray<FVector2D> UV;
+        TArray<FColor> Colors;
+        TArray<FProcMeshTangent> Tangents;
         const int Width=Road?2:Grid+1;
         for(int I=0;I<=Grid;++I)
         for(int J=0;J<Width;++J)
@@ -45,6 +47,9 @@ namespace
             const double Y=Road?Trail(X)+(J?230.:-230.):Cell.Y*Tile+Step*J;
             Points.Add(FVector(X,Y,Road?-3.:Height(X,Y)));
             Normals.Add(FVector(Height(X-5,Y)-Height(X+5,Y),Height(X,Y-5)-Height(X,Y+5),10).GetSafeNormal());
+            const double Slope=Road?(Trail(X+5)-Trail(X-5))*.1:0.;
+            Tangents.Add(FProcMeshTangent(FVector(1,Slope,Road?0.:(Height(X+5,Y)-Height(X-5,Y))*.1).GetSafeNormal(),false));
+            Colors.Add(FColor(uint8(Moisture(X,Y)*255.),0,0,255));
             UV.Add({X/400.,Road?double(J):Y/400.});
             if(I<Grid && J<Width-1)
             {
@@ -52,7 +57,7 @@ namespace
                 Triangles.Append({N,N+1,N+Width,N+1,N+Width+1,N+Width});
             }
         }
-        Mesh->CreateMeshSection(0,Points,Triangles,Normals,UV,TArray<FColor>(),TArray<FProcMeshTangent>(),!Road);
+        Mesh->CreateMeshSection(0,Points,Triangles,Normals,UV,Colors,Tangents,!Road);
         const TCHAR* Path=Road?TEXT("/Game/Expedition/Shared/Scenery/Materials/M_muddy_tracks.M_muddy_tracks"):
             TEXT("/Game/Expedition/Shared/Scenery/Materials/M_forest_floor.M_forest_floor");
         if(auto* M=LoadObject<UMaterialInterface>(nullptr,Path))Mesh->SetMaterial(0,M);

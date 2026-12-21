@@ -10,7 +10,16 @@ def require(ok,message):
         raise ValueError(message)
 
 def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    h=hashlib.sha256()
+    with path.open('rb') as stream:
+        for chunk in iter(lambda:stream.read(1048576),b''):
+            h.update(chunk)
+    return h.hexdigest()
+
+def resolution(surfaces):
+    suffixes={Path(name).stem.rsplit('_',1)[1] for data in surfaces.values() for name in data['sha256']}
+    require(suffixes in ({'1k'},{'2k'}),'Mixed or unsupported texture resolution')
+    return '_'+suffixes.pop()
 
 def catalogue(art):
     folder=art/'Scenery'
@@ -31,11 +40,12 @@ def check(art):
         rel='Scenery/SM_'+key+'.glb'
         require(digest(art/rel)==data['sha256'],'Changed scenery: '+key)
         seen.add(rel)
+    suffix=resolution(surfaces)
     for key,src in surfaces.items():
         require(src['license']=='CC0 1.0' and src['source']=='https://polyhaven.com/a/'+key,key)
         allowed.add(LIB+'Materials/M_'+key)
-        for channel in ('diff','nor_dx','rough','ao')+ (('metal',) if key+'_metal_1k.jpg' in src['sha256'] else ()):
-            name=key+'_'+channel+'_1k'
+        for channel in ('diff','nor_dx','rough','ao')+ (('metal',) if key+'_metal'+suffix+'.jpg' in src['sha256'] else ()):
+            name=key+'_'+channel+suffix
             require(name+'.jpg' in src['sha256'],name)
             allowed.add(LIB+'Textures/'+name)
     # The editor writes one manifest after validating each new mesh and its dependency tree.

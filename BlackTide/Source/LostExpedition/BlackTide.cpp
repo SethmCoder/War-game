@@ -141,8 +141,13 @@ void AExpeditionGameMode::StartPlay()
         FExpeditionScenery::Finish(Box(Center,Size,Steel,false)->GetStaticMeshComponent(),Key,Size,Tile);
     };
     Skin(TEXT("anti_slip_concrete"),{0,0,.5},{540,540,1});
-    Skin(TEXT("gravel_road"),{1770,0,.25},{3000,800,.5},400);
+    Skin(TEXT("gravel_road"),{1560,0,.25},{2580,800,.5},400);
+    Skin(TEXT("concrete_pavement"),{3060,0,.25},{420,795,.5},180);
+    Skin(TEXT("gravel_floor"),{1835,781,.25},{2680,750,.5},310);
+    Skin(TEXT("concrete_debris"),{325,770,.35},{340,680,.7},300);
+    Skin(TEXT("forest_floor"),{-490,-810,.25},{390,710,.5},400);
     Skin(TEXT("muddy_tracks"),{1360,-775,.25},{2220,750,.5},380);
+    Skin(TEXT("rubber_tiles"),{4010,-520,.95},{510,460,.8},130);
     Skin(TEXT("hangar_concrete_floor"),{4225,0,.25},{1750,1580,.5});
     Skin(TEXT("metal_grate_rusty"),{3280,0,.65},{120,790,.5},110);
     Skin(TEXT("metal_plate"),{2740,-1150,.25},{500,670,.5},145);
@@ -150,7 +155,7 @@ void AExpeditionGameMode::StartPlay()
     Skin(TEXT("anti_slip_concrete"),{4225,1175,.25},{1750,650,.5});
     for(int Edge : {-1,1})
     {
-        Skin(TEXT("forest_floor"),{880,Edge*1340.,.25},{3160,320,.5},320);
+        Skin(TEXT("brown_mud_leaves_01"),{880,Edge*1340.,.25},{3160,320,.5},320);
         Skin(TEXT("concrete_moss"),{2200,Edge*1498.,60},{6000,4,120});
         Skin(TEXT("concrete_panels"),{2200,Edge*1498.,260},{6000,4,280});
         Skin(TEXT("green_metal_rust"),{2200,Edge*1494.,122},{6000,6,10});
@@ -171,6 +176,8 @@ void AExpeditionGameMode::StartPlay()
     for (int Side : {-1,1})
     {
         Box({2200,Side*1550.,200},{6000,100,400},Steel);
+        Skin(TEXT("concrete_block_wall"),{4200,Side*789,220},{1540,3,440},230);
+        Skin(TEXT("rock_wall_03"),{2200,Side*1601,126},{6000,4,252},410);
         Box({4200,Side*820.,220},{1700,60,440},Concrete);
         Box({3380,Side*490.,220},{60,680,440},Concrete);
         FieldKit::Attach(Box({2200+Side*380.,Side*450.,85},{380,420,170},Steel)->GetStaticMeshComponent(),"ArchiveFreight");
@@ -280,13 +287,18 @@ void AExpeditionGameMode::StartPlay()
     Station("BT.Down","Security",{4960,-133,0},{64,52,146});
     Station("BT.Ammo","StoresChest",{730,-510,-2000},{130,110,98});
     Station("BT.Up","Security",{564,165,-2000},{64,52,146});
-    Skin(TEXT("metal_plate"),{5070,0,161},{40,252,322});
-    Skin(TEXT("metal_plate"),{520,0,-1839},{24,252,322});
+    Skin(TEXT("rusted_shutter"),{5070,0,161},{40,252,322});
+    Skin(TEXT("blue_metal_plate"),{520,0,-1839},{24,252,322});
     Box({2750,0,-2060},{4600,1500,120},Concrete);
     Box({2750,0,-1560},{4600,1500,60},Concrete);
-    Skin(TEXT("metal_plate"),{2750,0,-1999},{4500,1420,2});
+    Skin(TEXT("damaged_concrete_floor"),{2050,0,-1999},{3100,1420,2},350);
+    Skin(TEXT("metal_plate"),{4300,0,-1999},{1400,1420,2},185);
+    Skin(TEXT("rubber_tiles"),{2150,570,-1997.5},{520,275,1},115);
     for(double Side:{-1.,1.})
     {
+        Skin(TEXT("concrete_slab_wall"),{2020,Side*709,-1790},{3010,3,420},310);
+        Skin(TEXT("painted_concrete"),{4320,Side*709,-1790},{1290,3,420},290);
+        Skin(TEXT("rusty_metal"),{2710,Side*706,-1945},{4380,3,110},140);
         Box({2750,Side*735,-1790},{4600,50,420},Concrete);
         Box({3620,Side*435,-1790},{90,570,420},Concrete);
         Detail.Place(TEXT("worn_metal_rack"),{4780,Side*565,-2000},90,1,true);

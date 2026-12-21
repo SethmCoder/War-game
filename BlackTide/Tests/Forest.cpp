@@ -22,6 +22,8 @@ int main()
     for(double x=Drop-Radius;x<=Drop+Radius;x+=3200)
     for(double y=-Radius;y<Radius;y+=1600){
         const double z=Height(x,y);
+        assert(Moisture(x,y)>=0 && Moisture(x,y)<=1);
+        assert(std::abs(Moisture(x+.001,y)-Moisture(x,y))<.001);
         assert(std::isfinite(z)&&z>-100 && z<1600);
         assert(std::hypot(Height(x+400,y)-z,Height(x,y+400)-z)<400);
     }

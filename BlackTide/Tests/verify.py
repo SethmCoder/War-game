@@ -44,8 +44,8 @@ with tempfile.TemporaryDirectory() as temp:
 masters=runpy.run_path(str(art/'masters.py'))
 items=list(masters['files']())
 assert {p.stem for p,_ in items}=={name[:-3]+'_8k' for name in surfaces}
-assert len(set(row['url'] for _,row in items))==len(items)==63
-assert sum(row['size'] for _,row in items)==12674634602
+assert len(set(row['url'] for _,row in items))==len(items)==115
+assert sum(row['size'] for _,row in items)==23357482298
 raid=(src/'BlackTide.cpp').read_text()
 for key in api['catalogue'](art)[1]:
     assert 'TEXT("'+key+'")' in raid,key
@@ -57,3 +57,20 @@ with tempfile.TemporaryDirectory() as tmp:
     sample.write_bytes(b'modified')
     assert not masters['valid'](sample,row)
 print('Master variants, transfer sizes, material references and corruption detection passed.')
+
+# Validate actual JPEG dimensions without depending on an image library.
+def dimensions(path):
+    with path.open('rb') as f:
+        assert f.read(2)==b'\xff\xd8'
+        while True:
+            prefix,marker,size=struct.unpack('>BBH',f.read(4))
+            assert prefix==255 and size>=2
+            if marker in (192,193,194):
+                return struct.unpack('>HH',f.read(5)[1:])
+            f.seek(size-2,1)
+resolution=api['resolution'](api['catalogue'](art)[1])
+pixels={'_1k':1024,'_2k':2048}[resolution]
+for meta in surfaces.values():
+    dims=dimensions(Path(meta['source']))
+    assert max(dims)==pixels,(meta['source'],dims)
+print('JPEG headers verified at',resolution[1:])
