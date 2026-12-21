@@ -1,0 +1,14 @@
+{
+  "source": "https://polyhaven.com/a/portable_generator",
+  "license": "CC0 1.0",
+  "meshes": 4,
+  "materials": 2,
+  "sha256": {
+    "portable_generator_1k.gltf": "d5afe27834f824dfe753391713c45be03479e8100831f320796030531f61b848",
+    "textures/portable_generator_spec_1k.jpg": "acf30e81c367898eb846f353d77e404f6831ac23bf071e0e718fddb8881b86cb",
+    "textures/portable_generator_nor_gl_1k.jpg": "8a868edab1a2f5ffa50b2b1680c2c342491b3eeeac443734178c445c7286c25d",
+    "textures/portable_generator_diff_1k.jpg": "32acc300105a2df2290d872889b24e1b29ff1ca2c56c0a0cf8fbba0c5966a063",
+    "textures/portable_generator_arm_1k.jpg": "10236e967baddd90ec7d4ab68969b06fb419f98782a2796db94edc0249b0dad2",
+    "portable_generator.bin": "fb7dcfedec1331ad541569e4ca8d4157284b2164084b7fe5a97928d4abc0ea2d"
+  }
+}

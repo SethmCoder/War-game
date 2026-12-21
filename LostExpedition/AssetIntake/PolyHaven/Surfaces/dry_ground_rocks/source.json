@@ -1,0 +1,10 @@
+{
+  "source": "https://polyhaven.com/a/dry_ground_rocks",
+  "license": "CC0 1.0",
+  "sha256": {
+    "dry_ground_rocks_diff_1k.jpg": "491ac5be54859171730c620ad768a615f600b81ce00d83bbeab8a7aed7b199d8",
+    "dry_ground_rocks_rough_1k.jpg": "7138e6101ccc994eab22d9b02289e72668d2b2c0863e22141cb42b1043e9f122",
+    "dry_ground_rocks_nor_dx_1k.jpg": "efaff8814a32ed8057e31831e7be67ef124daa26e7a23536cdb5f6cb969f8f77",
+    "dry_ground_rocks_ao_1k.jpg": "e425feccc700d33aec02daacb898b427ab5284b24ad695894a0981e251978831"
+  }
+}

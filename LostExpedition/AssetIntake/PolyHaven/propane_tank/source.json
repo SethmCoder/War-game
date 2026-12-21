@@ -1,0 +1,13 @@
+{
+  "source": "https://polyhaven.com/a/propane_tank",
+  "license": "CC0 1.0",
+  "meshes": 1,
+  "materials": 1,
+  "sha256": {
+    "propane_tank_1k.gltf": "b62862832ab6bfb3262563749b9196cf6dd2b011ca86a7ccb1b35f007e5685b5",
+    "textures/propane_tank_nor_gl_1k.jpg": "e17827f800150fb069dbe36ff4464eaf9f8c4d2d4608f1cc87a48dea0fe3d8f0",
+    "textures/propane_tank_diff_1k.jpg": "09ae9f12f41ed0c8c7fb8e22f16871727b9b6ed7e06cde98ec9b8052395f46a4",
+    "textures/propane_tank_arm_1k.jpg": "c56b34618f8d3a2681f559e66bbd4616010ba092b8266ee4249940e1dfecf820",
+    "propane_tank.bin": "1e139c9a5a04de7b44a665cb504670c2e899d1f8f62ad84a238165874d4eea6c"
+  }
+}

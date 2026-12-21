@@ -1,0 +1,10 @@
+{
+  "source": "https://polyhaven.com/a/rock_wall_03",
+  "license": "CC0 1.0",
+  "sha256": {
+    "rock_wall_03_diff_1k.jpg": "8451b914f4a909a5d2407dfa2c5e2c0279eb16d4c5fefbf94b5a82e8f04804cf",
+    "rock_wall_03_rough_1k.jpg": "78be750130296392ec88df1a208d58269c676b8fdfc6f1a613bc07e8852a0a52",
+    "rock_wall_03_nor_dx_1k.jpg": "724ee74be74efa1ce0ed5b3cc45cc9e4009162bcfe512e458b75b1fe2742b654",
+    "rock_wall_03_ao_1k.jpg": "8798493bb540a430e4041ea71f7a790a6665ef5f46698f4116e642a219647ce2"
+  }
+}

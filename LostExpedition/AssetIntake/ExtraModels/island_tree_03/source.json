@@ -1,0 +1,19 @@
+{
+  "source": "https://polyhaven.com/a/island_tree_03",
+  "license": "CC0 1.0",
+  "meshes": 1,
+  "materials": 3,
+  "sha256": {
+    "island_tree_03_1k.gltf": "5efbe24ad6fc769db55ac771eec7a2ee7aa389c5667656f279d0743e455ef04a",
+    "textures/island_tree_03_nor_gl_1k.jpg": "c8d37a704416decd72b43b78b13ef23ffbb9f0df1db6686289784af02aff7db6",
+    "textures/island_tree_03_diff_1k.jpg": "e7fc1f1e82cd2fb3deee5fb3ca821e8f54b3a6e5ba414a31b87692fbfc12464a",
+    "textures/island_tree_03_arm_1k.jpg": "58e95c08ab80cf9bacdb5e1b7a89c842cdbaca68110d3d675e0e26cf835fa2fa",
+    "textures/island_tree_03_leaves_nor_gl_1k.jpg": "07ba461c0c95da4e49a42981766bdb6191d4c3c4d815796c082266dcc3cecdb8",
+    "textures/island_tree_03_leaves_diff_1k.jpg": "f56d762a1507754752abf164cc12acbc1e87ce87fa609ac44b98a1b0037c89d8",
+    "textures/island_tree_03_leaves_arm_1k.jpg": "90da3a072dbcb052715b1313b9dbc69a4aa8a09a31a4b3868411a2bb51d72037",
+    "textures/island_tree_03_branches_nor_gl_1k.jpg": "2d67393ba76a0f49cf965fa0c99d8c16268e71e87b1203d35539bfdb971a514e",
+    "textures/island_tree_03_branches_diff_1k.jpg": "bee5ec22196e9e31ad0c95a5a9b4636571cc0124d5bb27a92f1e307d289cc60d",
+    "textures/island_tree_03_branches_arm_1k.jpg": "9e3f82263247ce4f619692cea4c4f6fe9936ff465a86623481849062642c7d05",
+    "island_tree_03.bin": "ac0631f236502155307ac0320b53201a0d3bab6348699ad9edd3172322aaf08b"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "source": "https://polyhaven.com/a/worn_metal_rack",
+  "license": "CC0 1.0",
+  "meshes": 1,
+  "materials": 1,
+  "sha256": {
+    "worn_metal_rack_1k.gltf": "e757448bd448460ecb6c7218e7857c8d071f271e3cdc2bd013ca63d824c0c308",
+    "textures/worn_metal_rack_nor_gl_1k.jpg": "3222c47e6fac0d103afec06b8a53476828777f5282d6703266010ecf587ad49e",
+    "textures/worn_metal_rack_diff_1k.jpg": "295c2d48ad55289fed76b7438513520cadd94516639ab8ffd8790ffe7c903dbb",
+    "textures/worn_metal_rack_arm_1k.jpg": "b3523f947b3ebd960d508361bb323cec5a959d0b7043a8a7118ffab781925a65",
+    "worn_metal_rack.bin": "b8cfa4138b7c0e0e69738c6f24dec7fecdc2f336f524312db48167816776fd13"
+  }
+}

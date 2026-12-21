@@ -1,0 +1,10 @@
+{
+  "source": "https://polyhaven.com/a/clean_asphalt",
+  "license": "CC0 1.0",
+  "sha256": {
+    "clean_asphalt_diff_1k.jpg": "ddf9224e9cfa3eb2998d9097e4cd34bd3630c85e0e6798e5a0a000415a684083",
+    "clean_asphalt_rough_1k.jpg": "2280be133c104eb04370b625ebcc7f6709d2173b43ae2cd15a0074c26f492bf9",
+    "clean_asphalt_nor_dx_1k.jpg": "bd9632f282cb94f98ec64a52350c792083a7d294f23e83c27fcbc15878f7159a",
+    "clean_asphalt_ao_1k.jpg": "f27bc52d4342361c2af68cc91650835b9d47b50e5a09067fda456b525e438a23"
+  }
+}

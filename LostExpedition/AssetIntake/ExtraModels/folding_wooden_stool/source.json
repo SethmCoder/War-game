@@ -1,0 +1,13 @@
+{
+  "source": "https://polyhaven.com/a/folding_wooden_stool",
+  "license": "CC0 1.0",
+  "meshes": 1,
+  "materials": 1,
+  "sha256": {
+    "folding_wooden_stool_1k.gltf": "c8ae926ce28737ca8b8f2ef928094fe114d7c71ca32e1040bace53337290a819",
+    "textures/folding_wooden_stool_nor_gl_1k.jpg": "f1c2220760d244a846cf2f0281597f18052b2d96ebb84b5eef473a72c7fd4586",
+    "folding_wooden_stool.bin": "84fcfeea3355ff011b9e821691fca04110705cfddba8b8617db868b4c33864fa",
+    "textures/folding_wooden_stool_diff_1k.jpg": "e5927deb2ce44e6204cfd39a05960f4811cf752bacb2b687d96e04af12a4d3ad",
+    "textures/folding_wooden_stool_arm_1k.jpg": "1133c852e5ba6b1b05fe643926847d8a9b710e8ba869d825076c3d94cafa700b"
+  }
+}

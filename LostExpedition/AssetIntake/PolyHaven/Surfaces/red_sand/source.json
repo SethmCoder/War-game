@@ -1,0 +1,10 @@
+{
+  "source": "https://polyhaven.com/a/red_sand",
+  "license": "CC0 1.0",
+  "sha256": {
+    "red_sand_diff_1k.jpg": "bac024c281b5a03f95bd22c89207d188fa62a41ed22e8615535f0e1ce5885fbc",
+    "red_sand_rough_1k.jpg": "00daa43633a790fae4b33ca8c2b845843bb4d08a255733fb094b2f83dc56e762",
+    "red_sand_nor_dx_1k.jpg": "4689a2733b0f8c7cc54acc859e41cade761b442300f373d4cad4f9326ef3cfd9",
+    "red_sand_ao_1k.jpg": "6316552553345e4357c8e3c42b333f702b8675c10d327769bf456a77c84f67ab"
+  }
+}

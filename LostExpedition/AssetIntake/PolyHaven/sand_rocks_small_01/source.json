@@ -1,0 +1,13 @@
+{
+  "source": "https://polyhaven.com/a/sand_rocks_small_01",
+  "license": "CC0 1.0",
+  "meshes": 1,
+  "materials": 1,
+  "sha256": {
+    "sand_rocks_small_01_1k.gltf": "8d5dd6fc49f00646f3df1cee18c731c72b843fc9d448830bac5f151180a63d0e",
+    "textures/sand_rocks_small_01_nor_gl_1k.jpg": "764d7d9aa1229c0b4716da35b0e0d6cc769c2ce25e4854cc7bbd480dba42cc6c",
+    "textures/sand_rocks_small_01_diff_1k.jpg": "86f57a6fefdc145dd1a386917ae8a73dbcc9230e2eed276df03e930310cd1cd6",
+    "sand_rocks_small_01.bin": "77ea63c7cb39654b3e804f3b3a3dafdb5a39ff828192465276908dc3a963a44e",
+    "textures/sand_rocks_small_01_arm_1k.jpg": "6b80000330bfe8710fca1210d1f4a6080f6abb3634294f834810da8e83b5d27b"
+  }
+}

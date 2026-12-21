@@ -1,0 +1,10 @@
+{
+  "source": "https://polyhaven.com/a/sand_01",
+  "license": "CC0 1.0",
+  "sha256": {
+    "sand_01_diff_1k.jpg": "a73b90eaa6d675ef57e7d48a8cf23e1f412e353ab2e29cf73930b8ecd4e76875",
+    "sand_01_rough_1k.jpg": "ccb179b12c56a9032d60e4f4e2da690b3612a58e1784eb14576372690cdcd1cb",
+    "sand_01_nor_dx_1k.jpg": "585f5e2e72b8e8a74ff422b84454d97ed50fcb562d0b422dcd0922f0e07ba3ed",
+    "sand_01_ao_1k.jpg": "be5fed35a2b259088682241ce4cf1eb0ee5d36b820f520e3f5e7f353bd1f627a"
+  }
+}

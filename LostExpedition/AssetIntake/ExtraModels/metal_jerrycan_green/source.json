@@ -1,0 +1,13 @@
+{
+  "source": "https://polyhaven.com/a/metal_jerrycan_green",
+  "license": "CC0 1.0",
+  "meshes": 5,
+  "materials": 1,
+  "sha256": {
+    "metal_jerrycan_green_1k.gltf": "7c63c43f9042a08fff0cec69d1d954d029cc10d2546ba63072fcf719d5db49c5",
+    "textures/metal_jerrycan_green_nor_gl_1k.jpg": "7af3a6bb717b13cfafaad5b933b40484983a57b3806992b1b349d2fa77eadb6c",
+    "textures/metal_jerrycan_green_diff_1k.jpg": "422b63d79fd360a5d016b75ae110917da64ce682c9e1e97c73ac441a000652e9",
+    "textures/metal_jerrycan_green_arm_1k.jpg": "5012d95478dc0818e9ad883eee6f4ce5d99523cc190d3c6543c0b5750d954239",
+    "metal_jerrycan_green.bin": "386534027d20514402c05d68115f4bff7b466db0b02022f9ab51ac6a576bb3fa"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "source": "https://polyhaven.com/a/ceiling_fan",
+  "license": "CC0 1.0",
+  "meshes": 2,
+  "materials": 1,
+  "sha256": {
+    "ceiling_fan_1k.gltf": "be84d4ce1cbbbee21c5f588d5dfde41297f4ecbddedbb0f05e5cb01ddb8ede1b",
+    "textures/ceiling_fan_emissive_1k.jpg": "460d12108893202bfa8261dcfcf521e1bf5063ff12b189939f34b5e1032a3ede",
+    "textures/ceiling_fan_spec_1k.jpg": "a8ab87ed40265af3ea4cdd3b941251fef0912cf48cb490db93ba7c653e520b1f",
+    "textures/ceiling_fan_nor_gl_1k.jpg": "debd38190fdcd65687c5b3752a4f7ba5db30d1e1ac4d59afc05c3f0c93d27c1f",
+    "textures/ceiling_fan_diff_1k.jpg": "a9fb7032da0ce9fac50de7fe02ca2644ae3d925a5e4a73f006fb4902fd5db27b",
+    "textures/ceiling_fan_arm_1k.jpg": "af123055dc185abd34342cfe58df87cc1bf61144831157181c9af03c542339c5",
+    "ceiling_fan.bin": "06ad4d0cfc71b92e3a8c3fb6540b58ad41c389bb7baae82f9fa21a9286040b28"
+  }
+}

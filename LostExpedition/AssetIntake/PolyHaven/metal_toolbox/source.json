@@ -1,0 +1,13 @@
+{
+  "source": "https://polyhaven.com/a/metal_toolbox",
+  "license": "CC0 1.0",
+  "meshes": 6,
+  "materials": 1,
+  "sha256": {
+    "metal_toolbox_1k.gltf": "9b8d240f1e41e83119771a063e4f4b4bb9ddfefd47f9f5baeda998107aa135c5",
+    "textures/metal_toolbox_nor_gl_1k.jpg": "7ba19a233bcfff9c3d95b62c3a992c8e19cb2d6355c98d6e12bdc756a8af44cf",
+    "textures/metal_toolbox_diff_1k.jpg": "21e1d21880e49db3fde0457d53b78a70db61234a201da9f0181dd0880b110473",
+    "textures/metal_toolbox_arm_1k.jpg": "97676b2324b105b710904b20bfdeb32bfce3c6b4ccaaf215827b37961fc22763",
+    "metal_toolbox.bin": "fe5551028e5b398c78c86911abf549010f83831c30b01593ca3eb3d8ba7ceae7"
+  }
+}
