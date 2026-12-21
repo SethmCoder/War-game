@@ -1,5 +1,6 @@
 #include "ExpeditionGameMode.h"
 #include "ArchiveGuard.h"
+#include "ForestRules.h"
 #include "ExpeditionGameInstance.h"
 #include "ExpeditionCharacter.h"
 #include "Camera/CameraActor.h"
@@ -18,6 +19,10 @@ void AExpeditionGameMode::DeployGuards()
     };
     Post(0,"BT.Sentry",{1350,-350,90},700,1.15f);
     Post(1,"BT.Yard",{2210,0,90},1150,.9f);
+    Post(3,"BT.Lobby",{4520,0,90},310,.8f);
+    Post(4,"BT.DetailA",{1580,0,-1910},390,.97f);
+    Post(5,"BT.DetailB",{2470,0,-1910},370,.82f);
+    Post(6,"BT.DetailC",{3180,0,-1910},340,.76f);
     Post(2,"BT.Watch",{4080,0,90},580,.72f);
 }
 
@@ -40,7 +45,11 @@ void AExpeditionGameMode::FinishScene()
 {
     if (!InScene()) return;
     auto* PC = UGameplayStatics::GetPlayerController(this,0);
-    if (Sequence == RaidCombat::Scene::Contact) DeployGuards();
+    if (Sequence == RaidCombat::Scene::Contact)
+    {
+        InsertionTruck->SetActorHiddenInGame(true);
+        DeployGuards();
+    }
     Sequence = RaidCombat::Scene::Gameplay;
     Subtitle.Empty();
     if (!PC || !PC->GetPawn()) return;
@@ -63,6 +72,17 @@ void AExpeditionGameMode::Direct(float Delta)
     };
     if (Sequence == RaidCombat::Scene::Contact)
     {
+        if(Hale->GetActorLocation().X-Landing.X<-10000)
+        {
+            const FVector DZ(TideForest::Drop,0,0);
+            InsertionTruck->SetActorLocation(Landing+DZ+FVector(-330-25*T*T,-425,119));
+            if(T<2.4)Frame(DZ+FVector(260,340,520-65*T),DZ+FVector(-270,-190,95),70);
+            else Frame(DZ+FVector(-580+60*T,370-65*T,700-95*T),DZ+FVector(140,0,80),65);
+            Subtitle=T<2.5?TEXT("Park    Eight on the ground. Tracks east of the clearing."):
+                TEXT("Ward    Follow the service trail. Find Saltwater.");
+        }
+        else
+        {
         auto* Sentry = Guards[0].Get();
         const FVector Cover(525,-260,122);
         if (T < 2)
@@ -83,6 +103,7 @@ void AExpeditionGameMode::Direct(float Delta)
             Subtitle = TEXT("Ward    Contact left! Arlen, keep the rear pair together.");
         }
     }
+    }
     else if(Sequence==RaidCombat::Scene::Blast)
     {
         const FVector Head=Hale->GetActorLocation()-Landing+FVector(0,0,54);
@@ -101,13 +122,13 @@ void AExpeditionGameMode::Direct(float Delta)
             const FVector Side = Hale->GetActorRightVector();
             // Stay inside the archive, facing Hale over the file stand.
             const FVector Close = Reader + Hale->GetActorForwardVector()*165 + Side*(85-22*T);
-            Frame({FMath::Clamp(Close.X,3510.,5050.),Close.Y,193},Reader+FVector(0,0,45),50);
+            Frame({FMath::Clamp(Close.X,3510.,5050.),Close.Y,TideForest::Depth+193},Reader+FVector(0,0,45),50);
             Subtitle = TEXT("Ward    Namarra. Six islands. Weapons trials under naval clearance.");
         }
         else
         {
-            Frame({3670,120,235-10*T},{2200,0,95},62);
-            Subtitle = TEXT("Radio    Copy the transit order. Get back to the landing zone.");
+            Frame({3850,120,-1765-10*T},{4420,0,-1905},62);
+            Subtitle = TEXT("Radio    Copy the transit order. Ride the lift back to the extraction pad.");
         }
     }
     else

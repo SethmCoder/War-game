@@ -1,4 +1,5 @@
 #include "ExpeditionHUD.h"
+#include "ForestRules.h"
 #include "ExpeditionGameInstance.h"
 #include "ExpeditionCharacter.h"
 #include "ExpeditionPlayerController.h"
@@ -20,6 +21,16 @@ void AExpeditionHUD::DrawHUD()
     {
         DrawText(Value,Paper,X*S,Y*S,nullptr,Size*S);
     };
+    if(Raid->InLift())
+    {
+        DrawRect(Ink,0,0,W,H);
+        const int Step=FMath::Clamp(int((3-Raid->LiftTime)*1.67f),0,4);
+        const int Floor=Raid->Descending?Step:4-Step;
+        Text(TEXT("SALTWATER   /   EXPRESS LIFT"),480,250,1.5);
+        Text(Floor?FString::Printf(TEXT("F-%d"),Floor):FString(TEXT("G")),585,315,3.5);
+        DrawRect(Gold,465*S,420*S,350*S*(1-Raid->LiftTime/3),4*S);
+        return;
+    }
     if (Raid->InScene())
     {
         DrawRect(FLinearColor::Black,0,0,W,80*S);
@@ -46,7 +57,7 @@ void AExpeditionHUD::DrawHUD()
         if (PC->Panel == "Title")
         {
             DrawRect(Gold,114*S,141*S,4*S,115*S);
-            Text(TEXT("THE LOST EXPEDITION     /     STANDALONE MISSION"),142,143,1.2);
+            Text(TEXT("THE LOST EXPEDITION     /     TWO-MISSION OPERATION"),142,143,1.2);
             Text(TEXT("OPERATION BLACK TIDE"),142,178,3.5);
             Text(TEXT("SALTWATER ARCHIVE     /     CAPT. ELIAS WARD     /     8 PERSONNEL"),142,263);
             PanelButton("Start",120,335,340);
@@ -100,6 +111,50 @@ void AExpeditionHUD::DrawHUD()
         }
         else if (PC->Panel == "Map")
         {
+            const FVector Local=Here-Raid->Landing;
+            if(!TideForest::Compound(Local.X,Local.Y))
+            {
+                Text(TEXT("FOREST   /   5 MI RADIUS     +X EAST     +Y SOUTH"),100,140);
+                DrawRect(FLinearColor(.05,.14,.1),95*S,182*S,1090*S,415*S);
+                const double Scale=.0065/FMath::Max(1.,std::hypot(Local.X+67000.,Local.Y)/72000.);
+                const double CX=(Local.X-67500.)*.5;
+                const double CY=Local.Y*.5;
+                const double Zoom=FMath::Min(FMath::Min(Scale,180./(15000.+FMath::Abs(CY))),520./(68000.+FMath::Abs(CX+67500.)));
+                auto Dot=[&](double X,double Y,float Size,FLinearColor Color)
+                {
+                    DrawRect(Color,(640+(X-CX)*Zoom-Size*.5)*S,(390+(Y-CY)*Zoom-Size*.5)*S,Size*S,Size*S);
+                };
+                for(double X=TideForest::Drop;X<0;X+=500)
+                    if(FMath::Abs((X-CX)*Zoom)<530)Dot(X,TideForest::Trail(X),4,FLinearColor(.38,.41,.29));
+                if(FMath::Abs((TideForest::Drop-CX)*Zoom)<530)Dot(TideForest::Drop,0,12,Gold);
+                if(Done.Contains("BT.Base") && FMath::Abs(CX*Zoom)<530)Dot(0,0,14,FLinearColor(.9,.25,.1));
+                for(const auto& Post:TideForest::Sites)
+                {
+                    const FName Key(*FString::Printf(TEXT("BT.Cache.%s"),UTF8_TO_TCHAR(Post.Name)));
+                    if(!Done.Contains(Key) && std::hypot(Local.X-Post.X,Local.Y-Post.Y)>40000)continue;
+                    if(FMath::Abs((Post.X-CX)*Zoom)>530 || FMath::Abs((Post.Y-CY)*Zoom)>195)continue;
+                    Dot(Post.X,Post.Y,8,Done.Contains(Key)?FLinearColor::Gray:FLinearColor(.23,.84,.72));
+                }
+                Text(TEXT("Teal   Nearby supplies      Grey   Searched"),710,150,1.05);
+                Dot(Local.X,Local.Y,10,Paper);
+                Text(FString::Printf(TEXT("White   Ward      Gold   Drop zone       %.2f mi from insertion"),std::hypot(Local.X-TideForest::Drop,Local.Y)/160934.4),320,640,1.15);
+                return;
+            }
+            if(Local.Z<-1000)
+            {
+                Text(TEXT("F-4    /    SECURE RECORDS"),100,140);
+                DrawRect(FLinearColor(.09,.16,.14),200*S,260*S,880*S,252*S);
+                auto Pin=[&](FVector V,FLinearColor Color){
+                    DrawRect(Color,(200+(V.X-450)*.19-6)*S,(386+V.Y*.16-6)*S,12*S,12*S);
+                };
+                DrawRect(Gold,800*S,260*S,5*S,Done.Contains("BT.Vault")?90*S:252*S);
+                Text(TEXT("Lift"),204,214);
+                Text(TEXT("Vault"),820,214);
+                Pin(Goal-Raid->Landing,Gold);
+                Pin(Local,Paper);
+                Text(TEXT("White    Ward        Gold    Objective"),550,640);
+                return;
+            }
             Text(TEXT("LOCAL PLAN    /    Archive to the east"),100,140);
             auto Mark = [&](FVector V,float X,float Y,FLinearColor Color)
             {
@@ -160,12 +215,17 @@ void AExpeditionHUD::DrawHUD()
     DrawRect(FLinearColor(.36,.68,.32),32*S,54*S,2*S*Player->Stamina,8*S);
     DrawRect(Ink,W-470*S,20*S,450*S,56*S);
     Text(Raid->Objective(),W/S-456,28,1.25);
-    Text(FString::Printf(TEXT("%.0f m   /   M   Local plan"),FVector::Dist2D(Here,Goal)/100.),W/S-456,52,1.1);
+    const float Turn=FRotator::NormalizeAxis((Goal-Here).Rotation().Yaw-PC->GetControlRotation().Yaw);
+    Text(FString::Printf(TEXT("%.0f m   /   %s   /   M   Map"),FVector::Dist2D(Here,Goal)/100.,
+        FMath::Abs(Turn)<15?TEXT("Ahead"):Turn>0?TEXT("Turn right"):TEXT("Turn left")),W/S-456,52,1.1);
     DrawRect(Paper,W/2-2,H/2-2,4,4);
     if (auto* Pickup = Cast<AExpeditionPickup>(Player->InteractionTarget()))
     {
         const auto Key=Pickup->PersistentId;
-        const FString Action=Key=="BT.Kit"?TEXT("Check kit"):Key=="BT.Bypass"?TEXT("Disable scanner"):
+        const FString Action=Key.ToString().StartsWith(TEXT("BT.Cache."))?
+            (Done.Contains(Key)?TEXT("Cache empty"):TEXT("Search field supplies")):Key=="BT.Down"?TEXT("Elevator to F-4"):
+            Key=="BT.Up"?TEXT("Return to ground floor"):Key=="BT.Vault"?TEXT("Release vault lock"):
+            Key=="BT.Kit" || Key=="BT.Ammo"?TEXT("Refill ammunition"):Key=="BT.Bypass"?TEXT("Disable scanner"):
             Key=="BT.Reader"?TEXT("Use archive pass"):Key=="BT.Research"?TEXT("Check trial seal"):
             Key=="BT.Observed"?TEXT("View perimeter feed"):Pickup->ItemId.ToString();
         Text(TEXT("E    ")+Action,W/S/2-100,H/S/2+36);

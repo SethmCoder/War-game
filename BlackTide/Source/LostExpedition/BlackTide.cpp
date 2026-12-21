@@ -5,6 +5,8 @@
 #include "FieldKit.h"
 #include "ProceduralMeshComponent.h"
 #include "BlackTideRules.h"
+#include "ForestRules.h"
+#include "GameFramework/WorldSettings.h"
 #include "ArchiveGuard.h"
 
 #include "Camera/CameraActor.h"
@@ -33,7 +35,7 @@
 
 namespace
 {
-    const FVector Pass(1000,-480,112), Files(4420,0,112);
+    const FVector Pass(1000,-480,112), Files(4420,0,-1888);
 
     BlackTide::Phase Stage(const UExpeditionGameInstance& State)
     {
@@ -61,6 +63,7 @@ void AExpeditionGameMode::StartPlay()
     auto* World = GetWorld();
     auto* Player = Cast<AExpeditionCharacter>(UGameplayStatics::GetPlayerPawn(this,0));
     if (!Player || !Block || !World->GetMapName().EndsWith(TEXT("Entry"))) return;
+    if(World->GetWorldSettings()->KillZ>-4500)World->GetWorldSettings()->KillZ=-4500;
     Landing = Player->GetActorLocation() - FVector(0,0,100);
     auto Box = [&](FVector Center, FVector Size, FLinearColor Tint, bool Solid = true)
     {
@@ -172,7 +175,8 @@ void AExpeditionGameMode::StartPlay()
         Box({3380,Side*490.,220},{60,680,440},Concrete);
         FieldKit::Attach(Box({2200+Side*380.,Side*450.,85},{380,420,170},Steel)->GetStaticMeshComponent(),"ArchiveFreight");
     }
-    Box({-750,0,200},{100,3100,400},Steel);
+    for(double Side:{-1.,1.})
+        Box({-750,Side*925,200},{100,1250,400},Steel);
     Box({5150,0,200},{100,3100,400},Steel);
     FExpeditionScenery::Finish(Box({4200,0,460},{1800,1750,40},Steel)->GetStaticMeshComponent(),TEXT("corrugated_iron"),{1800,1750,40});
     auto* GateProxy = Box({3380,0,220},{50,300,440},Amber,true);
@@ -228,6 +232,11 @@ void AExpeditionGameMode::StartPlay()
         Prop({3040,Side*1300.,0},{215,132,108},"StoresChest");
     }
     for (int i=0;i<4;++i) Prop({3620.+350*i,1390,0},{220,100,66},"BarracksCot");
+    auto* Carrier=Box({TideForest::Drop-330,-425,119},{495,224,250},Steel,false);
+    FieldKit::Attach(Carrier->GetStaticMeshComponent(),"SaltwaterTruck");
+    Carrier->SetActorRotation(FRotator(0,180,0));
+    Carrier->SetActorHiddenInGame(true);
+    InsertionTruck=Carrier;
     Prop({290,-1260,0},{495,224,250},"SaltwaterTruck");
     Prop({4780,930,0},{130,70,192},"Locker");
     Prop({4880,-1410,0},{195,78,330},"SwitchRack");
@@ -252,17 +261,61 @@ void AExpeditionGameMode::StartPlay()
         Site->FinishSpawning(Pose);
         FieldKit::Attach(Site->Mesh,Model);
     };
+    // Cache actors stay available for saves. The surrounding vegetation streams separately.
+    for(const auto& Post:TideForest::Sites)
+    {
+        const FVector Foot(Post.X,Post.Y,TideForest::Height(Post.X,Post.Y));
+        const FName Key(*FString::Printf(TEXT("BT.Cache.%s"),UTF8_TO_TCHAR(Post.Name)));
+        Station(Key,"StoresChest",Foot,{176,110,100});
+        Prop(Foot+FVector(0,330,-15),{48,48,820},"LatticeMast");
+        Prop(Foot+FVector(0,330,755),{80,470,170},"RelayArray");
+        Detail.Place(TEXT("wooden_military_crate"),Foot+FVector(165,40,0),35,1,true);
+    }
     Station("BT.Reader","Security",{3280,-227,0},{55,50,145});
     Station("BT.Kit","StoresChest",{190,390,0},{220,132,108});
     Station("BT.Observed","Dispatch",{865,905,0},{74,84,137});
     Station("BT.Bypass","SignalDesk",{2750,-1080,0},{74,84,136});
     Station("BT.Research","Terminal",{4020,-560,0},{74,84,136});
+    // Express elevator. Both lobbies have recessed steel doors and their own call panel.
+    Station("BT.Down","Security",{4960,-133,0},{64,52,146});
+    Station("BT.Ammo","StoresChest",{730,-510,-2000},{130,110,98});
+    Station("BT.Up","Security",{564,165,-2000},{64,52,146});
+    Skin(TEXT("metal_plate"),{5070,0,161},{40,252,322});
+    Skin(TEXT("metal_plate"),{520,0,-1839},{24,252,322});
+    Box({2750,0,-2060},{4600,1500,120},Concrete);
+    Box({2750,0,-1560},{4600,1500,60},Concrete);
+    Skin(TEXT("metal_plate"),{2750,0,-1999},{4500,1420,2});
+    for(double Side:{-1.,1.})
+    {
+        Box({2750,Side*735,-1790},{4600,50,420},Concrete);
+        Box({3620,Side*435,-1790},{90,570,420},Concrete);
+        Detail.Place(TEXT("worn_metal_rack"),{4780,Side*565,-2000},90,1,true);
+        Detail.Place(TEXT("hanging_industrial_lamp"),{4250,Side*310,-1670},0,.75);
+    }
+    Box({460,0,-1790},{80,1500,420},Concrete);
+    Box({5030,0,-1790},{80,1500,420},Concrete);
+    VaultDoor=Box({3620,0,-1790},{82,300,420},Steel);
+    FExpeditionScenery::Finish(CastChecked<AStaticMeshActor>(VaultDoor.Get())->GetStaticMeshComponent(),TEXT("metal_plate"),{82,300,420});
+    Station("BT.Vault","Security",{3510,-222,-2000},{60,55,145});
+    for(int I=0;I<3;++I)
+    {
+        const double X=1260.+I*840;
+        const double Y=I%2?280.:-280.;
+        Box({X,Y,-1945},{120,470,110},Concrete);
+        Detail.Place(TEXT("ammo_box"),{X,Y,-1890},0);
+    }
+    for(double X:{920.,1850.,2750.,4220.})
+    {
+        auto* Lamp=World->SpawnActor<APointLight>(Landing+FVector(X,0,-1670),FRotator::ZeroRotator);
+        Lamp->GetLightComponent()->SetMobility(EComponentMobility::Movable);
+        Lamp->GetLightComponent()->SetIntensity(5300);
+    }
     Pickup(Pass,"BT.Pass","Archive pass");
     Pickup(Files,"BT.Files","Namarra dossier");
     Pickup({800,480,112},"BT.Med","Field dressing");
     FieldKit::Attach(Box({480,-260,68},{85,235,136},Steel)->GetStaticMeshComponent(),"FuelBank");
     ShotCamera = World->SpawnActor<ACameraActor>();
-    for (int Index=0; Index<3; ++Index)
+    for (int Index=0; Index<7; ++Index)
         Guards.Add(World->SpawnActor<AArchiveGuard>());
     for (int Index=0;Index<7;++Index)
         Squad.Add(World->SpawnActor<AArchiveGuard>());
@@ -278,12 +331,58 @@ void AExpeditionGameMode::Sound(FName Key,FVector Where)
 FVector AExpeditionGameMode::Target() const
 {
     const auto* S=GetGameInstance<UExpeditionGameInstance>();
+    const auto& Done=S->CompletedObjectives;
+    const FVector Local=UGameplayStatics::GetPlayerPawn(this,0)->GetActorLocation()-Landing;
+    if(!TideForest::Compound(Local.X,Local.Y))
+    {
+        const double X=Local.X>-6400 ? -1300. : FMath::Clamp(Local.X+5200.,TideForest::Drop,-1350.);
+        if(Local.X>=-1700 && Local.X< -700 && FMath::Abs(Local.Y)<275)return Landing+FVector(0,0,100);
+        return Landing+FVector(X,TideForest::Trail(X),80);
+    }
+    const bool Below=Local.Z<-1000;
+    if((Below && !TideForest::VaultClear(Done)) ||
+        (!Below && Done.Contains("BT.Research") && !TideForest::LiftClear(Done)))
+    {
+        double Best=1.e12;
+        FVector Point=Landing;
+        for(const AArchiveGuard* Guard:Guards)
+        {
+            if(Guard->Brain.State==RaidCombat::Mode::Down)continue;
+            const FVector Other=Guard->GetActorLocation()-Landing;
+            if((Other.Z<-1000)!=Below)continue;
+            const double Distance=FVector::DistSquared(Local,Other);
+            if(Distance<Best){Best=Distance;Point=Guard->GetActorLocation();}
+        }
+        if(Best<1.e12)return Point;
+    }
+    if(Below)
+    {
+        if(S->CollectedPickups.Contains("BT.Files"))return Landing+FVector(564,165,-1920);
+        if(!Done.Contains("BT.Vault"))return Landing+FVector(3510,-222,-1920);
+        return Landing+Files;
+    }
+    if(Done.Contains("BT.Research") && !S->CollectedPickups.Contains("BT.Files"))
+        return Landing+FVector(4960,-133,80);
     const auto& B=BlackTide::Briefs[int(BlackTide::Next(S->CollectedPickups,S->CompletedObjectives))];
     return Landing+FVector(B.X,B.Y,100);
 }
 FString AExpeditionGameMode::Objective() const
 {
     const auto* S=GetGameInstance<UExpeditionGameInstance>();
+    const auto& Done=S->CompletedObjectives;
+    if(!Done.Contains("BT.Base"))return TEXT("01   Find Saltwater   /   Follow the tracks");
+    if(!Done.Contains("BT.Access") && !S->CollectedPickups.Contains("BT.Files"))
+        return S->CollectedPickups.Contains("BT.Pass")?TEXT("02   Unlock the archive gate"):
+            Done.Contains("BT.Observed")?TEXT("02   Take the checkpoint pass"):TEXT("02   Check the perimeter feed");
+    const bool Below=UGameplayStatics::GetPlayerPawn(this,0)->GetActorLocation().Z-Landing.Z<-1000;
+    if(Below)
+    {
+        if(S->CollectedPickups.Contains("BT.Files"))return TEXT("02   Return to the F-4 lift");
+        if(!TideForest::VaultClear(Done))return TEXT("02   F-4   /   Clear the vault patrol");
+        return Done.Contains("BT.Vault")?TEXT("02   Recover the critical documents"):TEXT("02   Unlock the vault with the trial seal");
+    }
+    if(Done.Contains("BT.Research") && !S->CollectedPickups.Contains("BT.Files"))
+        return TideForest::LiftClear(Done)?TEXT("02   Take the elevator to F-4"):TEXT("02   Clear perimeter and lobby guards");
     return UTF8_TO_TCHAR(BlackTide::Briefs[int(BlackTide::Next(S->CollectedPickups,S->CompletedObjectives))].Text);
 }
 
@@ -292,12 +391,33 @@ bool AExpeditionGameMode::UseStation(FName Key,AExpeditionCharacter* Player)
     auto* S=GetGameInstance<UExpeditionGameInstance>();
     auto& Done=S->CompletedObjectives;
     auto& Taken=S->CollectedPickups;
+    if(Key.ToString().StartsWith(TEXT("BT.Cache.")))
+    {
+        if(Done.Contains(Key)){Notify(TEXT("Cache empty"));return true;}
+        Done.AddUnique(Key);
+        S->DiscoveredLocations.AddUnique(Key);
+        Player->Gun.Spare=36;
+        Player->AddItem("Field dressing",1);
+        Sound("Receiver",Player->GetActorLocation());
+        Checkpoint();
+        Notify(Key.ToString().Mid(9)+TEXT("    /    Reserve filled and dressing recovered"));
+        return true;
+    }
+    if(Key=="BT.Kit" || Key=="BT.Ammo")
+    {
+        Player->Gun.Spare=36;
+        Done.AddUnique("BT.Kit");
+        Sound("Receiver",Player->GetActorLocation());
+        Notify(TEXT("Reserve replenished"));
+        return true;
+    }
+    if(LiftStation(Key,Player))return true;
+    if(Key=="BT.Files" && Player->GetActorLocation().Z-Landing.Z>-1000)return true;
     const FName Flag=Key=="BT.Reader"?FName("BT.Access"):Key;
     if(Done.Contains(Flag)){Notify(TEXT("Already recorded"));return true;}
     if(!BlackTide::Allowed(TCHAR_TO_UTF8(*Key.ToString()),Taken,Done)){Notify(Objective());return true;}
     if(Key=="BT.Bypass")S->DiscoveredLocations.AddUnique("Signals");
-    if(Key=="BT.Kit") Player->Gun.Spare=BlackTide::Resupply(Player->Gun.Spare);
-    else if(Key=="BT.Reader"){Gate->SetActorHiddenInGame(true);Gate->SetActorEnableCollision(false);}
+    if(Key=="BT.Reader"){Gate->SetActorHiddenInGame(true);Gate->SetActorEnableCollision(false);}
     else if(Key=="BT.Observed")S->DiscoveredLocations.AddUnique("Perimeter");
     else if(Key=="BT.Research")S->DiscoveredLocations.AddUnique("Saltwater");
     else if(Key!="BT.Bypass")return false;
@@ -320,15 +440,19 @@ void AExpeditionGameMode::StartRaid()
     P->EquippedWeapon = "Carbine";
     P->AddItem("Carbine");
     P->Gun = {};
-    P->Gun.Spare=24;
+    P->Gun.Spare=36;
+    P->AddItem("Field dressing",3);
+    State->CompletedObjectives.AddUnique("BT.Kit");
+    State->DiscoveredLocations.AddUnique("Forest DZ");
     P->Health = P->Stamina = 100;
     P->UnCrouch();
-    P->SetActorLocationAndRotation(Landing+FVector(0,0,100),FRotator::ZeroRotator);
+    P->SetActorLocationAndRotation(Landing+FVector(TideForest::Drop,0,100),FRotator::ZeroRotator);
     P->GetController()->SetControlRotation(FRotator(-10,0,0));
     for (TActorIterator<AExpeditionPickup> It(GetWorld()); It; ++It) It->SetCollected(false);
     Feedback.Empty();
     SyncWorld();
     Checkpoint();
+    InsertionTruck->SetActorHiddenInGame(false);
     BeginScene(RaidCombat::Scene::Contact);
 }
 
@@ -336,6 +460,19 @@ void AExpeditionGameMode::SyncWorld()
 {
     if (!Gate) return;
     FinishScene();
+    LiftTime=0;
+    ResetAnimals();
+    const auto* Pawn=UGameplayStatics::GetPlayerPawn(this,0);
+    if(Pawn)
+    {
+        const FVector Relative=Pawn->GetActorLocation()-Landing;
+        StreamForest(Relative);
+        if(TideForest::Compound(Relative.X,Relative.Y))
+            GetGameInstance<UExpeditionGameInstance>()->CompletedObjectives.AddUnique("BT.Base");
+    }
+    const bool Unlocked=GetGameInstance<UExpeditionGameInstance>()->CompletedObjectives.Contains("BT.Vault");
+    VaultDoor->SetActorHiddenInGame(Unlocked);
+    VaultDoor->SetActorEnableCollision(!Unlocked);
     DeployGuards();
     Gunshot = UnderAim = false;
     RaidOver = Stage(*GetGameInstance<UExpeditionGameInstance>()) == BlackTide::Phase::Extracted;
@@ -374,11 +511,49 @@ void AExpeditionGameMode::Tick(float Delta)
         P->GetCharacterMovement()->StopMovementImmediately();
         return;
     }
+    if(InLift())
+    {
+        LiftTime-=Delta;
+        if(LiftTime<=0)TravelLift(P,Descending);
+        return;
+    }
+    StreamForest(Local);
+    if(!TideForest::Inside(Local.X,Local.Y))
+    {
+        const FVector Center(TideForest::Drop,0,Local.Z);
+        P->SetActorLocation(Landing+Center+(Local-Center).GetSafeNormal2D()*(TideForest::Radius-75));
+        Notify(TEXT("Operational boundary    /    Turn back"));
+        return;
+    }
+    if(!State->CompletedObjectives.Contains("BT.Base") && TideForest::Compound(Local.X,Local.Y))
+    {
+        State->CompletedObjectives.AddUnique("BT.Base");
+        State->DiscoveredLocations.AddUnique("Saltwater perimeter");
+        Checkpoint();
+        BeginScene(RaidCombat::Scene::Contact);
+        return;
+    }
+    WildlifeTick(Delta,P);
+    if(!State->CompletedObjectives.Contains("BT.Base") && FMath::Abs(Local.Y-TideForest::Trail(Local.X))<950)
+    {
+        for(int Index=1;Index<=2;Index++)
+        {
+            if(Local.X<TideForest::Drop+45000*Index || Local.X>TideForest::Drop+45000*Index+1500)continue;
+            const FName Clue(Index==1?TEXT("BT.Ruts"):TEXT("BT.Power"));
+            if(!State->CompletedObjectives.Contains(Clue))
+            {
+                State->CompletedObjectives.AddUnique(Clue);
+                Checkpoint();
+                Notify(Index==1?TEXT("Park    Fresh tire tracks. Heavy trucks, heading east."):
+                    TEXT("Moss    Short-range traffic ahead. We're close."));
+            }
+        }
+    }
     const bool Active=!State->CompletedObjectives.Contains("BT.Bypass");
     Scanner->SetActorHiddenInGame(!Active);
     if(Feedback!=LastFeedback){LastFeedback=Feedback;Fade=5;}
     else if((Fade-=Delta)<=0)Feedback.Reset();
-    if(BlackTide::InjuryDue(BlackTide::Next(State->CollectedPickups,State->CompletedObjectives),Local.X))
+    if(Local.Z>-1000 && BlackTide::InjuryDue(BlackTide::Next(State->CollectedPickups,State->CompletedObjectives),Local.X))
     {
         State->CompletedObjectives.AddUnique("BT.Concussion");
         P->Health=BlackTide::BlastHealth(P->Health);
@@ -410,6 +585,7 @@ void AExpeditionGameMode::Tick(float Delta)
     const float PreviousHealth = P->Health;
     for (AArchiveGuard* Guard : Guards)
     {
+        if(FMath::Abs(Guard->GetActorLocation().Z-P->GetActorLocation().Z)>1000)continue;
         const bool Heard = Gunshot && FVector::Dist2D(P->GetActorLocation(),Guard->GetActorLocation()) < 2600;
         Guard->Advance(Delta,P,Heard,false);
         Suspicion=FMath::Max(Suspicion,Guard->Senses.Awareness);
@@ -440,4 +616,50 @@ void AExpeditionGameMode::Tick(float Delta)
         SyncWorld();
         Feedback = TEXT("Regrouped");
     }
+}
+
+bool AExpeditionGameMode::LiftStation(FName Key,AExpeditionCharacter* Player)
+{
+    auto& Done=GetGameInstance<UExpeditionGameInstance>()->CompletedObjectives;
+    if(Key=="BT.Vault")
+    {
+        if(!TideForest::VaultClear(Done)){Notify(TEXT("Vault locked    /    Clear F-4"));return true;}
+        if(Done.Contains(Key))return true;
+        Done.AddUnique(Key);
+        VaultDoor->SetActorHiddenInGame(true);
+        VaultDoor->SetActorEnableCollision(false);
+        Sound("Receiver",Player->GetActorLocation());
+        Checkpoint();
+        return true;
+    }
+    if(Key!="BT.Down" && Key!="BT.Up")return false;
+    if(Key=="BT.Down" && !TideForest::LiftClear(Done)){Notify(Objective());return true;}
+    if(InLift())return true;
+    Descending=Key=="BT.Down";
+    LiftTime=3;
+    Player->ResetAction();
+    Player->GetCharacterMovement()->DisableMovement();
+    Player->DisableInput(UGameplayStatics::GetPlayerController(this,0));
+    Sound("Receiver",Player->GetActorLocation());
+    return true;
+}
+
+void AExpeditionGameMode::TravelLift(AExpeditionCharacter* Player,bool Down)
+{
+    auto* State=GetGameInstance<UExpeditionGameInstance>();
+    if(Down)
+    {
+        State->CompletedObjectives.AddUnique("BT.Descent");
+        State->DiscoveredLocations.AddUnique("F-4 Vault");
+    }
+    const FVector Exit=Down?FVector(825,0,-1900):FVector(4780,0,100);
+    const FRotator View(0,Down?0.:180.,0);
+    Player->SetActorLocationAndRotation(Landing+Exit,View,false,nullptr,ETeleportType::TeleportPhysics);
+    Player->GetController()->SetControlRotation(View);
+    Player->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+    Player->EnableInput(UGameplayStatics::GetPlayerController(this,0));
+    State->CompletedObjectives.Remove("BT.Hold");
+    Muster();
+    Sound("Receiver",Player->GetActorLocation());
+    Checkpoint();
 }

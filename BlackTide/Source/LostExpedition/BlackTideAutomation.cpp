@@ -12,9 +12,14 @@ bool FBlackTideRoundTrip::RunTest(const FString& Parameters)
     (void)Parameters;
     auto* Save=NewObject<UExpeditionSaveGame>();
     Save->View=FRotator(-8,40,0);
-    Save->PlayerTransform=FTransform(Save->View,FVector(3070,100,100));
+    Save->PlayerTransform=FTransform(Save->View,FVector(825,0,-1900));
     Save->CollectedPickups.Add("BT.Pass");
     Save->CompletedObjectives.Add("BT.Bypass");
+    Save->CompletedObjectives.Add("BT.Base");
+    Save->CompletedObjectives.Add("BT.Descent");
+    Save->CompletedObjectives.Add("BT.Vault");
+    Save->CompletedObjectives.Add("BT.Wild.-16.0");
+    Save->DiscoveredLocations.Add("F-4 Vault");
     Save->CompletedObjectives.Add("BT.Hold");
     Save->Inventory.Add("Field dressing",1);
     Save->Health=61;
@@ -24,7 +29,7 @@ bool FBlackTideRoundTrip::RunTest(const FString& Parameters)
     auto* Restored=Cast<UExpeditionSaveGame>(UGameplayStatics::LoadGameFromMemory(Bytes));
     if(!TestNotNull(TEXT("Restore"),Restored))return false;
     TestTrue(TEXT("Mission and squad"),Restored->CompletedObjectives==Save->CompletedObjectives &&
-        Restored->CollectedPickups==Save->CollectedPickups);
+        Restored->DiscoveredLocations==Save->DiscoveredLocations && Restored->CollectedPickups==Save->CollectedPickups);
     TestTrue(TEXT("Player"),Restored->PlayerTransform.Equals(Save->PlayerTransform) &&
         Restored->View.Equals(Save->View) && Restored->Health==61 && Restored->Magazine==7 &&
         Restored->Inventory.FindRef("Field dressing")==1);

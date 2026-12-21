@@ -1,5 +1,6 @@
 #include "ExpeditionGameMode.h"
 #include "ArchiveGuard.h"
+#include "ForestRules.h"
 #include "BlackTideRules.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
@@ -47,7 +48,21 @@ namespace
         if (Index==3 || Index==6) Add({15,0,65},{8,29,10},FLinearColor::Black);
     }
 
-    FVector TeamPost(int Index,float X,bool Open)
+    FVector YardPost(int Index,float X,bool Open);
+    FVector TeamPost(int Index,FVector Local,bool Open)
+    {
+        const double X=Local.X;
+        if(Local.Z < -1000)
+            return FVector(FMath::Clamp(X-170.-95.*(Index/2),615.,4800.),(Index%2?1.:-1.)*105.,-1910);
+        if(!TideForest::Compound(X,Local.Y))
+        {
+            const double L=X-180.-120.*(Index/2);
+            const double Y=Local.Y+(Index%2?1.:-1.)*(100.+45.*(Index/2));
+            return FVector(L,Y,TideForest::Height(L,Y)+90);
+        }
+        return YardPost(Index,X,Open);
+    }
+    FVector YardPost(int Index,float X,bool Open)
     {
         if (Index<3)
             return FVector(TideTeam::Line(X,Index,Open),Index==1 ? 82 : -82,90);
@@ -62,11 +77,11 @@ void AExpeditionGameMode::Muster()
     auto* State=GetGameInstance<UExpeditionGameInstance>();
     Orders.Hold=State->CompletedObjectives.Contains("BT.Hold");
     const auto* Hale=UGameplayStatics::GetPlayerPawn(this,0);
-    const float X=Hale ? Hale->GetActorLocation().X-Landing.X : 0;
+    const FVector Local=Hale ? Hale->GetActorLocation()-Landing : FVector::ZeroVector;
     for (int i=0;i<Squad.Num();++i)
     {
         auto* Ally=Squad[i].Get();
-        Ally->Deploy(NAME_None,Landing+TeamPost(i,X,State->CompletedObjectives.Contains("BT.Access")),0,1,false);
+        Ally->Deploy(NAME_None,Landing+TeamPost(i,Local,State->CompletedObjectives.Contains("BT.Access")),0,1,false);
         Outfit(Ally,i);
         if (State->CompletedObjectives.Contains(Casualty(i,true))) Ally->Brain.Hit(100);
         else if (State->CompletedObjectives.Contains(Casualty(i,false))) Ally->Brain.Hit(50);
@@ -106,7 +121,7 @@ void AExpeditionGameMode::SquadTick(float Delta,AExpeditionCharacter* Hale)
         State->CompletedObjectives.Add(Flag);
         Notify(Line);
     };
-    if (X>1480 && !Open) Report(5,"BT.Stacks",TEXT("Shaw    I've got the stacks. Keep the lane clear and I can cover you."));
+    if (X>1480 && !Open && TideForest::Compound(X,Here.Y-Landing.Y)) Report(5,"BT.Stacks",TEXT("Shaw    I've got the stacks. Keep the lane clear and I can cover you."));
     if (X<2300 && State->CompletedObjectives.Contains("BT.Concussion"))
         Report(6,"BT.Pad",TEXT("Cole    Pad secure. Same way back, Captain. Keep coming west."));
     const int Start=Orders.NextShooter;
@@ -115,11 +130,11 @@ void AExpeditionGameMode::SquadTick(float Delta,AExpeditionCharacter* Hale)
         const int i=(Slot+Start)%Squad.Num();
         auto* Ally=Squad[i].Get();
         if (Ally->Brain.State==RaidCombat::Mode::Down) { Ally->Pose(Delta,0,false); continue; }
-        const FVector To=Landing+TeamPost(i,X,Open)-Ally->GetActorLocation();
+        const FVector To=Landing+TeamPost(i,Here-Landing,Open)-Ally->GetActorLocation();
         float Speed=0;
-        if (i<3 && !Orders.Hold && To.Size2D()>6)
+        if (!Orders.Hold && To.Size2D()>6)
         {
-            const FVector Step=To.GetClampedToMaxSize(465*Delta);
+            const FVector Step=To.GetClampedToMaxSize(760*Delta);
             Ally->AddActorWorldOffset(Step);
             Ally->SetActorRotation(Step.Rotation());
             Speed=Step.Size2D()/FMath::Max(Delta,.001f);

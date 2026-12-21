@@ -17,7 +17,7 @@ namespace BlackTide
         if(key=="BT.Pass")return done.Contains("BT.Kit") && !found.Contains("BT.Pass");
         if(key=="BT.Reader")return found.Contains("BT.Pass") && !done.Contains("BT.Access");
         if(key=="BT.Research")return done.Contains("BT.Access") && !done.Contains("BT.Research");
-        if(key=="BT.Files")return done.Contains("BT.Research") && !found.Contains("BT.Files");
+        if(key=="BT.Files")return done.Contains("BT.Research") && done.Contains("BT.Vault") && !found.Contains("BT.Files");
         if(key=="BT.Observed")return !done.Contains("BT.Observed");
         if(key=="BT.Kit")return !done.Contains("BT.Kit");
         if(key=="BT.Bypass")return !done.Contains("BT.Bypass");
@@ -32,7 +32,7 @@ namespace BlackTide
 
     constexpr bool InScanner(double X, double Y, double Z, double SweepY)
     {
-        return X > 1400 && X < 3000 && Y > SweepY-125 && Y < SweepY+125 && Z < 250;
+        return X > 1400 && X < 3000 && Y > SweepY-125 && Y < SweepY+125 && Z >= 0 && Z < 250;
     }
 
     inline float Exposure(float Previous, bool Seen, float Seconds)

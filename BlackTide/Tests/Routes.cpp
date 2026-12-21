@@ -26,6 +26,8 @@ int main(){
     use("BT.Reader");
     assert(!Allowed("BT.Files",found,done));
     use("BT.Research");
+    assert(!Allowed("BT.Files",found,done));
+    done.insert("BT.Vault");
     use("BT.Files",true);
     assert(InjuryDue(Next(found,done),3550));
     done.insert("BT.Concussion");

@@ -51,6 +51,7 @@ AExpeditionCharacter::AExpeditionCharacter()
     CameraBoom->SocketOffset = FVector(0,55,56);
     CameraBoom->bEnableCameraLag = true;
     CameraBoom->CameraLagSpeed = 14;
+    CameraBoom->CameraLagMaxDistance = 75;
     CameraBoom->bUsePawnControlRotation = true;
     CameraBoom->bDoCollisionTest = true;
     FollowCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("FollowCamera"));
@@ -180,6 +181,7 @@ void AExpeditionCharacter::Fire()
             Guard->Strike(Hit.GetComponent()->GetFName()=="Helmet" ? 100 : 50);
             Raid->Feedback = Guard->Brain.State==RaidCombat::Mode::Down ? TEXT("Guard down") : TEXT("Hit");
         }
+        else Raid->HitWildlife(Hit.GetActor());
     }
     RaidTracer(GetWorld(),Start,End);
     PC->AddPitchInput(bAiming ? -.32f : -.85f);

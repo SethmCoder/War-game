@@ -4,6 +4,15 @@ Captain Elias Ward leads an eight-person detail to investigate an intelligence i
 
 Follow START-HERE.txt to build. The map uses the engine Entry world. The game mode constructs the mission at runtime. Loading the empty map in the editor viewport alone will not display the mission.
 
+## Two missions
+
+Start a new operation for the forest insertion. Earlier standalone saves retain their original positions and objectives. Back up old slots first if needed, as starting a new operation writes the checkpoint slot.
+
+1. **Find Saltwater.** The truck leaves the squad in a clearing 1.35 km west of the compound. Follow the track or explore the five-mile radius. M shows the road and nearby supply sites. Deer flee and boars can charge. One carbine hit stops either. Enter the west opening to end the search.
+2. **Recover the critical documents.** Check the perimeter feed, retrieve the pass, use the reader and inspect the trial console. Defeat four surface guards. Use E on the east lift panel. Clear three guards on F-4, use the vault reader and take the dossier. Return via the west lift and withdraw to the marked compound pad. Refill at the F-4 lobby or the compound pad.
+
+The forest loads a moving five-by-five grid of 64 m sections. The terrain is procedural. Individual discoveries and defeated animals persist, while animal movement resets when a section unloads. The truck departure is scripted. The lift transfers the squad between two physical floors with a timed floor display. There are no intermediate stops. Wildlife uses temporary procedural shapes. Squad members use formation offsets and can clip scenery.
+
 ## Field controls
 
 - Enter starts the raid, skips a scene or returns from debrief. Esc pauses. F11 changes display mode.
@@ -16,6 +25,8 @@ Follow START-HERE.txt to build. The map uses the engine Entry world. The game mo
 ## Acceptance checks
 
 Run python3 Tests/verify.py with clang++ on macOS or Linux. This checks independent mission logic, squad behavior, firing, binary asset structure, checksums and input declarations.
+
+In Unreal, test the insertion shot and skip, trail and off-trail traversal, wildlife hits, cache persistence, all cardinal edges, and repeated changes of direction at tile seams. Profile tile generation and foliage cost. Check the approach checkpoint, both lift directions, locked vault, F-4 save restoration, and debrief. Confirm that no scanner damage passes through the floor.
 
 In Unreal, run BlackTide.Mission.Checkpoint and BlackTide.Mission.ImportedAssets in Automation. Test a clean import and repeat import. Verify the room lighting, tree canopies, texture channels, glass and foliage transparency, cover collision, audio levels, weapon alignment and squad path clearance. Use the gate reader with and without the pass. Try bypassing signals before the gate, and on a second run leave the sweep enabled. Confirm the trial records are required, the withdrawal injury happens once and extraction ends in a debrief. Restore both save slots during the raid and verify that collected items stay collected.
 

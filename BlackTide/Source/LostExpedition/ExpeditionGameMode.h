@@ -5,6 +5,9 @@
 #include "SquadRules.h"
 #include "ExpeditionGameMode.generated.h"
 
+class AExpeditionCharacter;
+class AArchiveGuard;
+
 UCLASS()
 class LOSTEXPEDITION_API AExpeditionGameMode : public AGameModeBase
 {
@@ -19,6 +22,14 @@ public:
     FString Objective() const;
     FVector Target() const;
     FVector Landing;
+    void StreamForest(FVector Position);
+    void WildlifeTick(float Delta,AExpeditionCharacter* Player);
+    bool HitWildlife(AActor* Animal);
+    bool LiftStation(FName Key,AExpeditionCharacter* Player);
+    void TravelLift(AExpeditionCharacter* Player,bool Down);
+    bool InLift() const {return LiftTime>0;}
+    float LiftTime=0;
+    bool Descending=false;
     float Exposure = 0;
     FString Feedback;
     bool Gunshot = false;
@@ -38,6 +49,14 @@ public:
     bool UseStation(FName Key,class AExpeditionCharacter* Player);
     void Sound(FName Key,FVector Where);
 private:
+    UPROPERTY() TObjectPtr<AActor> InsertionTruck;
+    UPROPERTY() TObjectPtr<AActor> VaultDoor;
+    UPROPERTY() TMap<FIntPoint,TObjectPtr<AActor>> Woods;
+    UPROPERTY() TArray<TObjectPtr<AActor>> Animals;
+    FIntPoint ForestCenter=FIntPoint(MAX_int32,MAX_int32);
+    float BiteDelay=0;
+    void BuildGrove(FIntPoint Cell);
+    void ResetAnimals();
     UPROPERTY() TArray<TObjectPtr<AArchiveGuard>> Squad;
     UPROPERTY() TMap<FName,TObjectPtr<class USoundWave>> Clips;
     FString LastFeedback;

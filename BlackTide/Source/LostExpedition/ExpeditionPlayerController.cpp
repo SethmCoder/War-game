@@ -11,7 +11,7 @@
 static bool SceneActive(AExpeditionPlayerController* PC)
 {
     auto* Raid = PC->GetWorld()->GetAuthGameMode<AExpeditionGameMode>();
-    return Raid && Raid->InScene();
+    return Raid && (Raid->InScene() || Raid->InLift());
 }
 
 void AExpeditionPlayerController::SetupInputComponent()
@@ -126,7 +126,7 @@ void AExpeditionPlayerController::LoadCheckpoint() { Restore(1); }
 void AExpeditionPlayerController::Restore(int32 Slot)
 {
     auto* Raid = GetWorld()->GetAuthGameMode<AExpeditionGameMode>();
-    if (!Raid || Raid->InScene()) return;
+    if (!Raid || SceneActive(this)) return;
     if (!GetGameInstance<UExpeditionGameInstance>()->LoadCampaign(Cast<AExpeditionCharacter>(GetPawn()),Slot))
     {
         Raid->Feedback = TEXT("No valid save in this slot");

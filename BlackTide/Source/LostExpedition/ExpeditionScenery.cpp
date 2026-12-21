@@ -35,7 +35,7 @@ bool FExpeditionScenery::Place(const FString& Key,FVector Foot,double Yaw,double
         Group->SetStaticMesh(Asset);
         Group->SetCollisionEnabled(ECollisionEnabled::NoCollision);
         Group->SetCanEverAffectNavigation(false);
-        const int32 Far=Asset->GetBoundingBox().GetSize().GetMax()>240 ? 10500 : 4800;
+        const int32 Far=Asset->GetBoundingBox().GetSize().GetMax()>240 ? 12000 : 4800;
         Group->SetCullDistances(Far-900,Far);
         Owner->AddInstanceComponent(Group);
         Group->RegisterComponent();
