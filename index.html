@@ -19,6 +19,18 @@ button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:4px}
 .breakdown strong{font:bold 32px Arial;color:var(--gold)}
 @media(max-width:490px){nav button{letter-spacing:1px}dialog{padding:18px}.breakdown div{font-size:11px}dialog h2{font-size:24px;clear:both}footer button{letter-spacing:1px}}
 .requirements{font-size:14px;line-height:1.6;color:#dae2da}.row{row-gap:10px}#download{letter-spacing:1px}
+#downloads{padding:64px 6vw;background:linear-gradient(117deg,#132826,#071311);border-top:1px solid #ffffff36}
+#downloads h2{font-size:clamp(36px,5vw,72px);line-height:1;margin:22px 0}
+#downloads p{max-width:760px;font-size:16px;text-shadow:none;color:#c2cec7}
+.editions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5vw;margin:38px 0}
+.editions article{display:flex;flex-direction:column;align-items:flex-start;min-width:0;border-top:2px solid #738a83;padding-top:22px}
+.editions article:first-child{border-color:var(--gold)}
+.editions span,.editions small{font:12px/1.6 monospace;color:#c2cec7;overflow-wrap:anywhere}
+.editions h3{font-size:clamp(25px,3vw,40px);margin-top:14px;color:#fff9e9}
+.editions p{flex:1;margin-bottom:28px}
+.editions a{margin-bottom:16px}
+.secondary{border:1px solid #9aaea5;padding:18px 24px}
+@media(max-width:760px){.editions{grid-template-columns:1fr;gap:42px}#downloads{padding-block:44px}.cta,.secondary{font-size:11px;letter-spacing:1px}}
 </style>
 <main>
 <header><div class="brand"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="30" cy="30" r="22"/><path d="M30 0L36 24 60 30 36 36 30 60 24 36 0 30 24 24Z" fill="currentColor" stroke="none"/><path d="M30 13V47L25 30Z" fill="#11201d" stroke="none"/></svg><span>The Lost Expedition</span></div>
@@ -27,11 +39,34 @@ button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:4px}
 <div class="small">A third-person military adventure</div>
 <h1>THE LOST<br>EXPEDITION</h1>
 <p>Fourteen went into the Namarra Archipelago. Captain Elias Ward is the only confirmed survivor. The radio log records a revised bearing the team hadn’t yet reported. Find out who changed the expedition’s route.</p>
-<div class="row"><a class="cta" id="source" href="https://github.com/SethmCoder/War-game/archive/refs/tags/UE5-Source-1.zip">Download source ZIP ↓</a><button id="download" data-open="release"><svg width="19" height="19" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M0 3L8 2V9H0ZM10 1.8L20 0V9H10ZM0 11H8V18L0 17ZM10 11H20V20L10 18.2Z"/></svg><span>Windows release info</span></button><span class="status">In development</span></div>
-<p class="requirements">Unreal Engine 5.5 project • Requires C++ build tools. <br>Extract the ZIP and open LostExpedition/START-HERE.txt.</p>
+<div class="row"><a class="cta" id="editions" href="#downloads">Project downloads ↓</a><button id="download" data-open="release"><svg width="19" height="19" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M0 3L8 2V9H0ZM10 1.8L20 0V9H10ZM0 11H8V18L0 17ZM10 11H20V20L10 18.2Z"/></svg><span>Windows release info</span></button><span class="status">In development</span></div>
+<p class="requirements">New standalone project &nbsp; / &nbsp; Operation Black Tide</p>
 </section>
 <footer><button data-open="story">Explore the campaign &nbsp; →</button><div><span>NAMARRA ARCHIPELAGO &nbsp; / &nbsp; </span>CONCEPT ART</div></footer>
 </main>
+<section id="downloads" aria-labelledby="downloads-title">
+<div class="small">Development builds &nbsp; / &nbsp; Windows PC</div>
+<h2 id="downloads-title">Project downloads</h2>
+<p>Both ZIPs contain source files. Build with Unreal Engine 5.5, Visual Studio 2022 C++ and the Windows SDK. Neither includes a ready-to-play executable.</p>
+<div class="editions">
+<article>
+<span>01 &nbsp; / &nbsp; STANDALONE MISSION</span>
+<h3>Operation Black Tide</h3>
+<p>Lead Ward’s eight-person detail into Saltwater Archive. Evade the sweep, check the trial records and bring the order back to the landing pad.</p>
+<a class="cta" id="tide" href="https://github.com/SethmCoder/War-game/archive/refs/tags/Black-Tide-UE5-1.zip">Black Tide ZIP ↓</a>
+<small>Extract and open BlackTide/START-HERE.txt</small>
+</article>
+<article>
+<span>02 &nbsp; / &nbsp; CAMPAIGN ARCHIVE</span>
+<h3>The Lost Expedition</h3>
+<p>The earlier full project includes the prologue and five campaign parts. Download the standalone mission separately for the latest Black Tide changes.</p>
+<a class="secondary" id="source" href="https://github.com/SethmCoder/War-game/archive/refs/tags/UE5-Source-1.zip">Full project ZIP ↓</a>
+<small>Extract and open LostExpedition/START-HERE.txt</small>
+</article>
+</div>
+<p>Keep each project in a separate folder. The standalone mission uses its own saves. Unreal playtesting is pending.</p>
+<a href="#editions">↑ Back to overview</a>
+</section>
 <dialog id="field" aria-labelledby="field-title"><button>Close ×</button>
 <h2 id="field-title">Inside Ward’s tablet</h2>
 <p class="small">Development update</p>
@@ -73,7 +108,7 @@ function releaseURL(value){
 const downloadURL=releaseURL(window.windowsBuild);
 if(downloadURL){
  const b=document.querySelector('#download'),a=document.createElement('a');
- a.href=downloadURL;a.className='cta';a.append(...b.childNodes);a.querySelector('span').textContent='Download for Windows';b.replaceWith(a);document.getElementById('source').before(a);
+ a.href=downloadURL;a.className='cta';a.append(...b.childNodes);a.querySelector('span').textContent='Download for Windows';b.replaceWith(a);document.getElementById('editions').before(a);
  document.querySelector('.status').textContent='Windows PC';
  document.querySelector('#help p').textContent='Download the Windows ZIP, extract the entire folder and run LostExpedition.exe. Keep the game files together.';
 }
