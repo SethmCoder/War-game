@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore The Lost Expedition, a military adventure in development for Windows. Follow Captain Ward through five campaign parts and piece together 25 memories.">
+<title>The Lost Expedition • Windows PC</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091211;color:#fff9e9;font:16px Arial,sans-serif;--gold:#f9bc56}main{min-height:100svh;display:flex;flex-direction:column;padding:0 6vw;background:linear-gradient(0deg,#06100ff5,transparent 32%,transparent 80%,#07121099),linear-gradient(90deg,#050f11ce,transparent 75%),url(islands.png) center/cover}
+header,nav,footer,.brand,.row,button,a{display:flex;align-items:center;gap:16px}header,footer{justify-content:space-between;padding:26px 0}header{border-bottom:1px solid #ffffff35}button,a,.small,.brand{font:bold 12px Arial;letter-spacing:2px;text-transform:uppercase}button,a{color:inherit;background:none;border:0;cursor:pointer;padding:12px 0;text-decoration:none}button:hover,a:hover{color:var(--gold)}nav{gap:3vw}.brand svg{width:44px;color:var(--gold)}.hero{overflow:hidden;margin:auto 0;padding:65px 0}.small{color:var(--gold)}.small:before{content:"";display:inline-block;background:currentColor;width:40px;height:2px;vertical-align:middle;margin-right:15px}
+h1{font:1000 clamp(68px,10.4vw,184px)/.86 Impact,"Arial Black",Arial,sans-serif;letter-spacing:-.04em;margin:25px 0;width:138%;transform:scaleX(.72);transform-origin:left;text-shadow:0 3px 25px #05130f33}p{line-height:1.55;color:#eceee7;max-width:450px;font-size:18px;text-shadow:0 1px 6px black}.cta{background:var(--gold);color:#101a18;padding:19px 25px;letter-spacing:1.4px;clip-path:polygon(0 0,100% 0,100% 78%,95% 100%,0 100%)}.cta:hover{color:black;background:#ffdb95}.row{margin-top:30px;flex-wrap:wrap;gap:24px}.status{font:13px monospace;color:#edece4}.status:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-right:9px}footer{border-top:1px solid #ffffff40;font:11px monospace;letter-spacing:2px;color:#c2cbc7}footer button{font-size:11px}dialog{background:#0d1b1a;color:inherit;border:1px solid #63706a;max-width:min(92vw,550px);padding:32px}dialog::backdrop{background:#020808c9}dialog p{font-size:16px}dialog button{float:right;color:var(--gold)}h2{font-size:30px}h3{color:var(--gold);margin-bottom:0}dialog p{margin-top:7px}
+@media(max-width:680px){main{background-position:85% center}header,footer{padding:16px 0}.brand span,footer span{display:none}nav{gap:18px}button,.small{font-size:10px}.hero{padding:160px 0 45px}h1{font-size:17vw}p{font-size:16px}.row{gap:15px}.brand svg{width:36px}footer{font-size:9px;letter-spacing:1px}}
+nav,footer{gap:clamp(10px,2.4vw,40px)}
+dialog{max-height:85svh;overscroll-behavior:contain}
+body:has(dialog[open]){overflow:hidden}
+button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.cta:focus-visible{box-shadow:inset 0 0 0 4px white}
+.breakdown{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid #ffffff38;padding:18px 0;gap:8px}
+.breakdown div{display:grid;gap:6px;font:13px monospace}
+.breakdown strong{font:bold 32px Arial;color:var(--gold)}
+@media(max-width:490px){nav button{letter-spacing:1px}dialog{padding:18px}.breakdown div{font-size:11px}dialog h2{font-size:24px;clear:both}footer button{letter-spacing:1px}}
+</style>
+<main>
+<header><div class="brand"><svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="30" cy="30" r="22"/><path d="M30 0L36 24 60 30 36 36 30 60 24 36 0 30 24 24Z" fill="currentColor" stroke="none"/><path d="M30 13V47L25 30Z" fill="#11201d" stroke="none"/></svg><span>The Lost Expedition</span></div>
+<nav><button data-open="story">Campaign</button><button data-open="field">Gameplay</button><button data-open="help">FAQ</button></nav></header>
+<section class="hero">
+<div class="small">A third-person military adventure</div>
+<h1>THE LOST<br>EXPEDITION</h1>
+<p>Fourteen went into the Namarra Archipelago. Captain Elias Ward is the only confirmed survivor. The radio log records a revised bearing the team hadn’t yet reported. Find out who changed the expedition’s route.</p>
+<div class="row"><button class="cta" id="download" data-open="release"><svg width="19" height="19" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M0 3L8 2V9H0ZM10 1.8L20 0V9H10ZM0 11H8V18L0 17ZM10 11H20V20L10 18.2Z"/></svg><span>Windows release info</span></button><span class="status">In development</span></div>
+</section>
+<footer><button data-open="story">Explore the campaign &nbsp; →</button><div><span>NAMARRA ARCHIPELAGO &nbsp; / &nbsp; </span>CONCEPT ART</div></footer>
+</main>
+<dialog id="field" aria-labelledby="field-title"><button>Close ×</button>
+<h2 id="field-title">Inside Ward’s tablet</h2>
+<p class="small">Development update</p>
+<h3>25 memories</h3>
+<p>A photograph brings Ward back to a Saturday with his family. A voice on the radio brings back a mission he remembers two different ways. Compare his account with the records you recover.</p>
+<div class="breakdown"><div><strong>10</strong>Cinematic</div><div><strong>7</strong>Playable</div><div><strong>8</strong>Brief recalls</div></div>
+<h3>One investigation, several leads</h3>
+<p>At Port Kestrel, you can earn the dockworkers’ trust or investigate the freight records on your own. Find the ledger early and Ward keeps that lead.</p>
+<h3>Work for the harbor</h3>
+<p>Recover a tool case or a sealed dispatch for the market. Spend the reward on medical supplies, provisions, equipment or repairs.</p>
+<h3>Chart the coast</h3>
+<p>Read maps, download plans and survey the terrain from high ground. Underground, GPS drops out and you’ll have to rely on the rooms you’ve explored.</p>
+<p>These systems are in development. In-game testing is still pending.</p>
+</dialog>
+<dialog id="story" aria-label="Campaign"><button>Close ×</button><h2>Campaign</h2>
+<h3>Prologue &nbsp; Operation Black Tide</h3><p>Raid an intelligence station with Ward’s squad and recover the files that lead to Namarra.</p>
+<h3>01 &nbsp; The Namarra Archipelago</h3><p>When the expedition that follows ends in betrayal, piece together the attack from an abandoned island fort.</p>
+<h3>02 &nbsp; Aegis</h3><p>Board a floating city and trace military cargo through civilian supply routes. Decide whom to trust as the docks shut down.</p>
+<h3>03 &nbsp; The Hidden Complex</h3><p>Follow a freight line beneath the coast. Compare two conflicting orders and discover how long the Signal has been answering.</p>
+<h3>04 &nbsp; The Desert Base</h3><p>Earn flight clearance, fly a rescue mission and compare the warning tapes.</p>
+<h3>05 &nbsp; The Joint Operation</h3><p>Scout the coast from the air and get a clinic convoy to the pier. Your choices will shape the final record.</p></dialog>
+<dialog id="help" aria-label="Frequently asked questions"><button>Close ×</button><h2>FAQ</h2>
+<h3>Can I play in a browser?</h3><p>The game is being built for Windows PC. Once it’s released, download the game and launch it on your computer.</p>
+<h3>Will I need Unreal Engine?</h3><p>No. The planned Windows release will include the runtime files players need.</p>
+<h3>What PC do I need?</h3><p>Minimum hardware requirements are pending performance testing.</p></dialog>
+<dialog id="release" aria-label="Windows release"><button>Close ×</button><h2>Windows PC</h2><p>The Windows build is still in development. A download will appear here once the game is packaged and tested. No release date has been announced.</p></dialog>
+<script src="release.js"></script>
+<script>
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.open).showModal());
+document.querySelectorAll('dialog').forEach(d=>d.querySelector('button').onclick=()=>d.close());
+function releaseURL(value){
+ try {
+  const url=new URL(value);
+  if(url.protocol==='https:' && !url.username && !url.password &&
+     /^LostExpedition-Win64-[0-9]+(?:[.][0-9]+)*[.]zip$/.test(url.pathname.split('/').pop())) return url.href;
+ } catch {}
+ return '';
+}
+const downloadURL=releaseURL(window.windowsBuild);
+if(downloadURL){
+ const b=document.querySelector('#download'),a=document.createElement('a');
+ a.href=downloadURL;a.className='cta';a.append(...b.childNodes);a.querySelector('span').textContent='Download for Windows';b.replaceWith(a);
+ document.querySelector('.status').textContent='Windows PC';
+ document.querySelector('#help p').textContent='Download the Windows ZIP, extract the entire folder and run LostExpedition.exe. Keep the game files together.';
+}
+</script>
+</html>
