@@ -1,6 +1,5 @@
-PART 2   /   AEGIS
-Choose Start Dead Calm on the title screen to begin the Aegis arrival.
-Uses dedicated saves and shared campaign materials. See Tests/AegisGallery.md for Lower Works checks.
+CAMPAIGN   /   PARTS 1–5
+Use After Black Tide for the checkpoint handoff or Start Dead Calm for Aegis.
 The High ZIP contains 8K sources and uses up to 4K color and normal maps and 2K masks.
 The smaller ZIP uses 2K sources. Extract to separate folders, never over an older import.
 

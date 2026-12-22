@@ -177,8 +177,8 @@ void AExpeditionHUD::DrawHUD()
             Button("DeadCalm",TEXT("Start Dead Calm"),753,294,370);
             Button("SeaResume",TEXT("Resume chapter"),753,338,370);
             FitText(TEXT("Chapter saves are separate from the campaign."),762,399,402,1.08f,Paper);
-            Button("Namarra",TEXT("Start Part 1   /   Namarra"),753,441,395);
-            FitText(TEXT("Starts at the briefing and writes a checkpoint."),762,496,405,1.0f,Paper);
+            Button("AfterTide",TEXT("After Black Tide"),753,443,370);
+            FitText(TEXT("New campaign from extraction. Writes a checkpoint."),762,495,410,1.0f,Paper);
             Button("Leave",TEXT("Q    Exit game"),111,469,210);
             Text(Raid->Feedback,120,560,1.15);
             return;
