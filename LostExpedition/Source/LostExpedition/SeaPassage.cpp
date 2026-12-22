@@ -18,7 +18,8 @@ SeaRoute::Progress AExpeditionGameMode::Passage() const
         Done.Contains("GC.Arrived") ? SeaRoute::Graycap : Done.Contains("GF.Arrived") ? SeaRoute::Glass : SeaRoute::Port,
         Got.Contains("PK.Report"),Got.Contains("GF.Research"),Got.Contains("BW.Orders"),
         S->HasCampaignEvent(TEXT("Dock")),S->HasCampaignEvent(TEXT("Manifest")),
-        S->HasCampaignEvent(TEXT("BerthLog")),S->HasCampaignEvent(TEXT("Board")),Got.Contains("GC.Plan"),Done.Contains("BW.Released")};
+        S->HasCampaignEvent(TEXT("BerthLog")),S->HasCampaignEvent(TEXT("Board")),Got.Contains("GC.Plan"),Done.Contains("BW.Released"),
+        Done.Contains("GF.Clinic"),Done.Contains("GC.Diversion"),Done.Contains("BW.Recall")};
 }
 
 FVector AExpeditionGameMode::SeaOrigin() const
@@ -106,12 +107,22 @@ void AExpeditionGameMode::RefreshSea()
         for (AArchiveGuard* Guard:Watch) Guard->Id=NAME_None;
         RefreshCity();
     }
+    if (SeaRoute::HasAnnex(BuiltZone))
+    {
+        const auto& Done=GetGameInstance<UExpeditionGameInstance>()->CompletedObjectives;
+        for (int i=0;i<Watch.Num();++i)
+        {
+            const FName Key(*FString::Printf(TEXT("Island.Watch.%d.%d"),int(BuiltZone),i));
+            const bool Away=Route.Released || Done.Contains(Key) || (BuiltZone==SeaRoute::Graycap && Route.Diverted && i==1);
+            Watch[i]->Deploy(Key,SeaOrigin()+FVector(i ? 5510 : 2170,-4400,90),1160,i ? .72f : .95f,Away);
+        }
+    }
     if (SeaGuard)
     {
         const FName Key=BuiltZone==SeaRoute::Glass ? FName("GF.Guard") :
             BuiltZone==SeaRoute::Blackwater ? FName("BW.Guard") : BuiltZone==SeaRoute::Graycap ? FName("GC.Guard") : FName("DC.Guard");
         SeaGuard->Deploy(Key,SeaOrigin()+FVector(3120,0,90),0,.95f,
-            Route.Released || GetGameInstance<UExpeditionGameInstance>()->CompletedObjectives.Contains(Key));
+            Route.Released || (BuiltZone==SeaRoute::Blackwater && Route.Recalled) || GetGameInstance<UExpeditionGameInstance>()->CompletedObjectives.Contains(Key));
     }
 }
 
@@ -169,6 +180,30 @@ void AExpeditionGameMode::UseStation(SeaRoute::Point Id,AExpeditionCharacter* Ha
         case SeaRoute::Ferry:
             S->CompletedObjectives.AddUnique("GF.Arrived");
             Notify(TEXT("Glass Facility    /    Incoming freight from Kestrel"));
+            break;
+        case SeaRoute::Clinic:
+            if (!Hale->CanCarry("Field dressing",2)) return;
+            S->CompletedObjectives.AddUnique("GF.Clinic");
+            Hale->AddItem("Field dressing",2);
+            Notify(TEXT("Clinic locker    /    Two field dressings recovered"));
+            break;
+        case SeaRoute::Diversion:
+            S->CompletedObjectives.AddUnique("GC.Diversion");
+            if (Watch.IsValidIndex(1))
+            {
+                Watch[1]->SetActorHiddenInGame(true);
+                Watch[1]->SetActorEnableCollision(false);
+            }
+            Notify(TEXT("False dispatch    /    East passage clear"));
+            break;
+        case SeaRoute::Recall:
+            S->CompletedObjectives.AddUnique("BW.Recall");
+            if (SeaGuard)
+            {
+                SeaGuard->SetActorHiddenInGame(true);
+                SeaGuard->SetActorEnableCollision(false);
+            }
+            Notify(TEXT("Recall acknowledged    /    Quay unguarded"));
             break;
         case SeaRoute::Samples:
             S->CollectedPickups.AddUnique("GF.Research");
@@ -313,7 +348,10 @@ void AExpeditionGameMode::SeaTick(float Delta,AExpeditionCharacter* Hale)
         Notify(TEXT("Recovered on deck"));
         return;
     }
-    if (SeaGuard && (BuiltZone!=SeaRoute::AegisDock || Passage().Moored))
+    if (SeaRoute::HasAnnex(BuiltZone))
+        for (AArchiveGuard* Guard:Watch)
+            if (!Guard->IsHidden()) Guard->AdvanceBlade(Delta,Hale,Gunshot);
+    if (SeaGuard && !SeaGuard->IsHidden() && (BuiltZone!=SeaRoute::AegisDock || Passage().Moored))
         SeaGuard->AdvanceBlade(Delta,Hale);
     if (BuiltZone==SeaRoute::AegisDock) CityTick(Delta,Hale);
     Gunshot=false;

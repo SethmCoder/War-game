@@ -5,8 +5,67 @@
 namespace SeaRoute
 {
     struct Vec { double X,Y,Z; };
-    enum Finish { Navy, Steel, White, Orange, Water, Marine, Red };
+    enum Finish { Navy, Steel, White, Orange, Water, Marine, Red, Concrete, Sheet, Plaster, Tile, Linoleum, Cot, Desk, Crate, Rack };
     inline constexpr Vec GateCenter{2070,0,220},GateSize{54,510,440},StationSize{76,108,172};
+    // Two quay entrances feed a service loop. Keep the longitudinal patrol lanes
+    // at 2180 and 5520 clear of furniture and station collision.
+    template<class Emit>
+    void Annex(Area Zone,Emit Box)
+    {
+        const bool Medical=Zone==Glass, FreightHall=Zone==Graycap;
+        const Finish Wall=Medical ? Plaster : FreightHall ? Sheet : Concrete;
+        const Finish Stripe=Medical ? Marine : FreightHall ? Orange : Red;
+        Box({3700,-4030,-80},{4400,4260,160},Medical ? Tile : FreightHall ? Concrete : Linoleum);
+        for(double X:{1520.,5880.})
+            Box({X,-4025,230},{40,4250,460},Wall);
+        Box({3700,-6140,230},{4400,40,460},Wall);
+        Box({3700,-2360,230},{2700,40,460},Wall);
+        Box({3700,-2328,330},{2700,24,45},Stripe,false);
+        Box({3700,-4260,475},{4460,3920,30},Sheet);
+        for(double X:{2170.,3700.,5510.})
+        {
+            Box({X,-4260,432},{42,3800,56},Steel);
+            for(double Y:{-3100.,-5140.})
+                Box({X,Y,397},{78,260,14},White,false);
+        }
+        // A treatment suite, freight sorting cages and a protected signals room.
+        if (Medical)
+        {
+            for(double X:{2900.,4630.})
+            {
+                Box({X,-3320,210},{32,1340,420},Wall);
+                for(double Y:{-5570.,-4930.})
+                    Box({X,Y,55},{165,315,110},Cot);
+            }
+            for(double X:{3450.,4120.})
+                Box({X,-3470,53},{185,470,106},Desk);
+            Box({3730,-4290,175},{1120,32,350},Marine);
+        }
+        else if (FreightHall)
+        {
+            for(int Row=0;Row<3;++Row)
+            {
+                const double Y=-3250.-Row*1050;
+                const double X=Row==1 ? 4350 : 3030;
+                for(int i=0;i<3;++i)
+                    Box({X+i*245,Y,117},{230,330,234},Crate);
+                Box({X+245,Y,243},{760,350,18},Orange);
+            }
+            Box({4500,-3030,60},{440,180,120},Desk);
+        }
+        else
+        {
+            Box({3700,-3870,215},{2440,50,430},Concrete);
+            for(double X:{2690.,4710.})
+            {
+                Box({X,-4760,220},{50,990,440},Wall);
+                Box({X,-5610,150},{180,220,300},Rack);
+                Box({X,-3200,57},{270,200,114},Desk);
+            }
+            for(int i=0;i<4;++i)
+                Box({3200.+i*340,-5950,150},{232,185,300},Rack);
+        }
+    }
     template<class Emit>
     void Layout(Area Zone,Emit Box)
     {
@@ -31,11 +90,13 @@ namespace SeaRoute
         Box({-580,0,535},{22,22,325},Steel);
         Box({-580,0,613},{18,300,17},White);
         Box({-580,0,711},{28,28,25},Orange);
+        if (HasAnnex(Zone)) Annex(Zone,Box);
         for (double Side:{-1.,1.})
         {
             Box({0,Side*475,47},{1590,26,94},White);
             Box({1150,Side*176,45},{700,12,90},Steel);
-            Box({3700,Side*1875,64},{4400,40,128},Navy);
+            if (Side<0 && HasAnnex(Zone)) Box({3700,-1875,64},{2700,40,128},Navy);
+            else Box({3700,Side*1875,64},{4400,40,128},Navy);
             Box({1510,Side*1040,70},{26,1700,140},Steel);
             Box({3690,Side*360,1},{4270,14,2},Orange,false);
             for (int i=0;i<8;++i)

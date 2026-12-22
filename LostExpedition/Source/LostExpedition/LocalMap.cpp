@@ -1,3 +1,4 @@
+#include "SeaLayout.h"
 #include "GameFramework/PlayerController.h"
 #include "GameFramework/Pawn.h"
 #include "ExpeditionHUD.h"
@@ -195,9 +196,12 @@ void AExpeditionHUD::DrawLocalMap(AExpeditionGameMode* Raid,FVector Here,FVector
     if (Passage.Zone!=SeaRoute::Port)
     {
         const FVector Start=Raid->SeaOrigin();
+        const bool Expanded=SeaRoute::HasAnnex(Passage.Zone);
+        const float Mid=Expanded ? 459.f : 360.f;
+        const float ScaleY=Expanded ? .049f : .106f;
         auto Pin=[&](FVector Position,FLinearColor Tint,const FString& Title)
         {
-            const float X=255+float(Position.X)*.141f,Y=360+float(Position.Y)*.106f;
+            const float X=255+float(Position.X)*.141f,Y=Mid+float(Position.Y)*ScaleY;
             DrawRect(Tint,OX+(X-6)*S,OY+(Y-6)*S,12*S,12*S);
             Label(Title,FMath::Min(X+13,1015.f),Y-24,Tint);
         };
@@ -205,15 +209,31 @@ void AExpeditionHUD::DrawLocalMap(AExpeditionGameMode* Raid,FVector Here,FVector
         {
             DrawRect(Tint,OX+X*S,OY+Y*S,DX*S,DY*S);
         };
-        Strip(142,308,226,104,FLinearColor(.12,.25,.26));
-        Strip(368,341,99,38,Grey);
-        Strip(467,159,620,402,FLinearColor(.105,.164,.174));
+        Strip(142,Mid-490*ScaleY,226,980*ScaleY,FLinearColor(.12,.25,.26));
+        Strip(368,Mid-180*ScaleY,99,360*ScaleY,Grey);
+        Strip(467,Mid-1900*ScaleY,620,3800*ScaleY,FLinearColor(.105,.164,.174));
+        if (Expanded)
+        {
+            // Derive walls and cover from the same footprint as gameplay collision.
+            Strip(467,Mid-6160*ScaleY,620,4260*ScaleY,FLinearColor(.15,.22,.23));
+            SeaRoute::Layout(Passage.Zone,[&](SeaRoute::Vec P,SeaRoute::Vec Size,SeaRoute::Finish,bool Solid=true)
+            {
+                if (!Solid || P.Z-Size.Z*.5>190 || P.Z+Size.Z*.5<45 || P.X<1500 || P.X>=5900) return;
+                Strip(255+float(P.X-Size.X*.5)*.141f,Mid+float(P.Y-Size.Y*.5)*ScaleY,
+                    float(Size.X)*.141f,float(Size.Y)*ScaleY,FLinearColor(.29,.37,.38));
+            });
+            const auto& Next=SeaRoute::Sites[Passage.Next()];
+            Pin(FVector(Next.X,Next.Y,0),Blue,UTF8_TO_TCHAR(Next.Label));
+            Label(TEXT("Blue    /    Current objective"),655,592,Blue);
+        }
         for (int i=0;i<SeaRoute::Count;++i)
         {
             const auto& Site=SeaRoute::Sites[i];
             if (Site.Zone!=Passage.Zone || i==Passage.Next()) continue;
             if (i==SeaRoute::Board || (i==SeaRoute::Samples && Passage.Research) ||
-                (i==SeaRoute::Orders && Passage.Naval) || (i==SeaRoute::Manifest && Passage.Freight) ||
+                (i==SeaRoute::Plan && Passage.Flight) || (i==SeaRoute::Command && Passage.Released) ||
+                (i==SeaRoute::Clinic && Passage.Treated) || (i==SeaRoute::Diversion && Passage.Diverted) ||
+                (i==SeaRoute::Recall && Passage.Recalled) || (i==SeaRoute::Orders && Passage.Naval) || (i==SeaRoute::Manifest && Passage.Freight) ||
                 (i==SeaRoute::Berth && Passage.Terminal))
                 Pin(FVector(Site.X,Site.Y,0),Green,UTF8_TO_TCHAR(Site.Label));
         }

@@ -81,7 +81,7 @@ void AArchiveGuard::Deploy(FName Key,FVector Start,float Span,float AimSeconds,b
 {
     Id = Key;
     Civilian=false;
-    CityPost=Key.ToString().StartsWith(TEXT("City.Watch."));
+    CityPost=Key.ToString().StartsWith(TEXT("City.Watch.")) || Key.ToString().StartsWith(TEXT("Island.Watch."));
     Origin = LastContact = Start;
     Limit = Span;
     Direction = 1;

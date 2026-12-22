@@ -13,6 +13,12 @@ FExpeditionPrompt ASeaStation::GetPrompt_Implementation(AExpeditionCharacter* Pl
     Info.DisplayName=FText::FromString(UTF8_TO_TCHAR(Site.Label));
     Info.Action=FText::FromString(UTF8_TO_TCHAR(Site.Action));
     Info.bAvailable=Route.Enabled(Station);
+    if (Info.bAvailable && Station==SeaRoute::Clinic && !Player->CanCarry("Field dressing",2))
+    {
+        Info.bAvailable=false;
+        Info.Reason=FText::FromString(TEXT("Make room for two dressings"));
+        return Info;
+    }
     if (!Info.bAvailable)
     {
         const bool Travel=Station==SeaRoute::Launch || Station==SeaRoute::Vessel || Station==SeaRoute::Crossing;

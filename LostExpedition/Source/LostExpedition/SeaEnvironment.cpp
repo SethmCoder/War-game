@@ -1,5 +1,7 @@
 #include "ExpeditionGameMode.h"
 #include "FieldKit.h"
+#include "NamarraFinish.h"
+#include "Components/PointLightComponent.h"
 #include "ExpeditionGameInstance.h"
 #include "SeaStation.h"
 #include "CityLayout.h"
@@ -36,7 +38,7 @@ void AExpeditionGameMode::BuildSea(SeaRoute::Area Zone)
         {
             Station->Station=Key;
             static const FName Models[]={"Helm","Register","Helm","Register","Helm","BriefingBoard",
-                "Security","Register","Freight","Register","Helm","Dispatch"};
+                "Security","Register","Freight","Register","Helm","Dispatch","StoresChest","SwitchRack","Security"};
             static_assert(UE_ARRAY_COUNT(Models)==SeaRoute::Count);
             FieldKit::Attach(A->GetStaticMeshComponent(),Models[Key]);
             Stations.Add(Station);
@@ -92,7 +94,18 @@ void AExpeditionGameMode::BuildSea(SeaRoute::Area Zone)
     }
     SeaRoute::Layout(Zone,[&](SeaRoute::Vec P,SeaRoute::Vec Size,SeaRoute::Finish Finish,bool Solid=true)
     {
-        if (Zone==SeaRoute::Blackwater && P.X>=5900)
+        if (Finish>=SeaRoute::Concrete)
+        {
+            static const TCHAR* Surfaces[]={TEXT("chipped_concrete"),TEXT("worn_corrugated_iron"),
+                TEXT("white_plaster_02"),TEXT("dirty_tiles"),TEXT("old_linoleum_flooring_01")};
+            static const FName Props[]={"BarracksCot","FieldDesk","Freight","SwitchRack"};
+            static_assert(UE_ARRAY_COUNT(Surfaces)==SeaRoute::Cot-SeaRoute::Concrete);
+            static_assert(UE_ARRAY_COUNT(Props)==SeaRoute::Rack-SeaRoute::Cot+1);
+            auto* Part=Fixture(V(P),V(Size),Finish==SeaRoute::Plaster ? White : Steel);
+            if (Finish>=SeaRoute::Cot) FieldKit::Attach(Part->GetStaticMeshComponent(),Props[Finish-SeaRoute::Cot]);
+            else NamarraFinish::Apply(Part,Surfaces[Finish-SeaRoute::Concrete]);
+        }
+        else if (Zone==SeaRoute::Blackwater && P.X>=5900)
         {
             auto* Piece=NewObject<UStaticMeshComponent>(PatrolBoat);
             Piece->SetupAttachment(PatrolBoat->GetRootComponent());
@@ -148,6 +161,28 @@ void AExpeditionGameMode::BuildSea(SeaRoute::Area Zone)
         BuildCity();
         OnPlatform=false;
     }
+    if (SeaRoute::HasAnnex(Zone))
+    {
+        for (double X:{2170.,3700.,5510.})
+            for (double Y:{-3100.,-5140.})
+            {
+                auto* Lamp=NewObject<UPointLightComponent>(BatchOwner);
+                BatchOwner->AddInstanceComponent(Lamp);
+                Lamp->SetMobility(EComponentMobility::Movable);
+                Lamp->SetCastShadows(false);
+                Lamp->SetAttenuationRadius(1120.f);
+                Lamp->SetIntensity(1850.f);
+                Lamp->SetLightColor(Zone==SeaRoute::Glass ? FLinearColor(.76,.93,1) : FLinearColor(1,.82,.61));
+                Lamp->SetWorldLocation(Base+FVector(X,Y,365));
+                Lamp->RegisterComponent();
+            }
+        for (int i=0;i<2;++i)
+        {
+            auto* Patrol=World->SpawnActor<AArchiveGuard>();
+            Watch.Add(Patrol);
+            SeaActors.Add(Patrol);
+        }
+    }
     // Distant silhouettes distinguish the platforms without simulating distant NPCs.
     FRandomStream Stream(641+int(Zone));
     for (int i=0;i<27;++i)
@@ -156,7 +191,7 @@ void AExpeditionGameMode::BuildSea(SeaRoute::Area Zone)
         const double H=Stream.FRandRange(780,Cargo ? 6200 : 2200);
         Box({X,Y,H*.5-150},{1560,970,H},i%3 ? Navy : Steel,false);
         for (double Z=400;Z<H-155;Z+=465)
-            Box({X,Y,Z},{1570,980,84},Lab ? White : Glass,false);
+            Box({X,Y,Z},{1570,980,84},Zone==SeaRoute::Glass ? White : Glass,false);
     }
     SeaGuard=World->SpawnActor<AArchiveGuard>();
     SeaActors.Add(SeaGuard);

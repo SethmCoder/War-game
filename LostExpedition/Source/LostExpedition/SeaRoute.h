@@ -2,11 +2,11 @@
 namespace SeaRoute
 {
     enum Area { Port, Glass, Blackwater, AegisDock, Graycap, Complex, Desert };
-    enum Point { Ferry, Samples, Launch, Orders, Vessel, Board, Dock, Manifest, Berth, Plan, Crossing, Command, Count };
+    enum Point { Ferry, Samples, Launch, Orders, Vessel, Board, Dock, Manifest, Berth, Plan, Crossing, Command, Clinic, Diversion, Recall, Count };
     struct Site { Area Zone; int X,Y; const char* Label; const char* Action; };
     inline constexpr Site Sites[Count]={
         {Port,10530,2090,"Kestrel launch","Sail"},
-        {Glass,3560,-940,"Transfer register","Read"},
+        {Glass,3750,-5400,"Transfer register","Read"},
         {Glass,5140,480,"Service launch","Depart"},
         {Blackwater,4010,970,"Naval orders","Copy"},
         {Blackwater,5250,-530,"Patrol vessel","Board"},
@@ -14,15 +14,20 @@ namespace SeaRoute
         {AegisDock,1860,0,"Quay access","Open"},
         {AegisDock,3670,-1150,"Night manifest","Read"},
         {AegisDock,5110,1080,"Berth terminal","Access"},
-        {Graycap,3450,-910,"Sealed flight plan","Copy"},
+        {Graycap,4620,-5500,"Sealed flight plan","Copy"},
         {Graycap,5150,890,"Freight tender","Board"},
-        {Blackwater,3640,-1050,"Regional command","Challenge"}
+        {Blackwater,3700,-5000,"Regional command","Challenge"},
+        {Glass,1720,-3570,"Clinic locker","Take dressings"},
+        {Graycap,1750,-2990,"Dispatch relay","Divert east patrol"},
+        {Blackwater,1710,-3300,"Duty radio","Recall quay sentry"}
     };
+    constexpr bool HasAnnex(Area Zone) { return Zone==Glass || Zone==Graycap || Zone==Blackwater; }
     struct Progress
     {
         Area Zone;
         bool Report,Research,Naval,Moored,Freight,Terminal,Linked;
         bool Flight=false,Released=false;
+        bool Treated=false,Diverted=false,Recalled=false;
         Point Next() const
         {
             if (Zone==Port) return Report ? Ferry : Count;
@@ -33,7 +38,10 @@ namespace SeaRoute
         }
         bool Enabled(Point P) const
         {
-            if (P>=Count || Sites[P].Zone!=Zone) return false;
+            if (P<0 || P>=Count || Sites[P].Zone!=Zone) return false;
+            if (P==Clinic) return !Treated;
+            if (P==Diversion) return !Diverted;
+            if (P==Recall) return !Recalled && !Released;
             return P==Board || P==Next() || (P==Berth && Moored && !Terminal);
         }
         bool CanLink() const { return Zone==AegisDock && Moored && Freight && Terminal && !Linked; }
