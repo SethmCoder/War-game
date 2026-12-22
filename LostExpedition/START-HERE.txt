@@ -1,6 +1,6 @@
-PART 1   /   NAMARRA ARCHIPELAGO
-Choose Start Part 1 / Namarra on the title screen to begin at the expedition briefing.
-This edition uses dedicated saves. It includes shared campaign code and requires no Black Tide installation.
+PART 2   /   AEGIS
+Choose Start Dead Calm on the title screen to begin the Aegis arrival.
+Uses dedicated saves and shared campaign materials. See Tests/AegisGallery.md for Lower Works checks.
 The High ZIP contains 8K sources and uses up to 4K color and normal maps and 2K masks.
 The smaller ZIP uses 2K sources. Extract to separate folders, never over an older import.
 
