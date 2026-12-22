@@ -1,5 +1,6 @@
 #include "ExpeditionGameMode.h"
 #include "CityRelief.h"
+#include "Components/PointLightComponent.h"
 #include "Engine/PointLight.h"
 #include "Components/LightComponent.h"
 #include "FieldKit.h"
@@ -83,7 +84,8 @@ void AExpeditionGameMode::BuildCity()
         };
         const FLinearColor Dark(.034,.052,.066),Ivory(.86,.84,.68);
         FName Model;
-        if (S.Type==Aegis::RecordFile) Model="Register";
+        if (S.Type==Aegis::Pump) Model="IsolationValve";
+        else if (S.Type==Aegis::RecordFile) Model="Register";
         else if (Plate) Model="Security";
         else if (S.Type==Aegis::Exit) Model="Helm";
         else if (S.Type==Aegis::Control || S.Type==Aegis::Quiet)
@@ -198,6 +200,35 @@ void AExpeditionGameMode::BuildCity()
         ShelterLamps.Add(Lamp);
         SeaActors.Add(Lamp);
     }
+    for (double Side:{-1.,1.})
+    {
+        const FVector Anchor=Deck(Aegis::Lower)+FVector(200,Side*875,330);
+        auto* Housing=Fixture(Anchor,{285,84,42},FLinearColor(.07,.1,.12));
+        Housing->Tags.AddUnique("CitySign");
+        for (int Face:{-1,1})
+        {
+            auto* Mark=NewObject<UTextRenderComponent>(Housing);
+            Mark->SetupAttachment(Housing->GetRootComponent());
+            Mark->SetMobility(EComponentMobility::Movable);
+            Mark->SetText(FText::FromString(Side<0 ? TEXT("A   /   INTAKE") : TEXT("B   /   DISCHARGE")));
+            Mark->SetHorizontalAlignment(EHTA_Center);
+            Mark->SetVerticalAlignment(EVRTA_TextCenter);
+            Mark->SetWorldSize(23);
+            Mark->SetTextRenderColor(FColor(255,201,90));
+            Housing->AddInstanceComponent(Mark);
+            Mark->RegisterComponent();
+            Mark->SetWorldScale3D(FVector::OneVector);
+            Mark->SetWorldLocationAndRotation(Base+Anchor+FVector(0,Face*44,0),FRotator(0,Face*90,0));
+        }
+        Fixture(Anchor-FVector(0,0,24),{250,52,6},FLinearColor(.86,.91,.88));
+        auto* Lamp=GetWorld()->SpawnActor<APointLight>(Base+Anchor-FVector(0,0,45),FRotator::ZeroRotator);
+        auto* Light=CastChecked<UPointLightComponent>(Lamp->GetLightComponent());
+        Light->SetMobility(EComponentMobility::Movable);
+        Light->SetCastShadows(false);
+        Light->SetAttenuationRadius(1220);
+        GalleryLights.Add(Lamp);
+        SeaActors.Add(Lamp);
+    }
     Flood=Fixture(Deck(Aegis::Lower)+FVector(0,0,22),{3040,650,40},FLinearColor(.04,.28,.35));
     for (int i=0;i<19;++i)
     {
@@ -239,6 +270,14 @@ void AExpeditionGameMode::RefreshCity()
         const bool Visible=Aegis::SiteOpen(T,Site) &&
             (Site.Type!=Aegis::Witness || !S->CompletedObjectives.Contains(FName(UTF8_TO_TCHAR(Site.Event)))) && !(Site.Type==Aegis::Evac &&
             S->CompletedObjectives.Contains(std::string_view(Site.Event)=="Clinic" ? FName("Evac.Clinic") : FName("Evac.Homes")));
+        if (Site.Type==Aegis::Pump)
+        {
+            const bool Active=Visible && !Relief.Dry &&
+                !(std::string_view(Site.Event)=="City.PumpA" && S->CompletedObjectives.Contains("City.PumpA"));
+            Point->SetActorHiddenInGame(!Active);
+            Point->SetActorEnableCollision(Active);
+            continue;
+        }
         if (auto* Person=Witnesses.Find(Point->Index)) (*Person)->SetActorHiddenInGame(!Visible);
         Point->SetActorHiddenInGame(!Visible);
         Point->SetActorEnableCollision(Visible);
@@ -260,7 +299,13 @@ void AExpeditionGameMode::RefreshCity()
             Guard->Deploy(Key,SeaOrigin()+Deck(D)+FVector(-250,0,90),j==Aegis::Aviation ? 0.f : 1100.f,T.Mission==11 ? 1.5f : T.World.Resupply() ? .84f : 1.15f,Absent);
         Beacons[j]->SetActorHiddenInGame(!T.World.Running(D));
     }
-    Flood->SetActorHiddenInGame(Escaped || !T.World.Flooded || Relief.Dry);
+    const bool SurgeActive=!Escaped && T.World.Flooded && !Relief.Dry;
+    Flood->SetActorHiddenInGame(!SurgeActive);
+    for (auto& Lamp:GalleryLights)
+    {
+        Lamp->GetLightComponent()->SetLightColor(SurgeActive ? FLinearColor(1,.18,.025) : FLinearColor(.55,.83,1));
+        Lamp->GetLightComponent()->SetIntensity(Escaped ? 0 : 3700);
+    }
     for (int i=0;i<Locals.Num();++i)
     {
         const bool Visible=i==0 ? T.Mission>=5 && (!T.Has("Saran") || T.Has("Regroup")) :
@@ -366,12 +411,18 @@ void AExpeditionGameMode::CityTick(float Delta,AExpeditionCharacter* Ward)
             Guard->SetActorLocation(Base+Deck(D)+Gap.GetClampedToMaxSize2D(1450));
     }
     const FVector Low=Here-Base-Deck(Aegis::Lower);
+    if (!Flood->IsHidden() && Low.SizeSquared()<2800.*2800.)
+    {
+        const float Pulse=.5f+.5f*FMath::Sin(CityClock*4);
+        Flood->SetActorLocation(Base+Deck(Aegis::Lower)+FVector(0,0,22+Pulse*12));
+        for (auto& Lamp:GalleryLights) Lamp->GetLightComponent()->SetIntensity(1400+3900*Pulse);
+    }
     HazardTime-=Delta;
-    if (HazardTime<=0 && Aegis::Surge(T,S->CompletedObjectives.Contains("Quiet.Isolate"),Low.X,Low.Y,Low.Z))
+    if (HazardTime<=0 && Aegis::Surge(T,Relief.Dry,Low.X,Low.Y,Low.Z))
     {
         Ward->Wound(7,Care::Trauma::Impact);
         HazardTime=1;
-        Notify(TEXT("Flood surge"));
+        Notify(TEXT("Flood surge    /    Use the yellow crossing or seal intake A"));
     }
     if (T.Mission==11 && !Relief.BackupLights())
         for (auto& Lamp:ShelterLamps) Lamp->GetLightComponent()->SetIntensity(550+390*FMath::Sin(6*CityClock));

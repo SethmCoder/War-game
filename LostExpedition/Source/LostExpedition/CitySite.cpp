@@ -19,6 +19,13 @@ FExpeditionPrompt ACitySite::GetPrompt_Implementation(AExpeditionCharacter* Play
         Site.Type==Aegis::Evac ? TEXT("Lead to safety") : Site.Type==Aegis::Contact || Site.Type==Aegis::Witness ? TEXT("Speak") :
         Site.Type==Aegis::Optional ? TEXT("Photograph") : Site.Type==Aegis::Exit ? TEXT("Cast off") : TEXT("Use"));
     Info.bAvailable=Aegis::SiteOpen(Trail,Site) && Site.Type!=Aegis::Range;
+    if (Site.Type==Aegis::Pump)
+    {
+        Info.bAvailable=Aegis::PumpAvailable(Trail,Site,State->CompletedObjectives);
+        Info.Action=FText::FromString(std::string_view(Site.Event)=="City.PumpA" ? TEXT("Seal") : TEXT("Start"));
+        if (!Info.bAvailable) Info.Reason=FText::FromString(TEXT("Seal intake A first"));
+        return Info;
+    }
     if (const auto* V=Aegis::WitnessFor(Site.Event))
     {
         Info.DisplayName=FText::FromString(UTF8_TO_TCHAR(V->Detail));

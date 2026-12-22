@@ -57,6 +57,28 @@ namespace Aegis
             // Roof structures stay above a 3 m access envelope.
             if (j==Lower)
             {
+                // Dry crossover. Six 16 cm risers at either end clear the surge.
+                Part(200,0,48,240,800,96,Steel);
+                for (double Side:{-1.,1.})
+                {
+                    for (int Step=1;Step<=5;++Step)
+                    {
+                        const double H=96.-16.*Step,Y=Side*(370+60*Step);
+                        Part(200,Y,H/2,240,60,H,Steel);
+                        Part(200,Y+Side*24,H+1,240,10,2,Orange,false);
+                    }
+                    Part(200+Side*111,0,98,14,800,4,Orange,false);
+                    for (int k=-3;k<=3;++k)
+                        Part(200+Side*111,k*110,148,9,9,104,Navy);
+                    Part(200+Side*111,0,200,10,758,10,Orange);
+                    // Overhead pressure mains and suspended mounting frames.
+                    Part(Side*790,0,319,68,3080,68,Steel,false);
+                    for(int k=-5;k<=5;++k)
+                    {
+                        Part(Side*790,k*284,319,82,14,80,Orange,false);
+                        Part(Side*790,k*284,382,12,14,62,Navy,false);
+                    }
+                }
                 Part(0,0,434,3300,3300,42,Navy);
                 Part(1625,0,198,46,3300,426,Steel);
                 Part(0,1625,198,3300,46,426,Steel);

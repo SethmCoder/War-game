@@ -43,6 +43,16 @@ void AExpeditionGameMode::UseCitySite(int32 Index,AExpeditionCharacter* Ward)
     const auto& T=S->CityTrail();
     if (!Aegis::SiteOpen(T,Site)) return;
     const std::string_view Id=Site.Event;
+    if (Site.Type==Aegis::Pump)
+    {
+        if (!Aegis::PumpAvailable(T,Site,S->CompletedObjectives)) return;
+        S->CompletedObjectives.AddUnique(FName(UTF8_TO_TCHAR(Site.Event)));
+        Sound("Receiver",Ward->GetActorLocation());
+        RefreshCity();
+        Checkpoint();
+        Notify(UTF8_TO_TCHAR(Site.Response));
+        return;
+    }
     if (Site.Type==Aegis::Witness)
     {
         const FName Key(UTF8_TO_TCHAR(Site.Event));

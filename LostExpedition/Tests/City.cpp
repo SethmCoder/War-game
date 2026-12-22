@@ -16,7 +16,8 @@ static void Walk()
     auto emit=[](Vec p,Vec size,SeaRoute::Finish,bool solid=true){
         if(!solid) return;
         double top=p.Z+size.Z/2;
-        bool floor=top==0 || (size.X>=95 && (size.Z==95 || size.Z==85 || size.Z==160));
+        bool crossing=size.X==240 && (size.Y==60 || size.Y==800) && p.Z< -500;
+        bool floor=crossing || top==0 || (size.X>=95 && (size.Z==95 || size.Z==85 || size.Z==160));
         for(int x=int((p.X-size.X/2-80)/40)*40;x<=p.X+size.X/2+44;x+=40)
         for(int y=int((p.Y-size.Y/2-80)/40)*40;y<=p.Y+size.Y/2+44;y+=40){
             double dx=std::abs(x-p.X)-size.X/2,dy=std::abs(y-p.Y)-size.Y/2;
@@ -52,6 +53,21 @@ static void Walk()
             if(grid[i][j].seen && std::hypot((i-30)*40-z.X-s.X,(j-190)*40-z.Y-s.Y)<175) reached=true;
         if(!reached) std::fprintf(stderr,"No approach to %s\n",s.Name);
         assert(reached);
+    }
+    Trail wet;
+    wet.World.Flooded=true;
+    const auto lower=Zones[Lower];
+    for(int direction:{-1,1})
+    {
+        int previous=lower.Z;
+        for(int y=-800;y<=800;y+=40)
+        {
+            const auto& cell=grid[30+(lower.X+200)/40][190+(lower.Y+direction*y)/40];
+            assert(cell.seen && std::abs(cell.floor-previous)<=16);
+            for (int halfHeight:{60,90})
+                assert(!Surge(wet,false,200,direction*y,cell.floor-lower.Z+halfHeight));
+            previous=cell.floor;
+        }
     }
     const auto& apron=grid[30+ApronReturn.X/40][190+ApronReturn.Y/40];
     assert(apron.seen && apron.floor==ApronReturn.Z-95);

@@ -1,6 +1,7 @@
 #include "ExpeditionSaveGame.h"
 #if WITH_DEV_AUTOMATION_TESTS
 #include "Misc/AutomationTest.h"
+#include "CityRelief.h"
 #include "Kismet/GameplayStatics.h"
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FExpeditionFieldRoundTrip,
@@ -24,6 +25,7 @@ bool FExpeditionFieldRoundTrip::RunTest(const FString& Parameters)
     Original->CollectedPickups.Add("PK.Tools");
     Original->CompletedObjectives.Add("Job.Tools");
     Original->CompletedObjectives.Add("PK.Override");
+    Original->CompletedObjectives.Add("City.PumpA");
     Original->Explored.Add(100);
     R.Water=32;
     R.Fracture=66;
@@ -51,6 +53,16 @@ bool FExpeditionFieldRoundTrip::RunTest(const FString& Parameters)
         Copy->DiscoveredLocations==Original->DiscoveredLocations && Copy->EquippedWeapon==Original->EquippedWeapon);
     TestTrue(TEXT("Side jobs and explored cells"),Copy->CollectedPickups==Original->CollectedPickups &&
         Copy->Explored==Original->Explored && Copy->Records.MarketBalance==25);
+    Aegis::Trail Gallery;
+    Gallery.Mission=10;
+    Gallery.World.Flooded=true;
+    for (const auto& Site:Aegis::Sites)
+    {
+        if (Site.Type!=Aegis::Pump) continue;
+        const bool Discharge=std::string_view(Site.Event)=="City.PumpB";
+        TestEqual(TEXT("Reload restores the correct gallery control"),
+            Aegis::PumpAvailable(Gallery,Site,Copy->CompletedObjectives),Discharge);
+    }
     auto& Legacy=Copy->Records;
     Legacy.File("Lift card",TEXT("North apron"));
     Legacy.Reviewed.Add("Lift card");

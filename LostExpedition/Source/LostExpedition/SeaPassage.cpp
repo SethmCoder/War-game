@@ -59,6 +59,7 @@ void AExpeditionGameMode::RefreshSea()
         Witnesses.Reset();
         Blackouts.Reset();
         ShelterLamps.Reset();
+        GalleryLights.Reset();
         SentryLock=false;
         Locals.Reset();
         Beacons.Reset();

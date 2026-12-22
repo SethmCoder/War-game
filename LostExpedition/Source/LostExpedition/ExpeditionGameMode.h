@@ -187,6 +187,7 @@ private:
     UPROPERTY() TArray<TObjectPtr<AArchiveGuard>> Locals;
     UPROPERTY() TArray<TObjectPtr<AActor>> Beacons;
     UPROPERTY() TObjectPtr<AActor> Flood;
+    UPROPERTY() TArray<TObjectPtr<APointLight>> GalleryLights;
     UPROPERTY() TMap<int32,TObjectPtr<AArchiveGuard>> Witnesses;
     UPROPERTY() TArray<TObjectPtr<AActor>> Blackouts;
     UPROPERTY() TArray<TObjectPtr<APointLight>> ShelterLamps;

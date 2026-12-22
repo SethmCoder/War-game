@@ -20,8 +20,14 @@ namespace Aegis
     {
         return {F.Contains("City.Trust") || F.Contains("City.Nurse"),
             F.Contains("Quiet.StopProduction") || F.Contains("City.Union"),
-            F.Contains("Quiet.Isolate"),F.Contains("Quiet.Reroute") || F.Contains("City.Clerk"),
+            F.Contains("Quiet.Isolate") || F.Contains("City.PumpB"),F.Contains("Quiet.Reroute") || F.Contains("City.Clerk"),
             F.Contains("City.Alert"),F.Contains("City.Power")};
+    }
+    // The emergency bypass is optional. Existing quiet handovers remain dry.
+    template<class Flags> bool PumpAvailable(const Trail& T,const Site& S,const Flags& F)
+    {
+        if (S.Type!=Pump || !T.World.Flooded || T.Mission>MissionCount || ReadRelief(F).Dry) return false;
+        return std::string_view(S.Event)=="City.PumpA" ? !F.Contains("City.PumpA") : F.Contains("City.PumpA");
     }
     struct Voice { const char* Flag; int From,Until; const char* Detail; };
     inline constexpr Voice Voices[]={
@@ -41,6 +47,7 @@ namespace Aegis
     }
     inline bool SiteOpen(const Trail& T,const Site& S)
     {
+        if (S.Type==Pump) return T.World.Flooded && T.Mission<=MissionCount;
         if (S.Type!=Witness) return Ready(T,S);
         const auto* V=WitnessFor(S.Event);
         return V && T.Mission>=V->From && T.Mission<=V->Until &&

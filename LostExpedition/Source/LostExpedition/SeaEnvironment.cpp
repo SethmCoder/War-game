@@ -125,8 +125,55 @@ void AExpeditionGameMode::BuildSea(SeaRoute::Area Zone)
     if (Cargo)
     {
         OnPlatform=true;
+        TMap<FName,UInstancedStaticMeshComponent*> DeckMaterials;
+        auto* PipeMesh=LoadObject<UStaticMesh>(nullptr,TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
+        UInstancedStaticMeshComponent* Mains=nullptr;
+        UInstancedStaticMeshComponent* Collars=nullptr;
         Aegis::BuildPlatforms([&](SeaRoute::Vec P,SeaRoute::Vec Size,SeaRoute::Finish Finish,bool Solid){
-            Box(V(P),V(Size),Paints[Finish],Solid);
+            const bool MainPipe=Size.X==68 && Size.Y==3080;
+            const bool Coupling=Size.X==82 && Size.Y==14 && Size.Z==80;
+            if (PipeMesh && !Solid && (MainPipe || Coupling))
+            {
+                auto*& Group=MainPipe ? Mains : Collars;
+                if (!Group)
+                {
+                    Group=NewObject<UInstancedStaticMeshComponent>(BatchOwner);
+                    Setup(Group,Paints[Finish],false);
+                    Group->SetStaticMesh(PipeMesh);
+                    BatchOwner->AddInstanceComponent(Group);
+                    Group->RegisterComponent();
+                    CityParts.Add(Group);
+                }
+                Group->AddInstance(FTransform(FRotator(0,0,90),Base+V(P),FVector(Size.X,Size.Z,Size.Y)/100.),true);
+                return;
+            }
+            // Use the existing imported surfaces on major decks, retaining solid fallback meshes.
+            if (Solid && Size.X==3300 && Size.Y==3300 && Size.Z==160)
+            {
+                const TCHAR* Surface=TEXT("chipped_concrete");
+                for (int Index=1;Index<Aegis::DistrictCount;++Index)
+                {
+                    const auto& District=Aegis::Zones[Index];
+                    if (District.X!=P.X || District.Y!=P.Y) continue;
+                    if (Index==Aegis::Research) Surface=TEXT("dirty_tiles");
+                    if (Index==Aegis::Residential) Surface=TEXT("old_linoleum_flooring_01");
+                    if (Index==Aegis::Hub) Surface=TEXT("volcanic_rock_tiles");
+                    if (Index==Aegis::Industry) Surface=TEXT("gravel_embedded_concrete");
+                    break;
+                }
+                auto*& Tiles=DeckMaterials.FindOrAdd(FName(Surface));
+                if (!Tiles)
+                {
+                    Tiles=NewObject<UInstancedStaticMeshComponent>(BatchOwner);
+                    Setup(Tiles,Paints[Finish],true);
+                    BatchOwner->AddInstanceComponent(Tiles);
+                    Tiles->RegisterComponent();
+                    NamarraFinish::ApplySurface(Tiles,V(Size),Surface,320);
+                    CityParts.Add(Tiles);
+                }
+                Tiles->AddInstance(FTransform(FRotator::ZeroRotator,Base+V(P),V(Size)/100.),true);
+            }
+            else Box(V(P),V(Size),Paints[Finish],Solid);
         });
         // Large service pontoons outside the walking grid, grouped by finish.
         // Keep gaps at causeways and place each skyline behind its own district.
