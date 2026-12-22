@@ -1,0 +1,30 @@
+THE LOST EXPEDITION  /  OPERATION BLACK TIDE
+Two-mission standalone source for Unreal Engine 5.5 on Windows
+
+1. Extract the entire ZIP to a short writable folder. Keep this separate from the full game.
+2. Install Unreal Engine 5.5 and Visual Studio 2022 with Game development with C++ and Windows SDK.
+
+Optional 8K source pack (23.36 GB downloaded from Poly Haven)
+Low includes 2K color and normal maps with 1K masks. High includes all 2K maps.
+For either edition you can skip the optional download and proceed directly to step 3.
+For the full source set, install Python 3.10+ and run Download-8K.cmd in a fresh
+extraction before importing. Alternatively, from the BlackTide folder run
+    py -3 Art/masters.py --download
+Allow 23.36 GB for source files plus space for Unreal's imports, cache and build.
+Retry after interruptions. The downloader checks and skips completed files.
+With 8K originals the importer sets a 4096 pixel limit for base color and normals
+and a 2048 pixel limit for masks. Keep Art/Masters after import.
+Use a separate extraction for each profile. Never overlay older imported assets.
+
+3. Open PowerShell beside LostExpedition.uproject. Close Unreal Editor before running the commands.
+   .\BuildWindows.ps1 -Stage Check
+   .\BuildWindows.ps1 -Stage Import
+   For a custom engine path append -Engine "D:\Epic\UE_5.5" to each command.
+4. Open LostExpedition.uproject in Unreal 5.5. Use Standalone Game on the Entry map.
+5. Enter starts the forest search. M opens the map. E uses the lift and vault reader. Esc displays controls. See README.md for tests and controls.
+
+The import stage builds the editor module, imports scenery and audio and checks the results.
+If import fails, inspect Saved\Logs. Preserve the failure log. Do not publish an unverified package.
+For a separate Windows development build, close UE and run .\BuildWindows.ps1 -Stage Development.
+The whole resulting folder under Builds must stay together.
+This source release has not yet been compiled or playtested in Unreal.

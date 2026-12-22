@@ -1,5 +1,8 @@
 #include "ExpeditionGameMode.h"
 #include "MissionLedger.h"
+#include "ExpeditionSaveGame.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Paths.h"
 #include "FieldKit.h"
 #include "ProceduralMeshComponent.h"
 #include "BlackTideRules.h"
@@ -263,7 +266,25 @@ FString AExpeditionGameMode::Objective() const
     return UTF8_TO_TCHAR(LedgerRules::RaidGoals[int(Task)]);
 }
 
-void AExpeditionGameMode::StartRaid(bool StartNamarra)
+bool AExpeditionGameMode::ImportBlackTide()
+{
+    FString File=FPaths::ConvertRelativePathToFull(FPaths::Combine(FPaths::ProjectDir(),
+        TEXT("../BlackTide/Saved/SaveGames/BlackTide_Standalone_1.sav")));
+    FPaths::CollapseRelativeDirectories(File);
+    TArray<uint8> Data;
+    const auto* Prior=FFileHelper::LoadFileToArray(Data,*File)
+        ? Cast<UExpeditionSaveGame>(UGameplayStatics::LoadGameFromMemory(Data)) : nullptr;
+    if(!Gate || !Prior || Prior->Version!=1 || !Prior->CompletedObjectives.Contains("BT.Extracted") ||
+        !Prior->CompletedObjectives.Contains("BT.Vault") || !Prior->CollectedPickups.Contains("BT.Files"))
+    {
+        Feedback=TEXT("Complete extraction in the adjacent BlackTide project first.");
+        return false;
+    }
+    StartRaid(Prior);
+    return true;
+}
+
+void AExpeditionGameMode::StartRaid(const UExpeditionSaveGame* Prior)
 {
     if (!Gate) return;
     auto* State = GetGameInstance<UExpeditionGameInstance>();
@@ -296,12 +317,10 @@ void AExpeditionGameMode::StartRaid(bool StartNamarra)
     for (TActorIterator<AExpeditionPickup> It(GetWorld()); It; ++It) It->SetCollected(false);
     Feedback.Empty();
     Notice.Empty();
-    if(StartNamarra)
+    if(Prior)
     {
-        // Start the expedition briefing with only the required prologue evidence.
-        for(const TCHAR* Flag:{TEXT("BT.Kit"),TEXT("BT.Access"),TEXT("BT.Research"),
-            TEXT("BT.Archive"),TEXT("BT.Concussion"),TEXT("BT.Extracted")})
-            State->CompletedObjectives.AddUnique(FName(Flag));
+        for(FName Key:Prior->CompletedObjectives)
+            if(Key.ToString().StartsWith(TEXT("BT.")))State->CompletedObjectives.AddUnique(Key);
         State->CollectedPickups.AddUnique("BT.Files");
         State->CollectedPickups.AddUnique("BT.Pass");
         State->DiscoveredLocations.AddUnique("Namarra Archipelago");

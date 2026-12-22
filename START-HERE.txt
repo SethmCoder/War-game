@@ -1,0 +1,19 @@
+THE LOST EXPEDITION   /   Full campaign source bundle
+Keep both folders beside one another in a short writable directory.
+Both projects require Unreal Engine 5.5 and the Windows C++ build tools.
+
+1. Follow BlackTide/START-HERE.txt first. Play both operations in Standalone
+   Game and complete extraction. Leave the checkpoint intact.
+2. Close that project. Follow LostExpedition/START-HERE.txt to build the campaign.
+3. In the campaign title menu choose "After Black Tide" to start a new campaign
+   from the completed extraction checkpoint. This writes a campaign autosave.
+   Use Continue instead to resume a campaign already in progress.
+   New Game retains the original prologue.
+
+The two projects have separate saves and must be built separately.
+The handoff reads the sibling project's Saved/SaveGames checkpoint in editor
+Standalone Game. It carries forward the dossier and mission flags, not combat
+stats or coordinates. Separate packaged installs are not supported by this path.
+Low includes compact textures. High includes both Black Tide and Namarra 8K sources.
+Aegis shares the campaign materials. Choose Start Dead Calm for direct access.
+Unreal compilation and the in-game handoff have not yet been verified.
