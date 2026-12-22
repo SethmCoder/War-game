@@ -263,7 +263,7 @@ FString AExpeditionGameMode::Objective() const
     return UTF8_TO_TCHAR(LedgerRules::RaidGoals[int(Task)]);
 }
 
-void AExpeditionGameMode::StartRaid()
+void AExpeditionGameMode::StartRaid(bool StartNamarra)
 {
     if (!Gate) return;
     auto* State = GetGameInstance<UExpeditionGameInstance>();
@@ -296,6 +296,23 @@ void AExpeditionGameMode::StartRaid()
     for (TActorIterator<AExpeditionPickup> It(GetWorld()); It; ++It) It->SetCollected(false);
     Feedback.Empty();
     Notice.Empty();
+    if(StartNamarra)
+    {
+        // Start the expedition briefing with only the required prologue evidence.
+        for(const TCHAR* Flag:{TEXT("BT.Kit"),TEXT("BT.Access"),TEXT("BT.Research"),
+            TEXT("BT.Archive"),TEXT("BT.Concussion"),TEXT("BT.Extracted")})
+            State->CompletedObjectives.AddUnique(FName(Flag));
+        State->CollectedPickups.AddUnique("BT.Files");
+        State->CollectedPickups.AddUnique("BT.Pass");
+        State->DiscoveredLocations.AddUnique("Namarra Archipelago");
+        P->AddItem("Namarra dossier");
+        P->AddItem("Archive pass");
+        for(TActorIterator<AExpeditionPickup> It(GetWorld());It;++It)
+            if(State->CollectedPickups.Contains(It->PersistentId))It->SetCollected(true);
+        SyncWorld();
+        EnterStaging(false);
+        return;
+    }
     SyncWorld();
     BeginScene(RaidCombat::Scene::Contact);
 }

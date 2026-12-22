@@ -45,6 +45,7 @@ assert actions==set(dict(bindings)), actions.symmetric_difference(dict(bindings)
 axes=set(re.findall(r'AxisName="([^"]+)"',(root/'Config/DefaultInput.ini').read_text()))
 assert axes==set(re.findall(r'BindAxis\("([^"]+)"',cpp))
 subprocess.run([sys.executable,str(root/'Tests/Assets.py')],check=True)
+subprocess.run([sys.executable,str(root/'Tests/NamarraArt.py')],check=True)
 catalog=(source/'ExpeditionAssets.h').read_text()
 island=(source/'IslandEnvironment.cpp').read_text()
 assert 'ExpeditionAssets::Sounds' in island

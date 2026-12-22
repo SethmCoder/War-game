@@ -1,3 +1,9 @@
+PART 1   /   NAMARRA ARCHIPELAGO
+Choose Start Part 1 / Namarra on the title screen to begin at the expedition briefing.
+This edition uses dedicated saves. It includes shared campaign code and requires no Black Tide installation.
+The High ZIP contains 8K sources and uses up to 4K color and normal maps and 2K masks.
+The smaller ZIP uses 2K sources. Extract to separate folders, never over an older import.
+
 Developer source only. Extract the whole folder to a short writable path such as C:\Games. Keep a backup.
 Use UE 5.5, Visual Studio 2022 with Game development with C++ and Windows SDK.
 Open PowerShell in LostExpedition. Run .\BuildWindows.ps1 -Stage Check

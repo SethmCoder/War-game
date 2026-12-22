@@ -1,5 +1,6 @@
 #include "ExpeditionGameMode.h"
 #include "FieldKit.h"
+#include "NamarraFinish.h"
 #include "ExpeditionPlayerController.h"
 #include "ExpeditionAssets.h"
 #include "ArchiveGuard.h"
@@ -206,10 +207,17 @@ void AExpeditionGameMode::BuildIsland()
     for (bool Fort : {false,true})
     {
         Base = Landing+FVector(Fort ? Island::Fort : Island::Shore,0,0);
-        Box({2400,0,-60},{8000,4800,120},Moss)->Tags.Add("ForestGround");
+        auto* Ground=Box({2400,0,-60},{8000,4800,120},Moss);
+        Ground->Tags.Add("ForestGround");
+        NamarraFinish::Apply(Ground,Fort?TEXT("forest_leaves_02"):TEXT("forest_ground_04"),395);
+        auto Strip=[&](const TCHAR* Key,FVector Center,FVector Span,double Scale=250.)
+        {
+            NamarraFinish::Apply(Box(Center,Span,Iron,false),Key,Scale);
+        };
         for (int Side : {-1,1})
         {
-            Box({2400,Side*2360.,180},{8000,80,420},Rock);
+            NamarraFinish::Apply(Box({2400,Side*2360.,180},{8000,80,420},Rock),
+                Fort?TEXT("rock_pitted_mossy"):TEXT("cliff_side"),475);
             if (!Fort && Side<0)
             {
                 Box({-1550,0,40},{100,4800,90},Iron);
@@ -243,20 +251,30 @@ void AExpeditionGameMode::BuildIsland()
         {
             for (int i=0; i<15; ++i) Team.Add(World->SpawnActor<AArchiveGuard>());
             Box({-3750,0,-44},{4800,12600,52},FLinearColor(.015,.17,.23),false);
-            Box({-850,0,24},{1280,730,48},Iron);
+            Strip(TEXT("coast_sand_rocks_02"),{-1250,0,.5},{500,4600,1},350);
+            Strip(TEXT("coast_sand_03"),{-400,0,.5},{1200,4600,1},360);
+            Strip(TEXT("coral_gravel"),{665,0,.5},{930,4500,1},310);
+            Strip(TEXT("mud_forest"),{1815,0,.5},{1370,445,1},285);
+            NamarraFinish::Apply(Box({-850,0,24},{1280,730,48},Iron),TEXT("weathered_brown_planks"));
             Box({-990,0,175},{550,600,260},Rock);
             Box({1430,-520,64},{330,320,128},Iron);
-            Box({3150,0,190},{520,780,380},Rock);
+            NamarraFinish::Apply(Box({3150,0,190},{520,780,380},Rock),TEXT("coral_stone_wall"));
             continue;
         }
         // Two wings with a shared corridor, open doors and a maintenance yard.
-        Box({500,0,2},{2500,2490,4},Rock);
-        Box({-730,0,220},{40,2500,440},Rock);
+        NamarraFinish::Apply(Box({500,0,2},{2500,2490,4},Rock),TEXT("volcanic_rock_tiles"));
+        Strip(TEXT("old_linoleum_flooring_01"),{-110,-730,4.5},{1190,970,1},185);
+        Strip(TEXT("old_wooden_floor_02"),{-110,730,4.5},{1190,970,1},200);
+        Strip(TEXT("dirty_tiles"),{1100,730,4.5},{1150,970,1},145);
+        Strip(TEXT("chipped_concrete"),{1100,-730,4.5},{1150,970,1});
+        Strip(TEXT("mossy_brick_floor"),{2220,0,.5},{940,2440,1});
+        Strip(TEXT("leaf_scattered_gravel"),{4150,0,.5},{2920,420,1},295);
+        NamarraFinish::Apply(Box({-730,0,220},{40,2500,440},Rock),TEXT("coral_fort_wall_01"));
         for (int Side : {-1,1})
         {
-            Box({500,Side*1240.,220},{2500,40,440},Rock);
-            Box({1720,Side*730.,220},{40,1040,440},Rock);
-            Box({500,Side*710.,445},{2500,1090,40},Rock);
+            NamarraFinish::Apply(Box({500,Side*1240.,220},{2500,40,440},Rock),TEXT("worn_mossy_plasterwall"));
+            NamarraFinish::Apply(Box({1720,Side*730.,220},{40,1040,440},Rock),TEXT("mossy_stone_wall"));
+            NamarraFinish::Apply(Box({500,Side*710.,445},{2500,1090,40},Rock),TEXT("worn_corrugated_iron"));
             Box({500,Side*725.,210},{35,1030,420},Rock);
             for (double X : {-630.,435.,1610.}) Box({X,Side*210.,215},{205,40,430},Rock);
             for (double X : {0.,1100.})

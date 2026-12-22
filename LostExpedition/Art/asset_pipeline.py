@@ -130,6 +130,8 @@ def check(root=ART):
     reviewed = json.loads((root/'ReviewedProps.json').read_text())
     allowed = {row['package'] for row in rows.values()} | {material(s) for s in SURFACES}
     allowed |= {legacy(p) for p in allowed}
+    if (root.parent/'NamarraArt').is_dir():
+        allowed.update(runpy.run_path(str(ART/'namarra.py'))['packages'](root))
     if cot:
         allowed.update(reviewed[COT]['packages'])
     for path in content.rglob('*'):

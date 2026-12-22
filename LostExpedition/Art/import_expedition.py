@@ -59,17 +59,19 @@ def ingest(key, kind, properties):
     return obj
 
 
-def build_surface(key):
+def build_surface(key,extra=False,suffix='_1k'):
     name = 'M_'+key
     path = paths[name]
     maps = {}
-    for channel in pipeline['CHANNELS']:
+    for channel in (('diff','rough','nor_dx','ao') if extra else pipeline['CHANNELS']):
         settings = {'srgb': channel=='diff'}
-        if channel=='nor_gl':
-            settings.update(compression_settings=ue.TextureCompressionSettings.TC_NORMALMAP,flip_green_channel=True)
-        if channel=='rough':
+        if channel in ('nor_gl','nor_dx'):
+            settings.update(compression_settings=ue.TextureCompressionSettings.TC_NORMALMAP,flip_green_channel=channel=='nor_gl')
+        if channel in ('rough','ao'):
             settings['compression_settings']=ue.TextureCompressionSettings.TC_MASKS
-        maps[channel]=ingest(key+'_'+channel+'_1k',ue.Texture2D,settings)
+        if suffix=='_8k':
+            settings['max_texture_size']=4096 if channel in ('diff','nor_dx') else 2048
+        maps[channel]=ingest(key+'_'+channel+suffix,ue.Texture2D,settings)
     if assets.does_asset_exist(path):
         return checked(path,ue.Material)
     mat = tools.create_asset(name,folder_for(path),ue.Material,ue.MaterialFactoryNew())
@@ -91,15 +93,18 @@ def build_surface(key):
     link(scale,coords,'B')
     props = ue.MaterialProperty
     types = ue.MaterialSamplerType
-    for i,(channel,sampler,pin) in enumerate([
+    hookups=[
         ('diff',types.SAMPLERTYPE_COLOR,props.MP_BASE_COLOR),
         ('rough',types.SAMPLERTYPE_MASKS,props.MP_ROUGHNESS),
-        ('nor_gl',types.SAMPLERTYPE_NORMAL,props.MP_NORMAL)]):
+        ('nor_dx' if extra else 'nor_gl',types.SAMPLERTYPE_NORMAL,props.MP_NORMAL)]
+    if extra:
+        hookups.append(('ao',types.SAMPLERTYPE_MASKS,props.MP_AMBIENT_OCCLUSION))
+    for i,(channel,sampler,pin) in enumerate(hookups):
         sample = node(ue.MaterialExpressionTextureSample,-320,i*290)
         sample.set_editor_property('texture', maps[channel])
         sample.set_editor_property('sampler_type', sampler)
         link(coords,sample,'UVs')
-        if not graph.connect_material_property(sample,'R' if i==1 else 'RGB',pin):
+        if not graph.connect_material_property(sample,'R' if channel in ('rough','ao') else 'RGB',pin):
             raise RuntimeError(channel)
     graph.recompile_material(mat)
     require(assets.save_loaded_asset(mat,False),'Material save failed: '+path)
@@ -134,6 +139,7 @@ for package,review in json.loads((root/'ReviewedProps.json').read_text()).items(
             if not ref.startswith(('/Engine/','/Script/')):
                 require(ref in review['packages'],'Undeclared dependency: '+ref)
 
+runpy.run_path(str(root/'namarra.py'))['install'](root,paths,rows,build_surface,dependencies)
 receipt=os.environ.get('EXPEDITION_IMPORT_RECEIPT')
 if receipt:
     Path(receipt).write_text('verified')

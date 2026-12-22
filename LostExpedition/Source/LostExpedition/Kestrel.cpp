@@ -1,5 +1,6 @@
 #include "ExpeditionGameMode.h"
 #include "FieldKit.h"
+#include "NamarraFinish.h"
 #include "ExpeditionCharacter.h"
 #include "ExpeditionGameInstance.h"
 #include "ExpeditionPickup.h"
@@ -56,13 +57,32 @@ void AExpeditionGameMode::BuildPort()
     };
     auto* Street = Box({10300,0,-55},{7800,4800,110},Lime);
     Surface(Street->GetStaticMeshComponent(),{7800,4800,110},false);
+    NamarraFinish::Apply(Street,TEXT("gravel_embedded_concrete"),360);
+    // The rear market arcade connects to the lane behind the clinic.
+    auto Timber=[&](FVector P,FVector Size,const TCHAR* Finish)
+    {
+        NamarraFinish::Apply(Box(P,Size,Plank),Finish,185);
+    };
+    Timber({7440,-1720,3},{1600,870,6},TEXT("weathered_planks"));
+    for(double X:{6710.,7450.,8180.})
+    {
+        for(double Y:{-2110.,-1320.})
+            Timber({X,Y,164},{26,26,320},TEXT("distressed_painted_planks"));
+        Timber({X,-1715,316},{36,855,23},TEXT("blue_painted_planks"));
+    }
+    Timber({7440,-1720,342},{1680,935,30},TEXT("worn_corrugated_iron"));
+    for(double X:{7070.,7810.})
+    {
+        Timber({X,-2040,55},{280,105,98},TEXT("blue_painted_planks"));
+        Timber({X,-2040,111},{290,116,14},TEXT("weathered_brown_planks"));
+    }
     Box({10300,-2350,190},{7800,100,400},Tin);
     Box({14150,0,190},{100,4800,400},Tin);
     Box({10300,2380,47},{7800,40,94},Plank);
     auto* Boundary = Box({10300,2380,260},{7800,40,400},Tin);
     Boundary->SetActorHiddenInGame(true);
     Box({10200,6000,-80},{15200,7300,46},FLinearColor(.03,.18,.21),false);
-    Box({10340,1900,6},{720,930,12},Plank);
+    Timber({10340,1900,6},{720,930,12},TEXT("weathered_planks"));
     for (double X : {9970.,10710.})
         for (double Y : {1500.,1920.,2290.}) FieldKit::Attach(Box({X,Y,54},{36,36,108},Tin)->GetStaticMeshComponent(),"PierBollard");
     // Open storefronts face the promenade. Only the resistance room is locked.
@@ -74,6 +94,8 @@ void AExpeditionGameMode::BuildPort()
         {
             auto* Panel=Box(At,Size,Walls);
             if (Walls==White || Walls==Lime) Surface(Panel->GetStaticMeshComponent(),Size,false);
+            NamarraFinish::Apply(Panel,Walls==White?TEXT("white_plaster_02"):
+                Walls==Lime?TEXT("blue_plaster_weathered"):Walls==Tin?TEXT("plastered_wall_03"):TEXT("painted_plaster_wall"));
         };
         Wall({X,Y-Front*400,176},{968,36,352});
         for (double Side : {-1.,1.})
@@ -81,7 +103,7 @@ void AExpeditionGameMode::BuildPort()
             Wall({X+Side*466,Y,176},{36,800,352});
             Wall({X+Side*318,Y+Front*400,176},{330,36,352});
         }
-        Box({X,Y,364},{1040,950,32},Tin);
+        NamarraFinish::Apply(Box({X,Y,364},{1040,950,32},Tin),TEXT("grey_roof_tiles"));
         Box({X,Y+Front*485,290},{1050,218,18},Clay);
     };
     Room(8890,-1130,White);

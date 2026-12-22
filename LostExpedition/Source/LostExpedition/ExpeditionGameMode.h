@@ -21,7 +21,7 @@ public:
     void SyncWorld();
     void CommandSquad();
     bool EngageDetail(class AArchiveGuard* Shooter,FVector Target);
-    void StartRaid();
+    void StartRaid(bool StartNamarra=false);
     bool DrivingAid=false;
     Narrows::Convoy AidRun;
     bool CheckMemory();

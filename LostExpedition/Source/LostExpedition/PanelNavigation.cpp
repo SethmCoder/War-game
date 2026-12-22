@@ -28,7 +28,7 @@ void AExpeditionPlayerController::Back()
 void AExpeditionPlayerController::MoveFocus(int32 Step)
 {
     TArray<FName> Buttons;
-    if (Panel=="Title") Buttons={"Continue","Play","DeadCalm","SeaResume","Checkpoint","Manual","Settings","Display","Leave"};
+    if (Panel=="Title") Buttons={"Continue","Play","Namarra","DeadCalm","SeaResume","Checkpoint","Manual","Settings","Display","Leave"};
     else if (Panel=="Board")
     {
         Buttons={"Back","Records"};
@@ -116,11 +116,11 @@ void AExpeditionPlayerController::Activate(FName Id)
         else if (auto* Game=GetWorld()->GetAuthGameMode<AExpeditionGameMode>())
             Game->Feedback=TEXT("No chapter save. Select Start Dead Calm.");
     }
-    else if ((Id=="Play" || Id=="DeadCalm") && Panel=="Title")
+    else if ((Id=="Play" || Id=="Namarra" || Id=="DeadCalm") && Panel=="Title")
     {
         if (auto* Raid=GetWorld()->GetAuthGameMode<AExpeditionGameMode>())
         {
-            if (Id=="DeadCalm") Raid->StartDeadCalm(); else Raid->StartRaid();
+            if (Id=="DeadCalm") Raid->StartDeadCalm(); else Raid->StartRaid(Id=="Namarra");
             CloseMenu();
         }
     }
