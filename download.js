@@ -6,7 +6,9 @@
   const gb=n=>(n/1e9).toFixed(2)+' GB';
   for(const button of buttons)button.onclick=async()=>{
     const full=button.dataset.pack==='full';
-    const label=full?'The Lost Expedition':'Black Tide';
+    const island=button.dataset.pack==='namarra';
+    const pack=island?window.namarraPack:window.expeditionPack;
+    const label=island?'Namarra':full?'The Lost Expedition':'Black Tide';
     const control=new AbortController();
     box.hidden=false;
     bar.hidden=stop.hidden=retry.hidden=true;
@@ -20,7 +22,7 @@
       buttons.forEach(b=>b.disabled=true);
       status.textContent='Choose where to save the complete ZIP.';
       const handle=await window.showSaveFilePicker({
-        suggestedName:full?'Lost-Expedition-High.zip':'Black-Tide-High.zip',
+        suggestedName:island?'Namarra-Part-1-High.zip':full?'Lost-Expedition-High.zip':'Black-Tide-High.zip',
         types:[{description:'ZIP archive',accept:{'application/zip':['.zip']}}]
       });
       window.addEventListener('beforeunload',warn);
@@ -31,7 +33,7 @@
       box.scrollIntoView({block:'nearest'});
       status.textContent='Preparing '+label+'…';
       let last=0;
-      await expeditionZip.build(window.expeditionPack,full,writer,control.signal,(done,total,path)=>{
+      await expeditionZip.build(pack,full||island,writer,control.signal,(done,total,path)=>{
         if(performance.now()-last<200 && done<total)return;
         last=performance.now();
         bar.value=done/total;
@@ -51,7 +53,7 @@
       stop.hidden=true;
       status.textContent='Finishing your ZIP…';
       await writer.close();
-      status.textContent=label+' saved. Extract the ZIP and follow '+(full?'START-HERE.txt':'BlackTide/START-HERE.txt')+'. All 115 texture maps are included.';
+      status.textContent=label+' saved. Extract the ZIP and follow '+(island?'LostExpedition/START-HERE.txt':full?'START-HERE.txt':'BlackTide/START-HERE.txt')+'. All '+pack.entries.filter(f=>f.md5).length+' texture maps are included.';
     }catch(error){
       if(writer)await writer.abort().catch(()=>{});
       bar.hidden=true;
