@@ -5,7 +5,12 @@
 namespace SeaRoute
 {
     struct Vec { double X,Y,Z; };
-    enum Finish { Navy, Steel, White, Orange, Water, Marine, Red, Concrete, Sheet, Plaster, Tile, Linoleum, Cot, Desk, Crate, Rack };
+    enum Finish { Navy, Steel, White, Orange, Water, Marine, Red, Concrete, Sheet, Plaster, Tile, Linoleum, Cot, Desk, Crate, Rack,
+        WalkTile, FlightAsphalt, Concourse, Blockwork, PumpDeck,
+        BarracksDeck, SlabPanel, ShedRoof, BlastWall, Cladding,
+        PressWall, FreightFloor, CargoRamp, LabGlaze, NavyPier,
+        ServiceShutter, Precast, RibbedTower, SaltSheet, OldShutter,
+        GangwayMetal, CoastalPier, CleanFloor, TimberDeck, Runway, FinishCount };
     inline constexpr Vec GateCenter{2070,0,220},GateSize{54,510,440},StationSize{76,108,172};
     // Two quay entrances feed a service loop. Keep the longitudinal patrol lanes
     // at 2180 and 5520 clear of furniture and station collision.
@@ -13,9 +18,9 @@ namespace SeaRoute
     void Annex(Area Zone,Emit Box)
     {
         const bool Medical=Zone==Glass, FreightHall=Zone==Graycap;
-        const Finish Wall=Medical ? Plaster : FreightHall ? Sheet : Concrete;
+        const Finish Wall=Medical ? LabGlaze : FreightHall ? Blockwork : Precast;
         const Finish Stripe=Medical ? Marine : FreightHall ? Orange : Red;
-        Box({3700,-4030,-80},{4400,4260,160},Medical ? Tile : FreightHall ? Concrete : Linoleum);
+        Box({3700,-4030,-80},{4400,4260,160},Medical ? Tile : FreightHall ? FreightFloor : Linoleum);
         for(double X:{1520.,5880.})
             Box({X,-4025,230},{40,4250,460},Wall);
         Box({3700,-6140,230},{4400,40,460},Wall);
@@ -80,7 +85,7 @@ namespace SeaRoute
             Box({19400,13400,-470},{5800,12200,36},Water,false);
             Box({19400,4850,-990},{5800,4900,36},Water,false);
         }
-        Box({3700,0,-80},{4400,3800,160},Lab ? White : Steel);
+        Box({3700,0,-80},{4400,3800,160},Zone==Glass ? CoastalPier : Zone==Graycap ? Runway : Zone==Blackwater ? NavyPier : CargoRamp);
         Box({0,0,-65},{1600,980,130},Navy);
         Box({0,0,-6},{1590,970,12},Steel);
         Box({1150,0,-12},{710,360,24},White);
@@ -104,14 +109,14 @@ namespace SeaRoute
             if (Cargo) Box({2070,Side*1070,223},{55,1640,446},Navy);
             // Open-sided sheds leave a central lane and a second path behind cover.
             const double X=Side<0 ? 3600 : 4920;
-            Box({X,Side*1580,212},{1360,38,424},Lab ? White : Navy);
-            Box({X,Side*1090,438},{1470,1120,28},Steel);
+            Box({X,Side*1580,212},{1360,38,424},Zone==Blackwater ? OldShutter : ServiceShutter);
+            Box({X,Side*1090,438},{1470,1120,28},ShedRoof);
             for (double Edge:{-620.,620.})
                 Box({X+Edge,Side*641,212},{44,44,424},Orange);
             for (int i=0;i<4;++i)
             {
                 const double P=Side<0 ? 4670.+i*269 : 2420.+i*300;
-                Box({P,Side*940,133},{255,524,266},Lab ? Marine : i%2 ? Red : Navy);
+                Box({P,Side*940,133},{255,524,266},i%2 ? SaltSheet : (Lab ? Marine : Navy));
                 for (int k=0;k<5;++k)
                     Box({P-100+k*48,Side*674,133},{8,8,240},Steel,false);
             }
@@ -166,7 +171,7 @@ namespace SeaRoute
             Box({5650,-540,4},{405,360,8},Orange,false);
             for (double Y:{-1680.,1680.})
             {
-                Box({2980,Y,450},{265,230,900},Navy);
+                Box({2980,Y,450},{265,230,900},RibbedTower);
                 Box({2980,Y,855},{515,410,154},Marine);
                 Box({2980,Y,946},{544,444,32},Steel);
             }

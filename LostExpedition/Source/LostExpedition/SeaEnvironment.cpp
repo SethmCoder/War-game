@@ -76,6 +76,56 @@ void AExpeditionGameMode::BuildSea(SeaRoute::Area Zone)
         Batch->AddInstance(FTransform(FRotator::ZeroRotator,Base+At,Size/100.),true);
     };
     const FLinearColor Paints[]={Navy,Steel,White,Orange,Water,Glass,Red};
+    // Keep bridge segments instanced. Separate batches by dimensions so that a
+    // vertical panel and a floor never share incompatible UV repeat parameters.
+    TMap<FString,UInstancedStaticMeshComponent*> SurfacesBySize;
+    auto Clad=[&](SeaRoute::Vec P,SeaRoute::Vec Size,SeaRoute::Finish Finish,bool Solid)
+    {
+        if (Finish<SeaRoute::WalkTile) return false;
+        static const TCHAR* Keys[]={
+            TEXT("anti_skid_tiles"), // WalkTile
+            TEXT("asphalt_floor"), // FlightAsphalt
+            TEXT("brushed_concrete"), // Concourse
+            TEXT("concrete_block_wall_02"), // Blockwork
+            TEXT("concrete_floor_damaged_01"), // PumpDeck
+            TEXT("concrete_floor_worn_02"), // BarracksDeck
+            TEXT("concrete_slab_wall_02"), // SlabPanel
+            TEXT("corrugated_iron_03"), // ShedRoof
+            TEXT("defense_wall"), // BlastWall
+            TEXT("exterior_wall_cladding"), // Cladding
+            TEXT("factory_wall"), // PressWall
+            TEXT("garage_floor"), // FreightFloor
+            TEXT("grooved_concrete_driveway"), // CargoRamp
+            TEXT("long_white_tiles"), // LabGlaze
+            TEXT("painted_concrete_02"), // NavyPier
+            TEXT("painted_metal_shutter"), // ServiceShutter
+            TEXT("precast_concrete_wall"), // Precast
+            TEXT("ribbed_concrete_wall"), // RibbedTower
+            TEXT("rusty_metal_sheet"), // SaltSheet
+            TEXT("rusty_metal_shutter"), // OldShutter
+            TEXT("rusty_painted_metal"), // GangwayMetal
+            TEXT("seaworn_stone_tiles"), // CoastalPier
+            TEXT("smooth_concrete_floor"), // CleanFloor
+            TEXT("wood_floor_deck"), // TimberDeck
+            TEXT("worn_asphalt"), // Runway
+        };
+        static_assert(UE_ARRAY_COUNT(Keys)==SeaRoute::FinishCount-SeaRoute::WalkTile);
+        const TCHAR* Surface=Keys[Finish-SeaRoute::WalkTile];
+        const FString BatchKey=FString::Printf(TEXT("%s/%d/%d/%d/%d/%d"),Surface,
+            int(Size.X),int(Size.Y),int(Size.Z),int(Solid),int(OnPlatform));
+        auto*& Batch=SurfacesBySize.FindOrAdd(BatchKey);
+        if (!Batch)
+        {
+            Batch=NewObject<UInstancedStaticMeshComponent>(BatchOwner);
+            Setup(Batch,Steel,Solid);
+            BatchOwner->AddInstanceComponent(Batch);
+            Batch->RegisterComponent();
+            NamarraFinish::ApplySurface(Batch,V(Size),Surface,Finish==SeaRoute::WalkTile ? 150. : 320.);
+            if (OnPlatform) CityParts.Add(Batch);
+        }
+        Batch->AddInstance(FTransform(FRotator::ZeroRotator,Base+V(P),V(Size)/100.),true);
+        return true;
+    };
     if (Zone==SeaRoute::Blackwater)
     {
         PatrolBoat=World->SpawnActor<AActor>();
@@ -94,6 +144,7 @@ void AExpeditionGameMode::BuildSea(SeaRoute::Area Zone)
     }
     SeaRoute::Layout(Zone,[&](SeaRoute::Vec P,SeaRoute::Vec Size,SeaRoute::Finish Finish,bool Solid=true)
     {
+        if (Clad(P,Size,Finish,Solid)) return;
         if (Finish>=SeaRoute::Concrete)
         {
             static const TCHAR* Surfaces[]={TEXT("chipped_concrete"),TEXT("worn_corrugated_iron"),
@@ -125,11 +176,11 @@ void AExpeditionGameMode::BuildSea(SeaRoute::Area Zone)
     if (Cargo)
     {
         OnPlatform=true;
-        TMap<FName,UInstancedStaticMeshComponent*> DeckMaterials;
         auto* PipeMesh=LoadObject<UStaticMesh>(nullptr,TEXT("/Engine/BasicShapes/Cylinder.Cylinder"));
         UInstancedStaticMeshComponent* Mains=nullptr;
         UInstancedStaticMeshComponent* Collars=nullptr;
         Aegis::BuildPlatforms([&](SeaRoute::Vec P,SeaRoute::Vec Size,SeaRoute::Finish Finish,bool Solid){
+            if (Clad(P,Size,Finish,Solid)) return;
             const bool MainPipe=Size.X==68 && Size.Y==3080;
             const bool Coupling=Size.X==82 && Size.Y==14 && Size.Z==80;
             if (PipeMesh && !Solid && (MainPipe || Coupling))
@@ -147,33 +198,7 @@ void AExpeditionGameMode::BuildSea(SeaRoute::Area Zone)
                 Group->AddInstance(FTransform(FRotator(0,0,90),Base+V(P),FVector(Size.X,Size.Z,Size.Y)/100.),true);
                 return;
             }
-            // Use the existing imported surfaces on major decks, retaining solid fallback meshes.
-            if (Solid && Size.X==3300 && Size.Y==3300 && Size.Z==160)
-            {
-                const TCHAR* Surface=TEXT("chipped_concrete");
-                for (int Index=1;Index<Aegis::DistrictCount;++Index)
-                {
-                    const auto& District=Aegis::Zones[Index];
-                    if (District.X!=P.X || District.Y!=P.Y) continue;
-                    if (Index==Aegis::Research) Surface=TEXT("dirty_tiles");
-                    if (Index==Aegis::Residential) Surface=TEXT("old_linoleum_flooring_01");
-                    if (Index==Aegis::Hub) Surface=TEXT("volcanic_rock_tiles");
-                    if (Index==Aegis::Industry) Surface=TEXT("gravel_embedded_concrete");
-                    break;
-                }
-                auto*& Tiles=DeckMaterials.FindOrAdd(FName(Surface));
-                if (!Tiles)
-                {
-                    Tiles=NewObject<UInstancedStaticMeshComponent>(BatchOwner);
-                    Setup(Tiles,Paints[Finish],true);
-                    BatchOwner->AddInstanceComponent(Tiles);
-                    Tiles->RegisterComponent();
-                    NamarraFinish::ApplySurface(Tiles,V(Size),Surface,320);
-                    CityParts.Add(Tiles);
-                }
-                Tiles->AddInstance(FTransform(FRotator::ZeroRotator,Base+V(P),V(Size)/100.),true);
-            }
-            else Box(V(P),V(Size),Paints[Finish],Solid);
+            Box(V(P),V(Size),Paints[Finish],Solid);
         });
         // Large service pontoons outside the walking grid, grouped by finish.
         // Keep gaps at causeways and place each skyline behind its own district.

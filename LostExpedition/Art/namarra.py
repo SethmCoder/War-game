@@ -1,4 +1,4 @@
-"""Part 1 material sources and package names. No editor imports or network access."""
+"""Shared campaign material sources and package names. No editor imports or network access."""
 from pathlib import Path
 import hashlib,json,re
 
@@ -9,7 +9,7 @@ def catalogue(root):
     art=root.parent/'NamarraArt'
     profile='8k' if (art/'8k').exists() else '2k'
     entries=json.loads((art/(profile+'.json')).read_text())
-    if len(entries)!=30:raise ValueError('Incomplete Namarra surface inventory')
+    if len(entries)!=55:raise ValueError('Incomplete Namarra surface inventory')
     for key,maps in entries.items():
         if not re.fullmatch('[a-z0-9_]+',key) or set(maps)!=CHANNELS:
             raise ValueError('Invalid surface '+key)

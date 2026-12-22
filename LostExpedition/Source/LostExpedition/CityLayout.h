@@ -23,8 +23,8 @@ namespace Aegis
                     Box({X+(EW?0:Offset),Y+(EW?Offset:0),Z+Top-H*.5},
                         {EW?96.:Width,EW?Width:96.,H},Style,true);
                 };
-                Strip(0,540,95,0,Steel);
-                Strip(1120,295,85,0,Navy);
+                Strip(0,540,95,0,WalkTile);
+                Strip(1120,295,85,0,GangwayMetal);
                 if (i>2 && i<17) Strip(970,18,248,248,Marine);
                 if (i%3==0) Strip(248,18,72,72,Orange);
             }
@@ -37,10 +37,13 @@ namespace Aegis
             };
             const Finish Color=j==Residential ? White : j==Research ? Marine : j==Industry ? Red :
                 j==Aviation ? Orange : j==Hub ? Steel : Navy;
-            Part(0,0,-80,3300,3300,160,j==Lower ? Navy : Steel);
+            constexpr Finish Decks[]={CargoRamp,Concourse,TimberDeck,FreightFloor,BarracksDeck,
+                CleanFloor,FlightAsphalt,PumpDeck,BlastWall};
+            static_assert(sizeof(Decks)/sizeof(Decks[0])==DistrictCount);
+            Part(0,0,-80,3300,3300,160,Decks[j]);
             for (double Sign:{-1.,1.})
             {
-                Part(Sign*580,Sign*520,155,116,460,310,Color);
+                Part(Sign*580,Sign*520,155,116,460,310,j==Industry ? PressWall : j==Research || j==Residential ? Cladding : Color);
                 Part(-Sign*570,Sign*530,90,198,340,180,Color);
                 Part(Sign*570,Sign*560,375,670,670,34,Color);
                 Part(Sign*540,-Sign*540,372,610,610,28,Steel);
@@ -80,8 +83,8 @@ namespace Aegis
                     }
                 }
                 Part(0,0,434,3300,3300,42,Navy);
-                Part(1625,0,198,46,3300,426,Steel);
-                Part(0,1625,198,3300,46,426,Steel);
+                Part(1625,0,198,46,3300,426,SlabPanel);
+                Part(0,1625,198,3300,46,426,SlabPanel);
                 for (int k=-3;k<=3;++k)
                 {
                     Part(k*440,0,393,56,3040,39,Orange,false);

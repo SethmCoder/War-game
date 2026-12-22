@@ -3,14 +3,14 @@ import json,runpy
 root=Path(__file__).resolve().parents[1]
 api=runpy.run_path(str(root/'Art/namarra.py'))
 art,profile,entries=api['catalogue'](root/'Art')
-code=''.join((root/'Source/LostExpedition'/f).read_text() for f in ['IslandEnvironment.cpp','Kestrel.cpp'])
+code=''.join((root/'Source/LostExpedition'/f).read_text() for f in ['IslandEnvironment.cpp','Kestrel.cpp','SeaEnvironment.cpp'])
 assert set(entries)==set(json.loads((art/'8k.json').read_text()))==set(json.loads((art/'2k.json').read_text()))
 for key in entries:
     assert 'TEXT("'+key+'")' in code,key
     for row in entries[key].values():
         assert row['url'].startswith('https://dl.polyhaven.org/') and row['size']>0
 refs=api['packages'](root/'Art')
-assert len(refs)==150
+assert len(refs)==275
 sources=dict(api['sources'](root/'Art'))
-assert len(sources)==120 and all(row['package'] in refs for row in sources.values())
-print('Part 1 verified',profile,len(entries),'materials and',len(sources),'sources')
+assert len(sources)==220 and all(row['package'] in refs for row in sources.values())
+print('Campaign verified',profile,len(entries),'materials and',len(sources),'sources')

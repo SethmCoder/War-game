@@ -32,3 +32,31 @@ Poly Haven, CC0 1.0. The manifests list original source URLs, lengths and MD5 ch
 - https://polyhaven.com/a/white_plaster_02
 - https://polyhaven.com/a/worn_corrugated_iron
 - https://polyhaven.com/a/worn_mossy_plasterwall
+
+## Shared port and floating city surfaces
+
+- https://polyhaven.com/a/anti_skid_tiles
+- https://polyhaven.com/a/asphalt_floor
+- https://polyhaven.com/a/brushed_concrete
+- https://polyhaven.com/a/concrete_block_wall_02
+- https://polyhaven.com/a/concrete_floor_damaged_01
+- https://polyhaven.com/a/concrete_floor_worn_02
+- https://polyhaven.com/a/concrete_slab_wall_02
+- https://polyhaven.com/a/corrugated_iron_03
+- https://polyhaven.com/a/defense_wall
+- https://polyhaven.com/a/exterior_wall_cladding
+- https://polyhaven.com/a/factory_wall
+- https://polyhaven.com/a/garage_floor
+- https://polyhaven.com/a/grooved_concrete_driveway
+- https://polyhaven.com/a/long_white_tiles
+- https://polyhaven.com/a/painted_concrete_02
+- https://polyhaven.com/a/painted_metal_shutter
+- https://polyhaven.com/a/precast_concrete_wall
+- https://polyhaven.com/a/ribbed_concrete_wall
+- https://polyhaven.com/a/rusty_metal_sheet
+- https://polyhaven.com/a/rusty_metal_shutter
+- https://polyhaven.com/a/rusty_painted_metal
+- https://polyhaven.com/a/seaworn_stone_tiles
+- https://polyhaven.com/a/smooth_concrete_floor
+- https://polyhaven.com/a/wood_floor_deck
+- https://polyhaven.com/a/worn_asphalt
