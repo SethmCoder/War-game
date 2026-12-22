@@ -88,7 +88,7 @@ const expeditionZip = (() => {
         await writer.seek(position);
         await writer.write(local);
         try {
-          await receive(file,pack.commit,signal,async bytes=>{
+          await receive(file,file.commit||pack.commit,signal,async bytes=>{
             signal.throwIfAborted();
             size+=bytes.length;
             if(size>file.size)throw Error('Size mismatch');

@@ -6,9 +6,10 @@
   const gb=n=>(n/1e9).toFixed(2)+' GB';
   for(const button of buttons)button.onclick=async()=>{
     const full=button.dataset.pack==='full';
-    const island=button.dataset.pack==='namarra';
-    const pack=island?window.namarraPack:window.expeditionPack;
-    const label=island?'Namarra':full?'The Lost Expedition':'Black Tide';
+    const aegis=button.dataset.pack==='aegis';
+    const island=aegis||button.dataset.pack==='namarra';
+    const pack=island||full?window.campaignPacks[button.dataset.pack]:window.expeditionPack;
+    const label=aegis?'Aegis':island?'Namarra':full?'The Lost Expedition':'Black Tide';
     const control=new AbortController();
     box.hidden=false;
     bar.hidden=stop.hidden=retry.hidden=true;
@@ -22,7 +23,7 @@
       buttons.forEach(b=>b.disabled=true);
       status.textContent='Choose where to save the complete ZIP.';
       const handle=await window.showSaveFilePicker({
-        suggestedName:island?'Namarra-Part-1-High.zip':full?'Lost-Expedition-High.zip':'Black-Tide-High.zip',
+        suggestedName:aegis?'Aegis-Part-2-High.zip':island?'Namarra-Part-1-High.zip':full?'Lost-Expedition-High.zip':'Black-Tide-High.zip',
         types:[{description:'ZIP archive',accept:{'application/zip':['.zip']}}]
       });
       window.addEventListener('beforeunload',warn);
