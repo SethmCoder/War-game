@@ -49,8 +49,9 @@ button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:4px}
 <div class="small">A third-person military adventure</div>
 <h1>THE LOST<br>EXPEDITION</h1>
 <p>Fourteen went into the Namarra Archipelago. Captain Elias Ward is the only confirmed survivor. The radio log records a revised bearing the team hadn’t yet reported. Find out who changed the expedition’s route.</p>
-<div class="row"><a class="cta" id="editions" href="#downloads">Project downloads ↓</a><button id="download" data-open="release"><svg width="19" height="19" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M0 3L8 2V9H0ZM10 1.8L20 0V9H10ZM0 11H8V18L0 17ZM10 11H20V20L10 18.2Z"/></svg><span>Windows release info</span></button><span class="status">In development</span></div>
-<p class="requirements">Black Tide &nbsp; / &nbsp; Part 1 &nbsp; / &nbsp; Full campaign</p>
+<div class="row"><a class="cta" id="part1-zip" href="https://github.com/SethmCoder/War-game/archive/refs/tags/Namarra-Part1-2.zip">Download Part 1 ZIP ↓</a>
+<a id="editions" href="#downloads">All downloads ↓</a><button id="download" data-open="release"><svg width="19" height="19" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M0 3L8 2V9H0ZM10 1.8L20 0V9H10ZM0 11H8V18L0 17ZM10 11H20V20L10 18.2Z"/></svg><span>Windows release info</span></button><span class="status">In development</span></div>
+<p class="requirements">Namarra · 657 MB · Unreal Engine 5.5 source<br>Requires compilation before play.</p>
 </section>
 <footer><button data-open="story">Explore the campaign &nbsp; →</button><div><span>NAMARRA ARCHIPELAGO &nbsp; / &nbsp; </span>CONCEPT ART</div></footer>
 </main>
@@ -136,7 +137,7 @@ function releaseURL(value){
 const downloadURL=releaseURL(window.windowsBuild);
 if(downloadURL){
  const b=document.querySelector('#download'),a=document.createElement('a');
- a.href=downloadURL;a.className='cta';a.append(...b.childNodes);a.querySelector('span').textContent='Download for Windows';b.replaceWith(a);document.getElementById('editions').before(a);
+ a.href=downloadURL;a.className='cta';a.append(...b.childNodes);a.querySelector('span').textContent='Download for Windows';b.replaceWith(a);document.getElementById('part1-zip').before(a);
  document.querySelector('.status').textContent='Windows PC';
  document.querySelector('#help p').textContent='Download the Windows ZIP, extract the entire folder and run LostExpedition.exe. Keep the game files together.';
 }
