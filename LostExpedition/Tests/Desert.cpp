@@ -1,9 +1,11 @@
 #include "../Source/LostExpedition/FieldOps.h"
 #include <cassert>
+#include "../Source/LostExpedition/DesertEntry.h"
 #include <set>
 using namespace DryLake;
 struct Flags:std::set<std::string_view>
 {
+    void AddUnique(const char* id) { insert(id); }
     bool Contains(const char* id) const {return count(id)>0;}
 };
 
@@ -32,6 +34,9 @@ void sortie(int leg,double dt)
 }
 int main()
 {
+    Flags start;
+    assert(PrepareStrip(start) && start.Contains("HC.Exit") && !start.Contains("DB.Depart"));
+    assert(!PrepareStrip(start));
     Flags k;
     for(int i=0;i<Count;i++)
     {
