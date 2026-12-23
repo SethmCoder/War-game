@@ -76,6 +76,17 @@ FExpeditionPrompt AExpeditionPickup::GetPrompt_Implementation(AExpeditionCharact
         Info.DisplayName=FText::FromName(ItemId);
         Info.Action=FText::FromString(TEXT("Use"));
         Info.bAvailable=Underworks::Read(Done).Ready(Facility);
+        if (Underworks::Dial(Facility))
+        {
+            Info.Action=FText::FromString(FString::Printf(TEXT("04:%02d   /   Advance one minute"),
+                Underworks::Minute(Done,Facility-Underworks::WestDial)));
+        }
+        const auto Progress=Underworks::Read(Done);
+        if (Facility==Underworks::Compare && Progress.Has(Underworks::LogWest) && Progress.Has(Underworks::LogEast) && !Progress.Aligned())
+        {
+            Info.Reason=FText::FromString(TEXT("Set both clocks to the field-copy receipt times in the two orders"));
+            return Info;
+        }
         if (!Info.bAvailable) Info.Reason=FText::FromString(Done.Contains(PersistentId) ? TEXT("Recorded") : TEXT("Unavailable under current orders"));
         return Info;
     }

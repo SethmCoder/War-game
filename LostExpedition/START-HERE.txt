@@ -14,3 +14,5 @@ Close the editor. Run .\BuildWindows.ps1 -Stage Development
 Test the whole archived Windows folder under Builds. Keep source, Art and AssetIntake private.
 The five held voices are omitted. Do not import the separate candidate library wholesale.
 The Windows steps have not been executed on the development Mac.
+
+The Hidden Complex follows the Aegis departure. See HIDDEN_COMPLEX.md for mission and clock checks.

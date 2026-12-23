@@ -60,3 +60,15 @@ Poly Haven, CC0 1.0. The manifests list original source URLs, lengths and MD5 ch
 - https://polyhaven.com/a/smooth_concrete_floor
 - https://polyhaven.com/a/wood_floor_deck
 - https://polyhaven.com/a/worn_asphalt
+
+## Hidden Complex surfaces
+
+- https://polyhaven.com/a/blue_floor_tiles_01
+- https://polyhaven.com/a/concrete_tiles_02
+- https://polyhaven.com/a/cracked_concrete_02
+- https://polyhaven.com/a/dirty_concrete
+- https://polyhaven.com/a/factory_brick
+- https://polyhaven.com/a/granite_tile_03
+- https://polyhaven.com/a/rough_concrete
+- https://polyhaven.com/a/whitewashed_brick
+- https://polyhaven.com/a/wood_textured_concrete

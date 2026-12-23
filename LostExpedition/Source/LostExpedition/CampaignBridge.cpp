@@ -56,6 +56,8 @@ FString UExpeditionGameInstance::CampaignLead() const
     {
         const int N=Underworks::Read(CompletedObjectives).Chapter();
         if (N>=10) return TEXT("Dispatch recovered   /   End of Part 3");
+        if (Underworks::Read(CompletedObjectives).Ready(Underworks::WestDial))
+            return TEXT("Set west and east clocks to the field-copy receipt times in both orders");
         return UTF8_TO_TCHAR(LedgerRules::UndergroundGoals[N]);
     }
     static constexpr const TCHAR* Briefs[]={

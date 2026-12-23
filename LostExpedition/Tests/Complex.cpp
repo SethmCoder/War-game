@@ -6,6 +6,8 @@
 using namespace Underworks;
 struct Flags : std::set<std::string_view>
 {
+    void Remove(const char* Key) { erase(Key); }
+    void AddUnique(const char* Key) { insert(Key); }
     bool Contains(const char* Key) const { return count(Key)!=0; }
 };
 
@@ -68,11 +70,27 @@ int main()
         for (auto step:{Intake,Base,Survey,pass,reverse?Tape:Charter,reverse?Charter:Tape,Seal,Echo,
                         Cutout,reverse?LogEast:LogWest,reverse?LogWest:LogEast,Compare,decision,Dispatch,Exit})
         {
+            if(step==Compare)
+            {
+                assert(Read(state).Ready(WestDial) && Read(state).Ready(EastDial));
+                for(int w=0;w<6;++w)
+                {
+                    for(int e=0;e<6;++e)
+                    {
+                        const Flags loaded=state;
+                        assert(Read(loaded).Ready(Compare)==(w==4 && e==3));
+                        Advance(state,1);
+                    }
+                    Advance(state,0);
+                }
+                for(int n=0;n<4;++n) Advance(state,0);
+                for(int n=0;n<3;++n) Advance(state,1);
+            }
             auto before=Read(state);
             assert(before.Valid() && before.Ready(step));
             if (!reverse) Reach(state);
             assert(before.Crisis()==(step==decision));
-            if (reverse) for (int i=Photograph;i<Count;++i)
+            if (reverse) for (int i=Photograph;i<WestDial;++i)
                 if (before.Ready(i)) state.insert(Sites[i].Key);
             state.insert(Sites[step].Key);
             Flags restored=state;

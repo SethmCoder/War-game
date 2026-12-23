@@ -5,7 +5,7 @@ namespace Underworks
 {
     enum Point { Intake, Base, Survey, Card, Bypass, Charter, Tape, Seal, Echo, Cutout, LogWest, LogEast,
         Compare, Drain, Rescue, Dispatch, Exit, Photograph, Foreman, Audit, Film, Relay, Letter, Wiring,
-        IntakeNote, Census, Invoice, Count };
+        IntakeNote, Census, Invoice, WestDial, EastDial, Count };
     enum Gate { Open, Entry, Restricted, Vault, Return };
     struct Site { const char *Key,*Action,*Model,*File,*Line; int X,Y; };
     inline constexpr Site Sites[]={
@@ -35,7 +35,9 @@ namespace Underworks
         {"HC.Wiring","Read emergency plan","Chart","Drain diagram","Rook    The outer galleries sit above the flood line.",6240,960},
         {"HC.IntakeNote","Inspect tide card","Note","Tide card","Ward    This is how the freight got ashore.",-40,-1350},
         {"HC.Census","Inspect shift board","Dossier","Evacuation list","Imani    Three technicians never checked out. Keep the emergency channel free.",1790,1550},
-        {"HC.Invoice","Inspect crate receipt","Ledger","Receiver receipt","Cross    Aegis was still ordering spares after we closed the program.",1580,-990}
+        {"HC.Invoice","Inspect crate receipt","Ledger","Receiver receipt","Cross    Aegis was still ordering spares after we closed the program.",1580,-990},
+        {"HC.WestDial","Advance west clock","","","",8090,410},
+        {"HC.EastDial","Advance east clock","","","",8410,410}
     };
     struct Mission { const char* Title; const char* Task; Point Optional; };
     inline constexpr Mission Missions[]={
@@ -46,7 +48,7 @@ namespace Underworks
         {"The Rain Gauge","Recover the survey charter and play the original spool",Foreman},
         {"Behind the Steel","Open the seal and compare the three receivers",Film},
         {"Open Circuit","Inspect the containment line in the old south vault",Photograph},
-        {"Two First Shots","Compare both command logs at the eastern console",Letter},
+        {"Two First Shots","Set both clocks to the field-copy receipt times, then compare",Letter},
         {"Backflow","Save the archive or power the crew evacuation channel",Wiring},
         {"The Last Carbon","Recover the dispatch at the field post and withdraw",Relay}
     };
@@ -61,12 +63,30 @@ namespace Underworks
         for (int i=0;i<Count;++i) if (Key==Sites[i].Key) return i;
         return -1;
     }
+    // Six detents, 04:09 through 04:14. No marker means the original resting position.
+    inline constexpr const char* Marks[2][6]={
+        {"","HC.W10","HC.W11","HC.W12","HC.W13","HC.W14"},
+        {"","HC.E10","HC.E11","HC.E12","HC.E13","HC.E14"}
+    };
+    constexpr bool Dial(int I) { return I==WestDial || I==EastDial; }
+    template<class Keys> int Minute(const Keys& Done,int Side)
+    {
+        for(int i=1;i<6;++i) if(Done.Contains(Marks[Side][i])) return i+9;
+        return 9;
+    }
+    template<class Keys> void Advance(Keys& Done,int Side)
+    {
+        const int Current=Minute(Done,Side)-9;
+        if(Current) Done.Remove(Marks[Side][Current]);
+        if(Current<5) Done.AddUnique(Marks[Side][Current+1]);
+    }
     template<class Keys> struct Progress
     {
         const Keys& Done;
         bool Has(Point P) const { return Done.Contains(Sites[P].Key); }
         bool Access() const { return Has(Card)||Has(Bypass); }
         bool Stable() const { return Has(Drain)||Has(Rescue); }
+        bool Aligned() const { return Has(Compare) || (Minute(Done,0)==13 && Minute(Done,1)==12); }
         bool Crisis() const { return Has(Compare) && !Stable(); }
         int Chapter() const
         {
@@ -95,7 +115,8 @@ namespace Underworks
                 case Echo:return Has(Seal);
                 case Cutout:return Has(Echo);
                 case LogWest:case LogEast:return Has(Cutout);
-                case Compare:return Has(LogWest)&&Has(LogEast);
+                case WestDial:case EastDial:return Has(LogWest)&&Has(LogEast)&&!Has(Compare);
+                case Compare:return Has(LogWest)&&Has(LogEast)&&Aligned();
                 case Drain:case Rescue:return Crisis();
                 case Dispatch:return Stable();
                 case Exit:return Has(Dispatch);

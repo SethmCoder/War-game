@@ -1,5 +1,7 @@
 #include "ExpeditionGameMode.h"
 #include "ComplexRules.h"
+#include "NamarraFinish.h"
+#include "Engine/StaticMesh.h"
 #include "FieldKit.h"
 #include "ExpeditionPickup.h"
 #include "ExpeditionCharacter.h"
@@ -62,7 +64,8 @@ void AExpeditionGameMode::BuildComplex()
             DoorRules.Add(int(Barrier));
             for (int Side:{-1,1}) Detail(FVector(X,Y+Side*202,180),{70,26,360},Safety);
         }
-        else if (X<5500) Surface(A->GetStaticMeshComponent(),Size,false);
+        else NamarraFinish::Apply(A,X>=5500 ? TEXT("rough_concrete") :
+            Y>700 ? TEXT("whitewashed_brick") : Y< -700 ? TEXT("factory_brick") : TEXT("wood_textured_concrete"),335);
     });
     for (int i=0;i<18;++i)
     {
@@ -70,7 +73,10 @@ void AExpeditionGameMode::BuildComplex()
         const FVector Center(Col*1600,(i/6-1)*1400,0);
         const bool Old=Col>=4;
         auto* Floor=Fixture(Center-FVector(0,0,22),{1600,1400,44},Old ? Stone : Iron);
-        if (!Old) Surface(Floor->GetStaticMeshComponent(),{1600,1400,44},false);
+        const TCHAR* SurfaceKey=i==13 || i==15 ? TEXT("blue_floor_tiles_01") :
+            Old ? TEXT("granite_tile_03") : i>=6 && i<12 ? TEXT("cracked_concrete_02") :
+            i<2 ? TEXT("dirty_concrete") : TEXT("concrete_tiles_02");
+        NamarraFinish::Apply(Floor,SurfaceKey,300);
         auto* Lamp=GetWorld()->SpawnActor<APointLight>(Origin+Center+FVector(0,0,310),FRotator::ZeroRotator);
         Lamp->GetLightComponent()->SetMobility(EComponentMobility::Movable);
         Lamp->GetLightComponent()->SetCastShadows(false);
@@ -96,6 +102,38 @@ void AExpeditionGameMode::BuildComplex()
         Label->RegisterComponent();
         Label->SetWorldLocationAndRotation(Origin+Center+FVector(-640,0,322),FRotator(0,180,0));
         Detail(Center+FVector(-636,0,307),{6,425,65},Iron);
+    }
+    // The wire archive uses twin spool transports. Recess the motor housing
+    // into the wall and leave the aisle open for the recorder and film stations.
+    if (auto* Cylinder=LoadObject<UStaticMesh>(nullptr,TEXT("/Engine/BasicShapes/Cylinder.Cylinder")))
+    {
+        auto ReelPiece=[&](FVector At,double Diameter,double Depth,FLinearColor Color)
+        {
+            auto* Part=Fixture(At,{Diameter,Diameter,Depth},Color,false);
+            Part->GetStaticMeshComponent()->SetStaticMesh(Cylinder);
+            Part->SetActorRotation(FRotator(0,0,90));
+        };
+        for (int Side:{-1,1})
+        {
+            const double X=Side>0 ? 3570. : 4900.;
+            Detail({X,Side*2035.,144},{280,45,276},Iron);
+            Detail({X,Side*2008.,166},{252,14,166},Stone);
+            for (double Center:{X-63,X+63})
+            {
+                ReelPiece({Center,Side*1987.,179},104,20,Iron);
+                ReelPiece({Center,Side*1975.,179},98,5,Safety);
+                ReelPiece({Center,Side*1971.,179},89,5,Iron);
+                ReelPiece({Center,Side*1965.,179},22,12,Stone);
+                for(int Hole=0;Hole<6;++Hole)
+                {
+                    const double Angle=Hole*PI/3.;
+                    ReelPiece({Center+31*FMath::Cos(Angle),Side*1967.,179+31*FMath::Sin(Angle)},15,4,Aqua);
+                }
+            }
+            Detail({X,Side*1972.,128},{132,5,3},Safety);
+            for (int Lamp=0;Lamp<7;++Lamp)
+                Detail({X-90.+Lamp*30,Side*1995.,64},{18,8,11},Lamp==Side+3 ? Safety : Aqua);
+        }
     }
     // Broken ventilation grilles, clipped cable runs and water staining along the service wall.
     for (int c=0;c<6;++c)
@@ -159,7 +197,27 @@ void AExpeditionGameMode::BuildComplex()
             A->Mesh->SetMobility(EComponentMobility::Movable);
             Fixture({1500,480,83},{105,80,6},Iron,false)->AttachToActor(A,FAttachmentTransformRules::KeepWorldTransform);
         }
-        FieldKit::Attach(A->Mesh,Model);
+        if (Underworks::Dial(i))
+        {
+            // The new consoles face the trench. Their controls retain the normal trace proxy.
+            if (auto* Paint=A->Mesh->CreateDynamicMaterialInstance(0)) Paint->SetVectorParameterValue("Color",Iron);
+            const double X=Site.X;
+            for (double Edge:{-32.,32.}) Detail({X+Edge,366,70},{4,4,126},Safety);
+            Detail({X,365,97},{58,5,66},Stone);
+            Detail({X,361,97},{54,5,62},Iron);
+            for (int Mark=0;Mark<6;++Mark)
+                Detail({X-20+Mark*8,356,58},{3,5,9},Safety);
+            auto* Display=NewObject<UTextRenderComponent>(A);
+            A->AddInstanceComponent(Display);
+            Display->SetMobility(EComponentMobility::Movable);
+            Display->SetHorizontalAlignment(EHTA_Center);
+            Display->SetVerticalAlignment(EVRTA_TextCenter);
+            Display->SetWorldSize(14);
+            Display->SetTextRenderColor(FColor(255,201,90));
+            Display->RegisterComponent();
+            Display->SetWorldLocationAndRotation(Origin+FVector(X,356,100),FRotator(0,-90,0));
+        }
+        else FieldKit::Attach(A->Mesh,Model);
         ComplexSites.Add(A);
         SeaActors.Add(A);
     }
@@ -179,6 +237,16 @@ void AExpeditionGameMode::SyncComplex()
 {
     const auto& Done=GetGameInstance<UExpeditionGameInstance>()->CompletedObjectives;
     const auto P=Underworks::Read(Done);
+    for(int Side=0;Side<2;++Side)
+    {
+        auto* Clock=ComplexSites[Underworks::WestDial+Side].Get();
+        if (auto* Display=Clock->FindComponentByClass<UTextRenderComponent>())
+        {
+            const int Reading=P.Has(Underworks::Compare) ? (Side ? 12 : 13) : Underworks::Minute(Done,Side);
+            Display->SetText(FText::FromString(FString::Printf(TEXT("%s\n04:%02d"),Side ? TEXT("EAST") : TEXT("WEST"),Reading)));
+            Display->SetTextRenderColor(P.Has(Underworks::Compare) ? FColor(107,240,193) : FColor(255,201,90));
+        }
+    }
     for (int i=0;i<ComplexDoors.Num();++i)
     {
         const bool Closed=P.Closed(Underworks::Gate(DoorRules[i]));
