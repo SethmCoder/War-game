@@ -124,6 +124,9 @@ void AExpeditionGameMode::ComplexTick(float Delta,AExpeditionCharacter* Ward)
             const FString RoomName=UTF8_TO_TCHAR(Underworks::Rooms[Cell]);
             State->DiscoveredLocations.AddUnique(FName(*(TEXT("HC / ")+RoomName)));
         }
+        // Local hydraulic knock stops on either resolution, including a restored checkpoint.
+        if (P.Crisis() && (Cell==4 || Cell==5))
+            Sound("Impact",SeaOrigin()+FVector(7865,-1850,136),Cell==5?.32f:.12f);
         if (P.Crisis() && D.X>2730 && D.X<8570 && FMath::Abs(D.Y)<530 && D.Z<125)
         {
             Ward->Wound(9,Care::Trauma::Impact);

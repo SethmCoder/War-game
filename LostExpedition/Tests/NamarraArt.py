@@ -10,7 +10,7 @@ for key in entries:
     for row in entries[key].values():
         assert row['url'].startswith('https://dl.polyhaven.org/') and row['size']>0
 refs=api['packages'](root/'Art')
-assert len(refs)==45
+assert len(refs)==270
 sources=dict(api['sources'](root/'Art'))
-assert len(sources)==36 and all(row['package'] in refs for row in sources.values())
+assert len(sources)==216 and all(row['package'] in refs for row in sources.values())
 print('Campaign verified',profile,len(entries),'materials and',len(sources),'sources')

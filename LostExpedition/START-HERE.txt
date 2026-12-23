@@ -1,6 +1,6 @@
 PART 3   /   THE HIDDEN COMPLEX
 Choose Start Part 3 on the title screen. This section begins at the intake with a basic loadout and a validated prerequisite trail. It does not import choices from a campaign save. Continue uses isolated Part 3 slots. Withdrawal returns to the title screen.
-The section ships only the nine complex surface sets. Engine modules, the field kit, interface and character code are shared. See HIDDEN_COMPLEX.md for route tests.
+The section ships only the 54 complex surface sets. Engine modules, the field kit, interface and character code are shared. See HIDDEN_COMPLEX.md for route tests.
 The High ZIP contains 8K sources and uses up to 4K color and normal maps and 2K masks.
 The smaller ZIP uses 2K sources. Extract to separate folders, never over an older import.
 

@@ -53,9 +53,35 @@ void AExpeditionGameMode::BuildComplex()
         }
         Batch->AddInstance(FTransform(FRotator::ZeroRotator,Origin+At,Size/100.),true);
     };
-    Fixture({4000,0,408},{9650,4250,56},Iron);
+    // Room order follows Underworks::Rooms. Perimeter seams land on the structural grid.
+    static const TCHAR* const Deck[]={
+        TEXT("dirty_concrete"),TEXT("asphalt_pit_lane"),TEXT("concrete_tiles_02"),
+        TEXT("grey_tiles"),TEXT("dashed_anti_skid_tiles"),TEXT("worn_tile_floor"),
+        TEXT("cracked_concrete_02"),TEXT("concrete_floor_worn_001"),TEXT("concrete_floor"),
+        TEXT("concrete_tiles"),TEXT("stone_tiles_03"),TEXT("granite_tile_03"),
+        TEXT("worn_concrete_floor"),TEXT("blue_floor_tiles_01"),TEXT("large_grey_tiles"),
+        TEXT("interior_tiles"),TEXT("granite_tile_04"),TEXT("slate_floor_02"),
+    };
+    static const TCHAR* const Lining[]={
+        TEXT("factory_brick"),TEXT("concrete_block_wall_03"),TEXT("brick_wall_006"),
+        TEXT("blue_plaster_wall"),TEXT("rebar_reinforced_concrete"),TEXT("hacked_concrete"),
+        TEXT("wood_textured_concrete"),TEXT("worn_brick_wall"),TEXT("dark_brick_wall"),
+        TEXT("concrete_wall_007"),TEXT("rock_wall_07"),TEXT("rough_concrete"),
+        TEXT("broken_brick_wall"),TEXT("whitewashed_brick"),TEXT("damaged_plaster"),
+        TEXT("worn_cracked_plaster"),TEXT("rock_wall_10"),TEXT("old_stone_wall_02"),
+    };
+    static const TCHAR* const Soffit[]={
+        TEXT("brushed_concrete_03"),TEXT("concrete_layers"),TEXT("concrete_wall_001"),
+        TEXT("concrete_wall_003"),TEXT("concrete_layers_02"),TEXT("cracked_concrete"),
+        TEXT("concrete_wall_004"),TEXT("concrete_wall_005"),TEXT("concrete_wall_006"),
+        TEXT("concrete_wall_008"),TEXT("concrete_wall_009"),TEXT("plaster_stone_wall_02"),
+        TEXT("brushed_concrete_04"),TEXT("rough_plaster_broken"),TEXT("rusty_metal_grid"),
+        TEXT("white_plaster_rough_01"),TEXT("stone_brick_wall_001"),TEXT("old_stone_wall"),
+    };
     Underworks::Layout([&](int X,int Y,int Z,int W,int D,int H,Underworks::Gate Barrier)
     {
+        // The four continuous exterior walls are built in room-sized spans below.
+        if (W==9600 || D==4240) return;
         const FVector Size(W,D,H);
         auto* A=Fixture(FVector(X,Y,Z),Size,Barrier!=Underworks::Open ? Safety : X>5500 ? Stone : Iron);
         if (Barrier!=Underworks::Open)
@@ -64,8 +90,7 @@ void AExpeditionGameMode::BuildComplex()
             DoorRules.Add(int(Barrier));
             for (int Side:{-1,1}) Detail(FVector(X,Y+Side*202,180),{70,26,360},Safety);
         }
-        else NamarraFinish::Apply(A,X>=5500 ? TEXT("rough_concrete") :
-            Y>700 ? TEXT("whitewashed_brick") : Y< -700 ? TEXT("factory_brick") : TEXT("wood_textured_concrete"),335);
+        else NamarraFinish::Apply(A,Lining[Underworks::Room(X,Y)],335);
     });
     for (int i=0;i<18;++i)
     {
@@ -73,10 +98,13 @@ void AExpeditionGameMode::BuildComplex()
         const FVector Center(Col*1600,(i/6-1)*1400,0);
         const bool Old=Col>=4;
         auto* Floor=Fixture(Center-FVector(0,0,22),{1600,1400,44},Old ? Stone : Iron);
-        const TCHAR* SurfaceKey=i==13 || i==15 ? TEXT("blue_floor_tiles_01") :
-            Old ? TEXT("granite_tile_03") : i>=6 && i<12 ? TEXT("cracked_concrete_02") :
-            i<2 ? TEXT("dirty_concrete") : TEXT("concrete_tiles_02");
-        NamarraFinish::Apply(Floor,SurfaceKey,300);
+        NamarraFinish::Apply(Floor,Deck[i],300);
+        auto* Roof=Fixture(Center+FVector(0,0,408),{1600,1400,56},Iron);
+        NamarraFinish::Apply(Roof,Soffit[i],380);
+        if (i<6 || i>=12)
+            NamarraFinish::Apply(Fixture({Center.X,i<6?-2100.:2100.,190},{1600,40,380},Stone),Lining[i],335);
+        if (Col==0 || Col==5)
+            NamarraFinish::Apply(Fixture({Col==0?-800.:8800.,Center.Y,190},{40,1400,380},Stone),Lining[i],335);
         auto* Lamp=GetWorld()->SpawnActor<APointLight>(Origin+Center+FVector(0,0,310),FRotator::ZeroRotator);
         Lamp->GetLightComponent()->SetMobility(EComponentMobility::Movable);
         Lamp->GetLightComponent()->SetCastShadows(false);
@@ -113,6 +141,29 @@ void AExpeditionGameMode::BuildComplex()
             Part->GetStaticMeshComponent()->SetStaticMesh(Cylinder);
             Part->SetActorRotation(FRotator(0,0,90));
         };
+        // Twin sump pumps. Collision is confined to the raised plinth and motor envelope.
+        for (double X:{7580.,8150.})
+        {
+            Fixture({X,-1950,25},{300,228,50},Stone);
+            Fixture({X,-1980,115},{154,140,130},Iron);
+            ReelPiece({X,-1940,136},166,154,Aqua);
+            ReelPiece({X,-1858,136},175,12,Iron);
+            ReelPiece({X,-1849,136},140,8,Stone);
+            ReelPiece({X,-1841,136},58,12,Iron);
+            for (int Bolt=0;Bolt<12;++Bolt)
+            {
+                const double Angle=Bolt*PI/6.;
+                Detail({X+77*FMath::Cos(Angle),-1849,136+77*FMath::Sin(Angle)},{9,9,9},Safety);
+            }
+            for (int Side:{-1,1})
+            {
+                const double Pipe=X+Side*115;
+                Detail({Pipe,-1980,231},{42,42,192},Aqua);
+                Detail({X+Side*84,-1980,136},{94,42,42},Aqua);
+                for (int Band:{177,190,291}) Detail({Pipe,-1980,double(Band)},{54,54,8},Safety);
+            }
+        }
+        Detail({7865,-1980,328},{1040,56,56},Iron);
         for (int Side:{-1,1})
         {
             const double X=Side>0 ? 3570. : 4900.;
