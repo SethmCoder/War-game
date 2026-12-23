@@ -139,6 +139,52 @@ for package,review in json.loads((root/'ReviewedProps.json').read_text()).items(
             if not ref.startswith(('/Engine/','/Script/')):
                 require(ref in review['packages'],'Undeclared dependency: '+ref)
 
+scenery=runpy.run_path(str(root/'scenery.py'))
+models,_=scenery['catalogue'](root)
+def import_model(key,info):
+    folder=scenery['folder'](key).rstrip('/')
+    package=folder+'/SM_'+key
+    record=root/'Scenery'/'Receipts'/(key+'.json')
+    if record.exists():
+        checked(package,ue.StaticMesh)
+        return
+    require(not assets.does_directory_exist(folder) or not assets.list_assets(folder),
+            'Inspect partial import before retry: '+folder)
+    task=ue.AssetImportTask()
+    for field,value in dict(filename=str(root/'Scenery'/('SM_'+key+'.glb')),
+                            destination_path=folder_for(package),automated=True,
+                            replace_existing=False,save=True).items():
+        task.set_editor_property(field,value)
+    tools.import_asset_tasks([task])
+    loaded=[assets.load_asset(p) for p in assets.list_assets(folder)]
+    meshes=[o for o in loaded if isinstance(o,ue.StaticMesh)]
+    require(len(meshes)==1,'Expected one static mesh: '+folder)
+    mesh=meshes[0]
+    if not assets.does_asset_exist(package):
+        require(assets.rename_loaded_asset(mesh,package),'Cannot normalize mesh path: '+key)
+    require(checked(package,ue.StaticMesh)==mesh,key)
+    slots=mesh.get_editor_property('static_materials')
+    require(len(slots)>=info['materials'] and all(s.get_editor_property('material_interface') for s in slots),
+            'Review missing material slots: '+key)
+    require(any(isinstance(o,ue.Texture2D) for o in loaded),'Missing imported textures: '+key)
+    require(assets.save_directory(folder,only_if_is_dirty=True,recursive=True),'Save failed: '+key)
+    content=Path(ue.Paths.convert_relative_path_to_full(ue.Paths.project_content_dir()))
+    files={}
+    for p in (content/folder[6:]).rglob('*.uasset'):
+        ref='/Game/'+p.relative_to(content).with_suffix('').as_posix()
+        obj=assets.load_asset(ref)
+        require(isinstance(obj,(ue.StaticMesh,ue.MaterialInterface,ue.Texture2D)),'Unexpected asset: '+ref)
+        files[ref]=pipeline['digest'](p)
+    require(package in files,key)
+    for ref in files:
+        for dep in dependencies(ref):
+            require(not dep.startswith('/Game/') or dep in files,'External game dependency: '+dep)
+    record.parent.mkdir(exist_ok=True)
+    record.write_text(json.dumps({'source':info['sha256'],'files':files},sort_keys=True,indent=2))
+
+for key,info in models.items():
+    import_model(key,info)
+pipeline['check']()
 runpy.run_path(str(root/'namarra.py'))['install'](root,paths,rows,build_surface,dependencies)
 receipt=os.environ.get('EXPEDITION_IMPORT_RECEIPT')
 if receipt:

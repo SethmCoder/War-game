@@ -43,6 +43,16 @@ void AExpeditionGameMode::UseCitySite(int32 Index,AExpeditionCharacter* Ward)
     const auto& T=S->CityTrail();
     if (!Aegis::SiteOpen(T,Site)) return;
     const std::string_view Id=Site.Event;
+    if (Site.Type==Aegis::AidCase)
+    {
+        if (S->CompletedObjectives.Contains("City.LabKit") || !Ward->CanCarry("Field dressing",2)) return;
+        Ward->AddItem("Field dressing",2);
+        S->CompletedObjectives.AddUnique("City.LabKit");
+        RefreshCity();
+        Checkpoint();
+        Notify(UTF8_TO_TCHAR(Site.Response));
+        return;
+    }
     if (Site.Type==Aegis::Pump)
     {
         if (!Aegis::PumpAvailable(T,Site,S->CompletedObjectives)) return;

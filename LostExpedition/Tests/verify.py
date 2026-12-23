@@ -46,6 +46,7 @@ axes=set(re.findall(r'AxisName="([^"]+)"',(root/'Config/DefaultInput.ini').read_
 assert axes==set(re.findall(r'BindAxis\("([^"]+)"',cpp))
 subprocess.run([sys.executable,str(root/'Tests/Assets.py')],check=True)
 subprocess.run([sys.executable,str(root/'Tests/NamarraArt.py')],check=True)
+subprocess.run([sys.executable,str(root/'Tests/CityModels.py')],check=True)
 catalog=(source/'ExpeditionAssets.h').read_text()
 island=(source/'IslandEnvironment.cpp').read_text()
 assert 'ExpeditionAssets::Sounds' in island

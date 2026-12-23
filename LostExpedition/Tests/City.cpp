@@ -1,3 +1,4 @@
+#include "../Source/LostExpedition/CityFittings.h"
 #include "../Source/LostExpedition/CityLayout.h"
 #include "../Source/LostExpedition/FieldOps.h"
 #include "../Source/LostExpedition/CityBehavior.h"
@@ -28,11 +29,18 @@ static void Walk()
     };
     SeaRoute::Layout(SeaRoute::AegisDock,emit);
     BuildPlatforms(emit);
+    for(const auto& item:Fittings)
+    {
+        auto zone=Zones[item.Area];
+        emit({double(zone.X+item.X),double(zone.Y+item.Y),zone.Z+item.Z+item.Height*.5},
+            {double(item.Width),double(item.Depth),double(item.Height)},SeaRoute::Steel);
+    }
     for(auto& s:SeaRoute::Sites) if(s.Zone==SeaRoute::AegisDock && s.X!=1860)
         emit({double(s.X),double(s.Y),86},SeaRoute::StationSize,SeaRoute::Orange);
     for(auto& s:Sites){
         auto z=Zones[s.D];
-        emit({double(z.X+s.X),double(z.Y+s.Y),z.Z+90.},{74,84,180},SeaRoute::Orange);
+        if(s.Type==AidCase) emit({double(z.X+s.X),double(z.Y+s.Y),z.Z+85.5},{54,36,11},SeaRoute::White);
+        else emit({double(z.X+s.X),double(z.Y+s.Y),z.Z+90.},{74,84,180},SeaRoute::Orange);
     }
     std::queue<std::pair<int,int>> q;
     q.emplace(36,190);

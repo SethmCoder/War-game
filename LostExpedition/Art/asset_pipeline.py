@@ -85,6 +85,7 @@ def sources(root=ART):
     media = {p.relative_to(root).as_posix() for p in root.rglob('*')
              if p.is_file() and p.suffix.lower() not in ('.md','.py','.pyc','.csv','.json') and not p.name.startswith('.')}
     seen.update(runpy.run_path(str(ART/"field_kit.py"))["verify"](root))
+    seen.update(runpy.run_path(str(ART/'scenery.py'))['check'](root)[0])
     require(media==seen, 'Unreviewed or missing media: '+str(media^seen))
     return accepted
 
@@ -132,6 +133,7 @@ def check(root=ART):
     allowed |= {legacy(p) for p in allowed}
     if (root.parent/'NamarraArt').is_dir():
         allowed.update(runpy.run_path(str(ART/'namarra.py'))['packages'](root))
+    allowed.update(runpy.run_path(str(ART/'scenery.py'))['check'](root)[1])
     if cot:
         allowed.update(reviewed[COT]['packages'])
     for path in content.rglob('*'):

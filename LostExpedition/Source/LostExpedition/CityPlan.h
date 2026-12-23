@@ -13,7 +13,7 @@ namespace Aegis
     inline constexpr Crossing Bridges[]={{Cargo,Hub},{Hub,Residential},{Hub,Industry},{Hub,Military},
         {Residential,Aviation},{Aviation,Military},{Industry,Research},{Military,Research},
         {Research,Lower},{Military,Defense},{Defense,Lower}};
-    enum Kind { RecordFile, Contact, Control, Quiet, Range, Evac, Exit, Optional, Witness, Pump };
+    enum Kind { RecordFile, Contact, Control, Quiet, Range, Evac, Exit, Optional, Witness, Pump, AidCase };
     struct Site { District D; int X,Y; const char* Event; const char* Name; Kind Type; const char* Response; };
     inline constexpr Site Sites[]={
         {Hub,-900,-840,"Dispatch","Routing register",RecordFile,"A transit stamp appears on restricted freight."},
@@ -76,7 +76,8 @@ namespace Aegis
         {Lower,0,1380,"Photo","Old gallery marks",Optional,"Gallery marks"},
         {Industry,0,-1420,"Photo","Freight stamps",Optional,"Freight stamps"},
         {Lower,-1350,-650,"City.PumpA","Intake A",Pump,"Intake sealed. Start the discharge pump across the yellow crossing."},
-        {Lower,1350,710,"City.PumpB","Discharge B",Pump,"Discharge running. The lower gallery is safe to cross."}
+        {Lower,1350,710,"City.PumpB","Discharge B",Pump,"Discharge running. The lower gallery is safe to cross."},
+        {Research,995,465,"City.LabKit","Laboratory first aid",AidCase,"Recovered two sterile field dressings."}
     };
     inline constexpr int SiteCount=sizeof(Sites)/sizeof(Site);
     inline const Step* FindStep(std::string_view Id)

@@ -19,6 +19,13 @@ FExpeditionPrompt ACitySite::GetPrompt_Implementation(AExpeditionCharacter* Play
         Site.Type==Aegis::Evac ? TEXT("Lead to safety") : Site.Type==Aegis::Contact || Site.Type==Aegis::Witness ? TEXT("Speak") :
         Site.Type==Aegis::Optional ? TEXT("Photograph") : Site.Type==Aegis::Exit ? TEXT("Cast off") : TEXT("Use"));
     Info.bAvailable=Aegis::SiteOpen(Trail,Site) && Site.Type!=Aegis::Range;
+    if (Site.Type==Aegis::AidCase)
+    {
+        Info.Action=FText::FromString(TEXT("Take two dressings"));
+        Info.bAvailable &= !State->CompletedObjectives.Contains("City.LabKit") && Player->CanCarry("Field dressing",2);
+        if (!Info.bAvailable) Info.Reason=FText::FromString(TEXT("Make room for two dressings"));
+        return Info;
+    }
     if (Site.Type==Aegis::Pump)
     {
         Info.bAvailable=Aegis::PumpAvailable(Trail,Site,State->CompletedObjectives);

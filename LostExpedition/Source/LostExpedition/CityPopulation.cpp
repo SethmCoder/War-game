@@ -1,5 +1,7 @@
 #include "ExpeditionGameMode.h"
 #include "CityRelief.h"
+#include "CityFittings.h"
+#include "ExpeditionScenery.h"
 #include "Components/PointLightComponent.h"
 #include "Engine/PointLight.h"
 #include "Components/LightComponent.h"
@@ -54,6 +56,16 @@ void AExpeditionGameMode::BuildCity()
         auto* Part=CastChecked<ACitySite>(Fixture(SiteAt(i),Plate ? FVector(24,138,180) : FVector(74,84,180),
             Plate ? FLinearColor(.9,.05,.025) : S.Type==Aegis::Quiet ? FLinearColor(.2,.63,.53) :
             S.Type==Aegis::RecordFile ? FLinearColor(.75,.76,.59) : FLinearColor(.88,.43,.095),i));
+        if (S.Type==Aegis::AidCase)
+        {
+            Part->SetActorScale3D(FVector(.54,.36,.11));
+            Part->AddActorWorldOffset(FVector(0,0,-4.5));
+            if (!FExpeditionScenery::Mount(Part->GetStaticMeshComponent(),TEXT("medical_box")))
+                FieldKit::Attach(Part->GetStaticMeshComponent(),"TraumaCase");
+            Part->Index=i;
+            CityPoints.Add(Part);
+            continue;
+        }
         if (S.Type==Aegis::Witness)
         {
             auto* Person=GetWorld()->SpawnActor<AArchiveGuard>();
@@ -183,6 +195,23 @@ void AExpeditionGameMode::BuildCity()
         Watch.Add(Guard);
         SeaActors.Add(Guard);
     }
+    for (const auto& Item:Aegis::Fittings)
+    {
+        const FVector Size(Item.Width,Item.Depth,Item.Height);
+        auto* Prop=Fixture(Deck(Item.Area)+FVector(Item.X,Item.Y,Item.Z+Size.Z*.5),Size,FLinearColor(.23,.28,.27));
+        auto* Proxy=Prop->GetStaticMeshComponent();
+        if (!FExpeditionScenery::Mount(Proxy,UTF8_TO_TCHAR(Item.Model)))
+        {
+            UE_LOG(LogTemp,Warning,TEXT("Aegis missing fitted mesh: %s"),UTF8_TO_TCHAR(Item.Model));
+            Prop->SetActorHiddenInGame(true);
+            continue;
+        }
+        Prop->Tags.AddUnique("CityFitting");
+        if (Item.Z<200) Proxy->SetCollisionProfileName(TEXT("BlockAllDynamic"));
+        TArray<UStaticMeshComponent*> Parts;
+        Prop->GetComponents(Parts);
+        for (auto* Piece:Parts) if (Piece!=Proxy) Piece->SetCullDistance(4600.f);
+    }
     // Emergency shutters leave the screened bypass walkable.
     Blackouts.Add(Fixture(Deck(Aegis::Residential)+FVector(0,1540,132),{485,42,264},FLinearColor(.5,.11,.028)));
     // The old range is scenery only. The live mission uses the separate sentry controller.
@@ -268,6 +297,7 @@ void AExpeditionGameMode::RefreshCity()
     {
         const auto& Site=Aegis::Sites[Point->Index];
         const bool Visible=Aegis::SiteOpen(T,Site) &&
+            (Site.Type!=Aegis::AidCase || !S->CompletedObjectives.Contains("City.LabKit")) &&
             (Site.Type!=Aegis::Witness || !S->CompletedObjectives.Contains(FName(UTF8_TO_TCHAR(Site.Event)))) && !(Site.Type==Aegis::Evac &&
             S->CompletedObjectives.Contains(std::string_view(Site.Event)=="Clinic" ? FName("Evac.Clinic") : FName("Evac.Homes")));
         if (Site.Type==Aegis::Pump)
@@ -285,7 +315,14 @@ void AExpeditionGameMode::RefreshCity()
     const bool Alert=S->CompletedObjectives.Contains("City.Alert");
     if (T.Has("Saran") && !T.Has("Regroup")) { bWaiting=false; TrailMarks.Reset(); }
     for (AActor* Actor:SeaActors)
+    {
         if (Actor->ActorHasTag("CitySign")) Actor->SetActorHiddenInGame(Escaped);
+        if (Actor->ActorHasTag("CityFitting"))
+        {
+            Actor->SetActorHiddenInGame(Escaped);
+            Actor->SetActorEnableCollision(!Escaped);
+        }
+    }
     if (LinkLamp) LinkLamp->SetActorHiddenInGame(Escaped || !T.Has("Board"));
     for (int j=0;j<Watch.Num();++j)
     {

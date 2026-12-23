@@ -47,6 +47,7 @@ namespace Aegis
     }
     inline bool SiteOpen(const Trail& T,const Site& S)
     {
+        if (S.Type==AidCase) return T.Mission>=2 && T.Mission<=MissionCount;
         if (S.Type==Pump) return T.World.Flooded && T.Mission<=MissionCount;
         if (S.Type!=Witness) return Ready(T,S);
         const auto* V=WitnessFor(S.Event);
