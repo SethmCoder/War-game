@@ -164,7 +164,7 @@ void AExpeditionPlayerController::Restore(int32 Slot)
 {
     auto* Raid = GetWorld()->GetAuthGameMode<AExpeditionGameMode>();
     if (!Raid || Raid->InScene() || Panel=="Settings" || Panel=="Confirm" || Panel=="Board") return;
-    if (Panel!="Title" && Slot<2 && GetGameInstance<UExpeditionGameInstance>()->ChapterOnly()) Slot+=2;
+    if (Slot<2) Slot+=2;
     if (!GetGameInstance<UExpeditionGameInstance>()->LoadCampaign(Cast<AExpeditionCharacter>(GetPawn()),Slot))
     {
         Raid->Feedback = TEXT("No valid save in this slot");
@@ -178,7 +178,7 @@ void AExpeditionPlayerController::Restore(int32 Slot)
     if (Campaign->CampaignPart()==5) return;
     if (Campaign->CompletedObjectives.Contains("DB.Depart")) { Raid->BeginJoint(); return; }
     if (Campaign->CampaignPart()==4) return;
-    if (Campaign->CompletedObjectives.Contains("HC.Exit")) { Raid->BeginDesert(); return; }
+    if (Campaign->CompletedObjectives.Contains("HC.Exit")) { ShowPanel("Title"); Raid->Feedback=TEXT("The Hidden Complex complete"); return; }
     if (Campaign->CampaignPart()==3) return;
     if (GetGameInstance<UExpeditionGameInstance>()->CityTrail().Has("Depart"))
         Raid->StartCityShot(Aegis::MissionCount,"Depart");

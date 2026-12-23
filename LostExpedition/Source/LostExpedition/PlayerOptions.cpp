@@ -37,7 +37,7 @@ void AExpeditionPlayerController::BeginPlay()
 void AExpeditionPlayerController::ContinueGame()
 {
     if (Panel!="Title") return;
-    const int32 Slot=GetGameInstance<UExpeditionGameInstance>()->LatestSlot();
+    const int32 Slot=GetGameInstance<UExpeditionGameInstance>()->LatestSlot(2);
     if (Slot>=0) Restore(Slot);
     else if (auto* Raid=GetWorld()->GetAuthGameMode<AExpeditionGameMode>())
         Raid->Feedback=TEXT("No valid save yet. Press Enter to start.");

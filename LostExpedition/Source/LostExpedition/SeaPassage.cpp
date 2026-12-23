@@ -3,6 +3,7 @@
 #include "ExpeditionCharacter.h"
 #include "ExpeditionPlayerController.h"
 #include "SeaStation.h"
+#include "ComplexEntry.h"
 #include "ArchiveGuard.h"
 #include "IslandRules.h"
 #include "Namarra.h"
@@ -161,10 +162,15 @@ void AExpeditionGameMode::StartDeadCalm()
     Hale->Gun.Loaded=Hale->Gun.Spare=0;
     GetGameInstance<UExpeditionGameInstance>()->Records.Recover();
     Hale->Health=Hale->Stamina=100;
+    auto* EntryState=GetGameInstance<UExpeditionGameInstance>();
+    if (!Underworks::Departure([&](const char* Key){return EntryState->RecordCampaignEvent(UTF8_TO_TCHAR(Key));}))
+    {
+        Feedback=TEXT("Could not initialize the departure record");
+        return;
+    }
+    EntryState->CompletedObjectives.AddUnique("HC.Arrived");
     SyncWorld();
-    MoveToDeck(Hale);
-    Checkpoint();
-    StartCityShot(1,"Arrival");
+    BeginComplex();
 }
 
 void AExpeditionGameMode::UseStation(SeaRoute::Point Id,AExpeditionCharacter* Hale)

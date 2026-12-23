@@ -47,6 +47,17 @@ void AExpeditionGameMode::UseComplex(int Index,AExpeditionCharacter* Ward)
     const auto& Site=Sites[Index];
     const FVector At=ComplexSites[Index]->GetActorLocation();
     if (FVector::Dist(At,Ward->GetActorLocation())>(Index==Underworks::Photograph ? 2600 : 360)) return;
+    if (Dial(Index))
+    {
+        const int Side=Index-WestDial;
+        Advance(Done,Side);
+        SyncComplex();
+        Sound("Receiver",At);
+        Notify(FString::Printf(TEXT("West 04:%02d    /    East 04:%02d    /    Compare at the center console"),
+            Minute(Done,0),Minute(Done,1)));
+        Checkpoint();
+        return;
+    }
     const FString Where=UTF8_TO_TCHAR(Rooms[Room(Site.X,Site.Y)]);
     const FName File(UTF8_TO_TCHAR(Site.File));
     if (Index==Underworks::Photograph)

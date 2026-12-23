@@ -83,7 +83,7 @@ void AExpeditionGameMode::FinishScene()
             PC->PlayerCameraManager->StartCameraFade(1,0,1.25f,FLinearColor::Black,false,false);
     }
     else PC->SetViewTargetWithBlend(PC->GetPawn(),.35f,VTBlend_Cubic,0,true);
-    if (Previous==RaidCombat::Scene::Withdrawal) { BeginDesert(); return; }
+    if (Previous==RaidCombat::Scene::Withdrawal) { if (auto* Controller=Cast<AExpeditionPlayerController>(PC)) Controller->ShowPanel("Title"); return; }
     if (Previous==RaidCombat::Scene::Narrows) { BeginJoint(); return; }
     if (Previous==RaidCombat::Scene::Aftermath)
         if (auto* Controller=Cast<AExpeditionPlayerController>(PC)) Controller->ShowPanel("Title");

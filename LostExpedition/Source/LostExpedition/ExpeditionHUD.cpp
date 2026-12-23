@@ -165,20 +165,17 @@ void AExpeditionHUD::DrawHUD()
         if (PC->Panel == "Title")
         {
             Text(TEXT("THE LOST EXPEDITION"),120,150,3.4);
-            Text(TEXT("OPENING PROLOGUE    /    OPERATION BLACK TIDE"),120,225);
+            Text(TEXT("PART 3    /    THE HIDDEN COMPLEX"),120,225);
             PanelRect(Gold,120*S,271*S,48*S,3*S);
             Button("Continue",TEXT("C       Continue"),111,293,290);
-            Button("Play",TEXT("Enter    New Game"),111,337,290);
+            Button("Play",TEXT("Enter    Start Part 3"),111,337,290);
             Button("Checkpoint",TEXT("F8    Load checkpoint"),111,381,230);
             Button("Manual",TEXT("F9    Load manual save"),380,381,280);
             Button("Settings",TEXT("F1    Settings"),111,425,215);
             Button("Display",TEXT("F11    Fullscreen"),380,425,245);
-            FitText(TEXT("PART 2    /    AEGIS: THE FLOATING CITY"),762,262,418,1.22f,Gold);
-            Button("DeadCalm",TEXT("Start Dead Calm"),753,294,370);
-            Button("SeaResume",TEXT("Resume chapter"),753,338,370);
-            FitText(TEXT("Chapter saves are separate from the campaign."),762,399,402,1.08f,Paper);
-            Button("Namarra",TEXT("Start Part 1   /   Namarra"),753,441,395);
-            FitText(TEXT("Starts at the briefing and writes a checkpoint."),762,496,405,1.0f,Paper);
+            FitText(TEXT("BLIND SOUNDING"),762,262,418,1.22f,Gold);
+            FitText(TEXT("Enter through the intake. Find the rail lock."),762,316,415,1.f,Paper);
+            FitText(TEXT("Part 3 has its own checkpoints and saves."),762,366,418,1.f,Paper);
             Button("Leave",TEXT("Q    Exit game"),111,469,210);
             Text(Raid->Feedback,120,560,1.15);
             return;

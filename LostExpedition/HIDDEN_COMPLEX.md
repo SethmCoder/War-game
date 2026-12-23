@@ -32,3 +32,7 @@ The existing field kit supplies the named props. Walls, rails, cable runs, guide
 Production needs cleared modular underground architecture, aged masonry and wet materials, a passenger lift and moving doors, industrial laboratory instruments, water and dust effects, character rigs and performances, filmed or animated inserts, voice sessions and mechanical ambience. Check scale, collision, skeleton retargeting, materials, texture budgets, LODs and licensing before import. No external assets were acquired.
 
 Run python3 Tests/verify.py --sanitize from Unreal. Tests/Complex.cpp exercises both access methods, both crisis decisions, reversed document orders, optional records, invalid states and wall clearance. It reconstructs flags in memory. It cannot validate Unreal serialization, rendering, sound, AI movement or actual character collision. The grid omits separate furniture and the moving lift.
+
+## Clock station acceptance
+
+At Two First Shots, copy both orders in either sequence. Read the field-copy receipt timestamps. The side clocks in Command advance a minute per interaction and wrap after 04:14. Save after setting one clock and reload. Check the physical display and the prompt agree. Verify a wrong setting leaves the center console locked. At West 04:13 and East 04:12, compare the records. Checkpoint, reload and confirm the flood persists without resetting the clocks. Repeat with a pre-update save made after comparison. Inspect both wire transports in Signals and Screening and check the floor transitions at the rail trench.

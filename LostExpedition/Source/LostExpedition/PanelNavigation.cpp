@@ -28,7 +28,7 @@ void AExpeditionPlayerController::Back()
 void AExpeditionPlayerController::MoveFocus(int32 Step)
 {
     TArray<FName> Buttons;
-    if (Panel=="Title") Buttons={"Continue","Play","Namarra","DeadCalm","SeaResume","Checkpoint","Manual","Settings","Display","Leave"};
+    if (Panel=="Title") Buttons={"Continue","Play","Checkpoint","Manual","Settings","Display","Leave"};
     else if (Panel=="Board")
     {
         Buttons={"Back","Records"};
@@ -120,7 +120,7 @@ void AExpeditionPlayerController::Activate(FName Id)
     {
         if (auto* Raid=GetWorld()->GetAuthGameMode<AExpeditionGameMode>())
         {
-            if (Id=="DeadCalm") Raid->StartDeadCalm(); else Raid->StartRaid(Id=="Namarra");
+            Raid->StartDeadCalm();
             CloseMenu();
         }
     }
