@@ -36,3 +36,7 @@ Run python3 Tests/verify.py --sanitize from Unreal. Tests/Complex.cpp exercises 
 ## Clock station acceptance
 
 At Two First Shots, copy both orders in either sequence. Read the field-copy receipt timestamps. The side clocks in Command advance a minute per interaction and wrap after 04:14. Save after setting one clock and reload. Check the physical display and the prompt agree. Verify a wrong setting leaves the center console locked. At West 04:13 and East 04:12, compare the records. Checkpoint, reload and confirm the flood persists without resetting the clocks. Repeat with a pre-update save made after comparison. Inspect both wire transports in Signals and Screening and check the floor transitions at the rail trench.
+
+## Pump gallery and surfaces
+
+Check all 18 bays after material import. Each has a separate floor, perimeter lining and overhead finish. Inspect the twin sump motors against the south wall of Pumps. During the flood, listen for the mechanical knock in Conduit and Pumps. Resolve either branch and check that it stops after recovery and reload. The sound uses the existing Impact cue. The motors are static.
