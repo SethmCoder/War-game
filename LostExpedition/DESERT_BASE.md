@@ -42,3 +42,8 @@ The runway, terminal buildings and aircraft use runtime geometry and existing fi
 - Environment needs detailed desert terrain, sand and rock materials, hardened shelters, service interiors, vehicles and airfield lighting. Review dependencies, licenses, scale, materials, LODs, collision, performance and visibility in UE before approving replacements. No marketplace downloads or purchases were made.
 
 Run python3 Tests/verify.py --sanitize in Unreal on a host with clang++, Python and Pillow. Tests/Desert.cpp exercises the independent rules, simulated inputs and flag reconstruction. Editor serialization, actual bindings, cinematic framing, engine audio, runtime collisions and packaged performance require the engine acceptance pass above.
+
+## Standalone route and art checks
+
+In the standalone project choose Start Part 4 instead of loading Part 3. This route assumes the service bypass and crew rescue. Check the isolated saves and return to title after North Narrows. In Full, verify the transition into the joint operation instead.
+Inspect runway threshold keys, shoulders and the two different ramp surfaces. Check the cockpit camera against the seat, canopy slide and independent propeller rotation. The aircraft uses procedural primitive shapes. Test collision while boarding and frame times over the valley on target hardware.

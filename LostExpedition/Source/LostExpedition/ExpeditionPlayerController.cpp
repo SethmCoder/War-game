@@ -176,7 +176,7 @@ void AExpeditionPlayerController::Restore(int32 Slot)
     CloseMenu();
     auto* Campaign=GetGameInstance<UExpeditionGameInstance>();
     if (Campaign->CampaignPart()==5) return;
-    if (Campaign->CompletedObjectives.Contains("DB.Depart")) { Raid->BeginJoint(); return; }
+    if (Campaign->CompletedObjectives.Contains("DB.Depart")) { ShowPanel("Title"); Raid->Feedback=TEXT("Desert Base complete"); return; }
     if (Campaign->CampaignPart()==4) return;
     if (Campaign->CompletedObjectives.Contains("HC.Exit")) { ShowPanel("Title"); Raid->Feedback=TEXT("The Hidden Complex complete"); return; }
     if (Campaign->CampaignPart()==3) return;

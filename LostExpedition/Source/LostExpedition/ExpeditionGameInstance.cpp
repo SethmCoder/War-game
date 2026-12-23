@@ -24,7 +24,7 @@ namespace
 {
     FString SlotName(int32 Slot,int32 Copy,int32 Generation=ExpeditionDisk::Current)
     {
-        return FString::Printf(TEXT("HiddenComplexEdition_%s%d%s"),Generation<4 ? TEXT("") : Generation==4 ? TEXT("v4_") : TEXT("v5_"),Slot,Copy ? TEXT("_backup") : TEXT(""));
+        return FString::Printf(TEXT("DesertBaseEdition_%s%d%s"),Generation<4 ? TEXT("") : Generation==4 ? TEXT("v4_") : TEXT("v5_"),Slot,Copy ? TEXT("_backup") : TEXT(""));
     }
 
     UExpeditionSaveGame* ReadCopy(int32 Slot,int32 Copy,int32 Generation=ExpeditionDisk::Current)

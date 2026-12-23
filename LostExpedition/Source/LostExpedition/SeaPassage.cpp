@@ -4,6 +4,7 @@
 #include "ExpeditionPlayerController.h"
 #include "SeaStation.h"
 #include "ComplexEntry.h"
+#include "DesertEntry.h"
 #include "ArchiveGuard.h"
 #include "IslandRules.h"
 #include "Namarra.h"
@@ -168,9 +169,13 @@ void AExpeditionGameMode::StartDeadCalm()
         Feedback=TEXT("Could not initialize the departure record");
         return;
     }
-    EntryState->CompletedObjectives.AddUnique("HC.Arrived");
+    if (!DryLake::PrepareStrip(EntryState->CompletedObjectives))
+    {
+        Feedback=TEXT("Missing Desert Base prerequisites");
+        return;
+    }
+    BeginDesert();
     SyncWorld();
-    BeginComplex();
 }
 
 void AExpeditionGameMode::UseStation(SeaRoute::Point Id,AExpeditionCharacter* Hale)

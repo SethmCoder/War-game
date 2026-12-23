@@ -84,7 +84,7 @@ void AExpeditionGameMode::FinishScene()
     }
     else PC->SetViewTargetWithBlend(PC->GetPawn(),.35f,VTBlend_Cubic,0,true);
     if (Previous==RaidCombat::Scene::Withdrawal) { if (auto* Controller=Cast<AExpeditionPlayerController>(PC)) Controller->ShowPanel("Title"); return; }
-    if (Previous==RaidCombat::Scene::Narrows) { BeginJoint(); return; }
+    if (Previous==RaidCombat::Scene::Narrows) { if(auto* Controller=Cast<AExpeditionPlayerController>(PC)) Controller->ShowPanel("Title"); return; }
     if (Previous==RaidCombat::Scene::Aftermath)
         if (auto* Controller=Cast<AExpeditionPlayerController>(PC)) Controller->ShowPanel("Title");
 }

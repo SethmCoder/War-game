@@ -165,17 +165,17 @@ void AExpeditionHUD::DrawHUD()
         if (PC->Panel == "Title")
         {
             Text(TEXT("THE LOST EXPEDITION"),120,150,3.4);
-            Text(TEXT("PART 3    /    THE HIDDEN COMPLEX"),120,225);
+            Text(TEXT("PART 4    /    DESERT BASE"),120,225);
             PanelRect(Gold,120*S,271*S,48*S,3*S);
             Button("Continue",TEXT("C       Continue"),111,293,290);
-            Button("Play",TEXT("Enter    Start Part 3"),111,337,290);
+            Button("Play",TEXT("Enter    Start Part 4"),111,337,290);
             Button("Checkpoint",TEXT("F8    Load checkpoint"),111,381,230);
             Button("Manual",TEXT("F9    Load manual save"),380,381,280);
             Button("Settings",TEXT("F1    Settings"),111,425,215);
             Button("Display",TEXT("F11    Fullscreen"),380,425,245);
-            FitText(TEXT("BLIND SOUNDING"),762,262,418,1.22f,Gold);
-            FitText(TEXT("Enter through the intake. Find the rail lock."),762,316,415,1.f,Paper);
-            FitText(TEXT("Part 3 has its own checkpoints and saves."),762,366,418,1.f,Paper);
+            FitText(TEXT("SALT ROAD"),762,262,418,1.22f,Gold);
+            FitText(TEXT("Inspect the ridge post. Earn flight clearance."),762,316,415,1.f,Paper);
+            FitText(TEXT("Part 4 has its own checkpoints and saves."),762,366,418,1.f,Paper);
             Button("Leave",TEXT("Q    Exit game"),111,469,210);
             Text(Raid->Feedback,120,560,1.15);
             return;
