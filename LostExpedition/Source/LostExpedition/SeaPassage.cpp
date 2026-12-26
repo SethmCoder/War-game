@@ -174,8 +174,8 @@ void AExpeditionGameMode::StartDeadCalm()
         Feedback=TEXT("Missing Desert Base prerequisites");
         return;
     }
-    BeginDesert();
     SyncWorld();
+    BeginDesert();
 }
 
 void AExpeditionGameMode::UseStation(SeaRoute::Point Id,AExpeditionCharacter* Hale)
