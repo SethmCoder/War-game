@@ -4684,5 +4684,313 @@
       "md5": "ebf5f5591134bb61c1081812b275937e",
       "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rocks_ground_04/rocks_ground_04_ao_2k.jpg"
     }
+  },
+  "concrete_pavers": {
+    "diff": {
+      "size": 3086820,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_pavers/concrete_pavers_diff_2k.jpg",
+      "md5": "3d816c59181f0a67d194b33aa22d0cb0"
+    },
+    "nor_dx": {
+      "size": 3685483,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_pavers/concrete_pavers_nor_dx_2k.jpg",
+      "md5": "4eff58d48f33dca6161136260a164ac0"
+    },
+    "rough": {
+      "size": 1324873,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_pavers/concrete_pavers_rough_2k.jpg",
+      "md5": "4bda2eeae3a96417364e148ae731d7fd"
+    },
+    "ao": {
+      "size": 2554098,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_pavers/concrete_pavers_ao_2k.jpg",
+      "md5": "0a6fd78b540b2666bd6f9b2ea11b2b47"
+    }
+  },
+  "concrete_pavers_02": {
+    "diff": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_pavers_02/concrete_pavers_02_diff_2k.jpg",
+      "md5": "6d09ccc09effb4ca561bb37324c49b15",
+      "size": 3187581
+    },
+    "nor_dx": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_pavers_02/concrete_pavers_02_nor_dx_2k.jpg",
+      "md5": "74db74f0e9fa7a10d0fb05c1a4945ba5",
+      "size": 3358075
+    },
+    "rough": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_pavers_02/concrete_pavers_02_rough_2k.jpg",
+      "md5": "b6e06cf8e86192d189c2b320b234640e",
+      "size": 1639441
+    },
+    "ao": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_pavers_02/concrete_pavers_02_ao_2k.jpg",
+      "md5": "c13fe8a76d12c3f9f8e8954f45060e48",
+      "size": 1696865
+    }
+  },
+  "concrete_pavers_03": {
+    "diff": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_pavers_03/concrete_pavers_03_diff_2k.jpg",
+      "md5": "1dd04e67b2dd5aed7f838691ea603b17",
+      "size": 3340287
+    },
+    "nor_dx": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_pavers_03/concrete_pavers_03_nor_dx_2k.jpg",
+      "md5": "331ab3e1ae48e1f3874ec153260c016e",
+      "size": 2581577
+    },
+    "rough": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_pavers_03/concrete_pavers_03_rough_2k.jpg",
+      "md5": "f5bea84710ed39ef803fb68922a80375",
+      "size": 906758
+    },
+    "ao": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_pavers_03/concrete_pavers_03_ao_2k.jpg",
+      "md5": "13f878983b6ebdb960275da61b274743",
+      "size": 2427012
+    }
+  },
+  "rock_embedded_concrete": {
+    "diff": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_embedded_concrete/rock_embedded_concrete_diff_2k.jpg",
+      "md5": "ce7505e8b61277b0338a2b0ad7cca4ce",
+      "size": 3060966
+    },
+    "nor_dx": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_embedded_concrete/rock_embedded_concrete_nor_dx_2k.jpg",
+      "md5": "aebb0c003f8ade9d3244551438879544",
+      "size": 3652704
+    },
+    "rough": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_embedded_concrete/rock_embedded_concrete_rough_2k.jpg",
+      "md5": "3f0d18e3f609feacd263d394d4f0a4c9",
+      "size": 1908762
+    },
+    "ao": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_embedded_concrete/rock_embedded_concrete_ao_2k.jpg",
+      "md5": "0941db26f6dd8c2c94a703f77ead9922",
+      "size": 2371190
+    }
+  },
+  "rock_embedded_concrete_wall": {
+    "diff": {
+      "size": 3518137,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_embedded_concrete_wall/rock_embedded_concrete_wall_diff_2k.jpg",
+      "md5": "d877755a967d21b72cd14b26a3f2eafc"
+    },
+    "nor_dx": {
+      "size": 4299845,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_embedded_concrete_wall/rock_embedded_concrete_wall_nor_dx_2k.jpg",
+      "md5": "2055cd3b45fcc64f794bde46f46cb0fb"
+    },
+    "rough": {
+      "size": 2102004,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_embedded_concrete_wall/rock_embedded_concrete_wall_rough_2k.jpg",
+      "md5": "931c0d1e637da488a8abb2620820ff7c"
+    },
+    "ao": {
+      "size": 3017113,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_embedded_concrete_wall/rock_embedded_concrete_wall_ao_2k.jpg",
+      "md5": "c71dc084755ae6d444e2bcba7bc1d67c"
+    }
+  },
+  "rock_embedded_floor": {
+    "diff": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_embedded_floor/rock_embedded_floor_diff_2k.jpg",
+      "md5": "5138ffd48c09c6ca624a8ad445c3375b",
+      "size": 2928635
+    },
+    "nor_dx": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_embedded_floor/rock_embedded_floor_nor_dx_2k.jpg",
+      "md5": "4617bd761a82664d50b539a8914d6cc0",
+      "size": 3509579
+    },
+    "rough": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_embedded_floor/rock_embedded_floor_rough_2k.jpg",
+      "md5": "c12002625e02a2eaa2c661282582726d",
+      "size": 2930548
+    },
+    "ao": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_embedded_floor/rock_embedded_floor_ao_2k.jpg",
+      "md5": "c0a35ca05ea62cc37a1575c2d4d5920c",
+      "size": 2489885
+    }
+  },
+  "rough_block_wall": {
+    "diff": {
+      "size": 2148887,
+      "md5": "6347b7a3ed4853c609c87ddbbdc1d20c",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rough_block_wall/rough_block_wall_diff_2k.jpg"
+    },
+    "nor_dx": {
+      "size": 3427705,
+      "md5": "038189d300ab8ea3655c099dd70991d7",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rough_block_wall/rough_block_wall_nor_dx_2k.jpg"
+    },
+    "rough": {
+      "size": 1040509,
+      "md5": "d72ba325d60a821afde2c716f0e2cbcb",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rough_block_wall/rough_block_wall_rough_2k.jpg"
+    },
+    "ao": {
+      "size": 1712740,
+      "md5": "2de085e7efd1612f6dddd8fed9fddff5",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rough_block_wall/rough_block_wall_ao_2k.jpg"
+    }
+  },
+  "clay_roof_tiles": {
+    "diff": {
+      "size": 3143097,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_roof_tiles/clay_roof_tiles_diff_2k.jpg",
+      "md5": "db3af307862135184ddc5d3ac186e56d"
+    },
+    "nor_dx": {
+      "size": 4061666,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_roof_tiles/clay_roof_tiles_nor_dx_2k.jpg",
+      "md5": "ad8d907dcfd9807764484b2b253ad314"
+    },
+    "rough": {
+      "size": 1055124,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_roof_tiles/clay_roof_tiles_rough_2k.jpg",
+      "md5": "bf45289acbfc5737ad39ad58910596a5"
+    },
+    "ao": {
+      "size": 2313391,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_roof_tiles/clay_roof_tiles_ao_2k.jpg",
+      "md5": "0e246d5a8d02ef1faf03db32390d61ca"
+    }
+  },
+  "red_brick_03": {
+    "diff": {
+      "size": 2969950,
+      "md5": "df521ebe6c4eb72c3329832acfecd95d",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/red_brick_03/red_brick_03_diff_2k.jpg"
+    },
+    "nor_dx": {
+      "size": 3751134,
+      "md5": "cc25b49d3b26a7f1b9506f60250564a4",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/red_brick_03/red_brick_03_nor_dx_2k.jpg"
+    },
+    "rough": {
+      "size": 1329161,
+      "md5": "18815a721bf7cb485955359204484608",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/red_brick_03/red_brick_03_rough_2k.jpg"
+    },
+    "ao": {
+      "size": 1666638,
+      "md5": "536a233c6f3ae264efc567c96c1a417c",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/red_brick_03/red_brick_03_ao_2k.jpg"
+    }
+  },
+  "plastered_wall_05": {
+    "diff": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/plastered_wall_05/plastered_wall_05_diff_2k.jpg",
+      "md5": "b0c60dfdf51fe0c3f32a41104cafb19c",
+      "size": 2354754
+    },
+    "nor_dx": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/plastered_wall_05/plastered_wall_05_nor_dx_2k.jpg",
+      "md5": "ed159ccfad6f011570dc7c6033db0724",
+      "size": 4336346
+    },
+    "rough": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/plastered_wall_05/plastered_wall_05_rough_2k.jpg",
+      "md5": "ac5451b4fc3be27ecbd19455197af1f8",
+      "size": 801345
+    },
+    "ao": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/plastered_wall_05/plastered_wall_05_ao_2k.jpg",
+      "md5": "2281626a416ce6ce4a8b3915db70b55f",
+      "size": 2767934
+    }
+  },
+  "plaster_grey_04": {
+    "diff": {
+      "size": 1987693,
+      "md5": "0cd020dc1e3bb4511d76176a7e2487ec",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/plaster_grey_04/plaster_grey_04_diff_2k.jpg"
+    },
+    "nor_dx": {
+      "size": 3968604,
+      "md5": "427e7f77a5dc8241ef8fda7caa3dcee7",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/plaster_grey_04/plaster_grey_04_nor_dx_2k.jpg"
+    },
+    "rough": {
+      "size": 1616488,
+      "md5": "11caa54cca2926a8a1c87abf28dfc31a",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/plaster_grey_04/plaster_grey_04_rough_2k.jpg"
+    },
+    "ao": {
+      "size": 1750625,
+      "md5": "224ea65c5b058165f542a50f226c58e7",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/plaster_grey_04/plaster_grey_04_ao_2k.jpg"
+    }
+  },
+  "rough_plaster_03": {
+    "diff": {
+      "size": 2452340,
+      "md5": "29a64deefbcee9ba90ae473f233b45df",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rough_plaster_03/rough_plaster_03_diff_2k.jpg"
+    },
+    "nor_dx": {
+      "size": 3214598,
+      "md5": "8de3b8bc56d1555976659839f8a0ae10",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rough_plaster_03/rough_plaster_03_nor_dx_2k.jpg"
+    },
+    "rough": {
+      "size": 1319956,
+      "md5": "afee5e2e521b4438d28a09f2fc3a3bee",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rough_plaster_03/rough_plaster_03_rough_2k.jpg"
+    },
+    "ao": {
+      "size": 1409601,
+      "md5": "6f089d602cf8102683c9d20e29c52e10",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rough_plaster_03/rough_plaster_03_ao_2k.jpg"
+    }
+  },
+  "red_brick_floor": {
+    "diff": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/red_brick_floor/red_brick_floor_diff_2k.jpg",
+      "md5": "aa11a99bc20359fc742c03fc2cc7dc0e",
+      "size": 2422606
+    },
+    "nor_dx": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/red_brick_floor/red_brick_floor_nor_dx_2k.jpg",
+      "md5": "b2570955bb5eaef35ca59673fdc2abf6",
+      "size": 2565784
+    },
+    "rough": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/red_brick_floor/red_brick_floor_rough_2k.jpg",
+      "md5": "d489f9de35db8000fd1aad6bf9e778fe",
+      "size": 2085553
+    },
+    "ao": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/red_brick_floor/red_brick_floor_ao_2k.jpg",
+      "md5": "71f1a1e1fc70542865193d16f40dead1",
+      "size": 1851278
+    }
+  },
+  "rough_wood": {
+    "diff": {
+      "size": 2223327,
+      "md5": "f5f9c55696f047ceaa49dc97c5aa5526",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rough_wood/rough_wood_diff_2k.jpg"
+    },
+    "nor_dx": {
+      "size": 2437539,
+      "md5": "e6b33aad7be0c95dfffff25a849b04b3",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rough_wood/rough_wood_nor_dx_2k.jpg"
+    },
+    "rough": {
+      "size": 810338,
+      "md5": "832d6d549a8e76c16b9af2586f429d6c",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rough_wood/rough_wood_rough_2k.jpg"
+    },
+    "ao": {
+      "size": 1542203,
+      "md5": "e75813ed06185a5f1cecd4b6e2c082f0",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rough_wood/rough_wood_ao_2k.jpg"
+    }
   }
 }

@@ -1,6 +1,8 @@
 # Part 5 · The Joint Operation
 
-Development source only. This is a separate final chapter following The Expedition. The chapter uses the existing sea-region lifecycle and the two runways at the end of Part 4. No new campaign start shortcut or automatic training grant is included.
+Development source only. This is a separate final chapter following The Expedition. The chapter uses the existing sea-region lifecycle and the two runways at the end of Part 4. The full campaign requires North Narrows. The isolated Part 5 release starts from a reconstructed completed training record, using the service bypass and rescue branch. It never reads or writes campaign saves.
+
+On the eastern strip inspect the clinic and covered quay. Drive the evacuation truck to the amber bay, brake to a stop and check it stays parked after reload. Check the ferry leaves once after securing the pier. Reload and confirm it stays downstream. Open the pump gallery, complete The Final Recollection and test both final switches on separate runs.
 
 ## Windows test pass
 
