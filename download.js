@@ -9,9 +9,10 @@
     const aegis=button.dataset.pack==='aegis';
     const complex=button.dataset.pack==='complex';
     const desert=button.dataset.pack==='desert';
-    const island=desert||complex||aegis||button.dataset.pack==='namarra';
+    const joint=button.dataset.pack==='joint';
+    const island=joint||desert||complex||aegis||button.dataset.pack==='namarra';
     const pack=island||full?window.campaignPacks[button.dataset.pack]:window.expeditionPack;
-    const label=desert?'Desert Base':complex?'The Hidden Complex':aegis?'Aegis':island?'Namarra':full?'The Lost Expedition':'Black Tide';
+    const label=joint?'The Joint Operation':desert?'Desert Base':complex?'The Hidden Complex':aegis?'Aegis':island?'Namarra':full?'The Lost Expedition':'Black Tide';
     const control=new AbortController();
     box.hidden=false;
     bar.hidden=stop.hidden=retry.hidden=true;
@@ -25,7 +26,7 @@
       buttons.forEach(b=>b.disabled=true);
       status.textContent='Choose where to save the complete ZIP.';
       const handle=await window.showSaveFilePicker({
-        suggestedName:desert?'Desert-Base-Part-4-High.zip':complex?'Hidden-Complex-Part-3-High.zip':aegis?'Aegis-Part-2-High.zip':island?'Namarra-Part-1-High.zip':full?'Lost-Expedition-High.zip':'Black-Tide-High.zip',
+        suggestedName:joint?'Joint-Operation-Part-5-High.zip':desert?'Desert-Base-Part-4-High.zip':complex?'Hidden-Complex-Part-3-High.zip':aegis?'Aegis-Part-2-High.zip':island?'Namarra-Part-1-High.zip':full?'Lost-Expedition-High.zip':'Black-Tide-High.zip',
         types:[{description:'ZIP archive',accept:{'application/zip':['.zip']}}]
       });
       window.addEventListener('beforeunload',warn);
