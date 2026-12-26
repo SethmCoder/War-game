@@ -22,6 +22,9 @@ button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:4px}
 #downloads{padding:64px 6vw;background:linear-gradient(117deg,#132826,#071311);border-top:1px solid #ffffff36}
 #downloads h2{font-size:clamp(36px,5vw,72px);line-height:1;margin:22px 0}
 #downloads p{max-width:760px;font-size:16px;text-shadow:none;color:#c2cec7}
+.comparison{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:20px 40px;border-block:1px solid #ffffff30;padding:22px 0;margin-top:26px}
+.comparison dt{color:var(--gold);font:600 17px/1.5 Arial,sans-serif}
+.comparison dd{margin:7px 0 0;color:#c2cec7;font:16px/1.55 Arial,sans-serif}
 .editions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:36px 0 22px}
 .editions article{display:flex;flex-direction:column;border:1px solid #ffffff28;border-top:2px solid var(--gold);background:#091615a8;padding:clamp(18px,3vw,40px);min-width:0}
 .editions article:last-child{grid-column:1/-1}
@@ -50,16 +53,20 @@ button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:4px}
 <div class="small">A third-person military adventure</div>
 <h1>THE LOST<br>EXPEDITION</h1>
 <p>Fourteen went into the Namarra Archipelago. Captain Elias Ward is the only confirmed survivor. The radio log records a revised bearing the team hadn’t yet reported. Find out who changed the expedition’s route.</p>
-<div class="row"><a class="cta" id="part1-zip" href="https://github.com/SethmCoder/War-game/archive/refs/tags/Namarra-Part1-4.zip">Download Part 1 ZIP ↓</a>
+<div class="row"><a class="cta" id="part1-zip" href="https://github.com/SethmCoder/War-game/archive/refs/tags/Namarra-Part1-4.zip">Part 1 · Low ZIP ↓</a>
 <a id="editions" href="#downloads">All downloads ↓</a><button id="download" data-open="release"><svg width="19" height="19" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M0 3L8 2V9H0ZM10 1.8L20 0V9H10ZM0 11H8V18L0 17ZM10 11H20V20L10 18.2Z"/></svg><span>Windows release info</span></button><span class="status">In development</span></div>
 <p class="requirements">Namarra · 911 MB · Unreal Engine 5.5 source<br>Requires compilation before play.</p>
 </section>
 <footer><button data-open="story">Explore the campaign &nbsp; →</button><div><span>NAMARRA ARCHIPELAGO &nbsp; / &nbsp; </span>CONCEPT ART</div></footer>
 </main>
 <section id="downloads" aria-labelledby="downloads-title">
-<div class="small">Development builds &nbsp; / &nbsp; Windows PC</div>
+<div class="small">Unreal Engine 5.5 source &nbsp; / &nbsp; Windows PC</div>
 <h2 id="downloads-title">Choose your download</h2>
-<p>Choose a section or get the full bundle with the latest updates through Part 5. These are Unreal Engine 5.5 source projects for Windows and require compilation.</p>
+<p>Choose one section or get Black Tide and all five parts together. Low and High include the same missions, gameplay code, models and audio for your selection. Both require compilation in Unreal Engine 5.5 before you can play.</p>
+<dl class="comparison">
+<div><dt>Low · 2K textures</dt><dd>Start here for your first build. The ZIP includes the textures you need. The full campaign is 3.13 GB.</dd></div>
+<div><dt>High · 8K source textures</dt><dd>Choose High for higher-resolution art files. Chrome or Edge assembles the ZIP as you download. The full campaign is estimated at 206.88 GB. Allow 440 GB of free disk space for download and extraction.</dd></div>
+</dl>
 <div class="editions">
 <article>
 <small>01 &nbsp; / &nbsp; ONE SECTION</small>
@@ -113,8 +120,8 @@ button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:4px}
 </div>
 <div id="transfer" hidden><output aria-live="polite"></output><progress aria-label="ZIP progress" max="1" value="0" hidden></progress>
 <div><button id="retry" hidden>Retry file</button><button id="cancel" hidden>Cancel download</button></div></div>
-<p class="guide"><strong>Low</strong> &nbsp; Parts 1 and 2 use 220 shared campaign maps at 2K. Part 3 includes only its own 216 surface maps plus core assets. Part 4 includes 416 maps at 2K. Part 5 includes those maps and 56 more. Black Tide uses 2K color and normals with 1K masks. No extra texture download is required.</p>
-<p class="guide"><strong>High</strong> &nbsp; Parts 1 and 2 use the same 220 original 8K maps. Black Tide includes 115. Part 3 adds 216 underground maps. Part 4 adds 416 desert and airfield maps. Part 5 shares those airfields and adds 56 harbor and gallery maps. Full combines all 1,023 once. Each saves as one ZIP. High imports cap color and normal maps at 4K and masks at 2K. Use desktop Chrome or Edge, choose a save location and keep this tab open until the ZIP finishes. For Full High, allow at least 440 GB of free space for the ZIP and extraction, plus room for Unreal.</p>
+<p class="guide"><strong>Texture detail</strong> &nbsp; Low uses 2K maps with 1K masks for Black Tide. High includes 8K originals. The importer caps color and normal maps at 4K and masks at 2K. The full bundle stores shared textures once.</p>
+<p class="guide"><strong>Downloading High</strong> &nbsp; Use desktop Chrome or Edge. Keep this tab open while your browser combines files from GitHub and Poly Haven into one ZIP. High sizes are estimates. Complete High transfers still need testing.</p>
 <p class="guide"><strong>Before you start</strong> &nbsp; Install Visual Studio 2022 with Game development with C++ and the Windows SDK. For the full bundle, read START-HERE.txt at the top level. Keep both folders together. Unreal gameplay and the checkpoint transfer still need testing.</p>
 <a href="#editions">↑ Back to overview</a>
 </section>
