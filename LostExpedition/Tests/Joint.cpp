@@ -1,12 +1,23 @@
 #include "../Source/LostExpedition/JointRules.h"
 #include "../Source/LostExpedition/FieldCatalog.h"
 #include <set>
+#include "../Source/LostExpedition/JointEntry.h"
 #include <cassert>
 struct Flags:std::set<std::string_view>{
+ void AddUnique(const char* id){insert(id);}
  bool Contains(const char* k)const{return count(k)>0;}
 };
 int main(){
  using namespace Narrows;
+ Flags briefing;
+ assert(PrepareBriefing(briefing) && !Read(briefing).Eligible());
+ briefing.insert("JO.Start");
+ assert(Read(briefing).Valid() && Read(briefing).Ready(0));
+ assert(!PrepareBriefing(briefing));
+ assert(FerryX(401400,false,90)==401400);
+ assert(FerryX(401400,true,1)==401820);
+ assert(FerryX(408990,true,.5)==409000);
+ assert(FerryX(409000,true,5)==409000);
  for(int i=0;i<16;i++){
     assert(Find(Posts[i].Id)==i);
     assert(Pack::Find(Posts[i].Title).Action==Pack::Read);

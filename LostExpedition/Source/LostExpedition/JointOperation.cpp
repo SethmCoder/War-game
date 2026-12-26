@@ -1,3 +1,4 @@
+#include "NamarraFinish.h"
 #include "ExpeditionGameMode.h"
 #include "ExpeditionGameInstance.h"
 #include "ExpeditionCharacter.h"
@@ -35,7 +36,7 @@ void AExpeditionGameMode::BuildJoint()
 {
     const FVector Base=SeaOrigin();
     const FLinearColor Concrete(.38,.32,.24),Iron(.08,.13,.15),Blue(.04,.22,.29),Amber(.84,.34,.06);
-    auto Place=[&](FVector At,FVector Size,FLinearColor Color,bool Solid=true,FName Model=NAME_None)->AActor*
+    auto Place=[&](FVector At,FVector Size,FLinearColor Color,bool Solid=true,FName Model=NAME_None)->AStaticMeshActor*
     {
         auto* A=GetWorld()->SpawnActor<AStaticMeshActor>();
         auto* Mesh=A->GetStaticMeshComponent();
@@ -55,22 +56,59 @@ void AExpeditionGameMode::BuildJoint()
     JointProps.Add(Place({403000,5350,130},{620,238,260},Iron,false,"SaltwaterTruck"));
     JointProps.Add(Place({401400,11900,90},{1450,540,180},Iron,false));
     JointProps.Add(Place({396600,9860,156},{110,98,312},Iron,true,"SwitchRack"));
-    for(int Side:{-1,1}) Place({400800,6100+Side*305.,68},{800,28,135},Amber,false);
-    Place({403000,12300,0},{18000,3900,12},Blue,false);
-    Place({401000,10600,18},{4200,970,38},Concrete);
-    Place({401000,7200,0},{19000,680,10},Iron);
+    // The flight corridor stays clear. All new harbor construction is north of the strip.
+    auto Finish=[](AStaticMeshActor* A,const TCHAR* Key){NamarraFinish::Apply(A,Key,320);};
+    const auto State=Narrows::Read(GetGameInstance<UExpeditionGameInstance>()->CompletedObjectives);
+    auto* Ferry=JointProps[4].Get();
+    auto OnDeck=[&](FVector Shift,FVector Size,FLinearColor Paint)
+    {
+        auto* Item=Place(FVector(401400,11900,90)+Shift,Size,Paint,false);
+        Item->AttachToActor(Ferry,FAttachmentTransformRules::KeepWorldTransform);
+        return Item;
+    };
+    Finish(OnDeck({0,0,96},{1400,526,14},Concrete),TEXT("rough_wood"));
+    OnDeck({290,0,208},{360,365,214},Concrete);
+    OnDeck({290,0,263},{372,376,75},Blue);
+    OnDeck({290,0,325},{430,420,26},Iron);
+    OnDeck({180,0,430},{20,20,200},Amber);
+    for(int Side:{-1,1})
+    {
+        OnDeck({0,Side*255.,176},{1390,12,14},Amber);
+        for(int i=-3;i<=3;i++) OnDeck({i*205.,Side*255.,138},{12,12,78},Iron);
+        Place({400800,6100+Side*305.,68},{800,28,135},Amber,false);
+    }
+    if(State.Has(7)) Ferry->SetActorLocation(Base+FVector(409000,11900,90));
+    Place({401000,12300,0},{18000,3900,12},Blue,false);
+    Finish(Place({401000,10600,18},{4200,970,38},Concrete),TEXT("concrete_pavers"));
+    Finish(Place({401000,7200,0},{19000,680,10},Iron),TEXT("concrete_pavers_02"));
+    Finish(Place({403500,5410,0},{7400,1540,9},Concrete,false),TEXT("concrete_pavers_03"));
+    // Open-front clinic and four service bays. Keep the convoy approach unobstructed.
+    const TCHAR* Render[]={TEXT("red_brick_03"),TEXT("plastered_wall_05"),TEXT("plaster_grey_04"),
+                           TEXT("rough_plaster_03"),TEXT("rough_block_wall")};
     for(int i=0;i<5;i++)
     {
-        Place({402200.+i*980,4000,202},{800,620,412},Concrete);
-        Place({402200.+i*980,4410,290},{840,275,28},Blue,false);
+        const double X=402200.+i*980;
+        Finish(Place({X,3705,202},{800,30,412},Concrete),Render[i]);
+        Finish(Place({X,4000,5},{800,620,12},Concrete),TEXT("red_brick_floor"));
+        Finish(Place({X,4000,410},{836,660,28},Concrete),TEXT("clay_roof_tiles"));
+        for(int Side:{-1,1})
+        {
+            Finish(Place({X+Side*385.,4000,202},{30,620,412},Concrete),Render[i]);
+            if(i==1) Place({X+Side*248.,3980,46},{100,216,70},Blue,true,"BarracksCot");
+        }
+        if(i!=1) Place({X-215,3860,126},{190,166,230},Iron,true,"StoresRack");
+        Place({X,4410,290},{840,275,28},Blue,false);
         Place({400000.+i*560,9870,125},{510,220,250},Iron,true,"SteelFreight");
     }
+    Place({403180,4330,362},{115,12,31},Amber,false);
+    Place({403180,4330,362},{31,12,115},Amber,false);
+    Finish(Place({394500,9200,-1},{6000,2200,10},Concrete),TEXT("rock_embedded_floor"));
     Place({407950,5100,560},{250,260,1120},Iron,true,"LatticeMast");
     Place({405000,6220,180},{1300,112,360},Concrete);
     Place({405000,6710,388},{1350,1100,62},Iron);
     for(int Side:{-1,1})
     {
-        Place({394500,9200+Side*1140.,222},{6000,62,448},Concrete);
+        Finish(Place({394500,9200+Side*1140.,222},{6000,62,448},Concrete),TEXT("rock_embedded_concrete_wall"));
         for(int i=0;i<11;++i)
         {
             Place({391900.+i*490,9200+Side*1020.,188},{120,110,376},Iron);
@@ -80,7 +118,7 @@ void AExpeditionGameMode::BuildJoint()
         for(double X:{391500.,397400.}) Place({X,9200+Side*720.,215},{88,800,430},Concrete);
         Place({394500,9200+Side*570.,369},{5750,22,22},Amber,false);
     }
-    Place({394500,9200,465},{6000,2300,52},Iron);
+    Finish(Place({394500,9200,465},{6000,2300,52},Iron),TEXT("rock_embedded_concrete"));
     for(int i=0;i<4;i++)
     {
         auto* Lamp=GetWorld()->SpawnActor<APointLight>(Base+FVector(392300+i*1440,9200,315),FRotator::ZeroRotator);
@@ -132,6 +170,7 @@ void AExpeditionGameMode::SyncJoint()
         JointProps[i]->SetActorHiddenInGame(Open);
         JointProps[i]->SetActorEnableCollision(!Open);
     }
+    JointProps[3]->SetActorLocationAndRotation(SeaOrigin()+(P.Has(13)?FVector(400800,6100,130):FVector(403000,5350,130)),FRotator(0,180,0));
     JointProps[2]->SetActorHiddenInGame(!P.Has(12));
     JointProps[5]->SetActorHiddenInGame(P.Decided());
     JointProps[5]->SetActorEnableCollision(!P.Decided());
@@ -238,6 +277,7 @@ void AExpeditionGameMode::JointTick(float Delta,AExpeditionCharacter* Ward)
             Checkpoint();
             Notify(TEXT("Imani    All patients accounted for. Take the spare dressing."));
         }
+        JointProps[3]->SetActorLocation(SeaOrigin()+(Safe?FVector(400800,6100,130):FVector(403000,5350,130)));
         return;
     }
     const FVector D=Ward->GetActorLocation()-SeaOrigin();
@@ -247,8 +287,8 @@ void AExpeditionGameMode::JointTick(float Delta,AExpeditionCharacter* Ward)
         Ward->SetActorLocation(SeaOrigin()+(P.Has(3)?FVector(410000,-470,110):FVector(0,-470,110)));
     }
     const double Run=FMath::Sin(StationTime*.21);
-    JointProps[3]->SetActorLocation(SeaOrigin()+FVector(403000+(P.Has(13)?6000*Run:0),5350,130));
-    JointProps[4]->SetActorLocation(SeaOrigin()+FVector(401400+(P.Has(7)&&!P.Has(12)?4700*Run:0),11900,90));
+    const double Along=JointProps[4]->GetActorLocation().X-SeaOrigin().X;
+    JointProps[4]->SetActorLocation(SeaOrigin()+FVector(Narrows::FerryX(Along,P.Has(7),Delta),11900,90));
     for(int i=0;i<Locals.Num();i++)
     {
         const bool Escort=i>=6 && P.Has(5);

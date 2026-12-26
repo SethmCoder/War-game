@@ -21,6 +21,11 @@ inline constexpr Post Posts[]={
 {"JO.15","Line repair","Repair Nine at the apron","FuseTray",-480,-630},
 };
 inline int Find(std::string_view id){for(int i=0;i<16;i++) if(id==Posts[i].Id)return i;return -1;}
+inline double FerryX(double x,bool released,double dt){
+    if(!released) return 401400;
+    const double next=x+420*dt;
+    return next<409000?next:409000;
+}
 struct Convoy {
     double X=403000,Y=5350,Speed=0;
     bool Step(double dt,double power,double turn,bool brake){

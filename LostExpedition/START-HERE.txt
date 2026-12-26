@@ -1,6 +1,6 @@
-PART 4 / DESERT BASE
-Open LostExpedition.uproject with UE 5.5 on Windows after compiling Development Editor. Run Art/import_expedition.py in the editor before playing. Choose Start Part 4. Inspect the ridge post with E. See DESERT_BASE.md for the flight checklist.
-This standalone edition uses isolated DesertBaseEdition saves and assumes a service bypass and crew rescue at the Complex. The North Narrows briefing returns to title. Full campaign players retain their own choices.
+PART 5 / THE JOINT OPERATION
+Choose Start Part 5. Meet Voss at liaison with E. M opens the map. Read JOINT_OPERATION.md and DESERT_BASE.md for controls. This edition uses JointOperationEdition saves and a reconstructed service bypass, crew rescue and completed flight training. Use Full for your own history.
+The runways, terrain and aircraft use the Desert Base library. The harbor and gallery add 14 distinct sets.
 The High ZIP contains 8K sources and uses up to 4K color and normal maps and 2K masks.
 The smaller ZIP uses 2K sources. Extract to separate folders, never over an older import.
 

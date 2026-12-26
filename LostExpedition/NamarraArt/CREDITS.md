@@ -106,3 +106,20 @@ Poly Haven CC0 1.0. Original URLs and checksums in the two manifests.
 - https://polyhaven.com/a/rocks_ground_02
 - https://polyhaven.com/a/rocks_ground_03
 - https://polyhaven.com/a/rocks_ground_04
+
+## North Narrows · Poly Haven CC0
+
+- https://polyhaven.com/a/concrete_pavers
+- https://polyhaven.com/a/concrete_pavers_02
+- https://polyhaven.com/a/concrete_pavers_03
+- https://polyhaven.com/a/rock_embedded_concrete
+- https://polyhaven.com/a/rock_embedded_concrete_wall
+- https://polyhaven.com/a/rock_embedded_floor
+- https://polyhaven.com/a/rough_block_wall
+- https://polyhaven.com/a/clay_roof_tiles
+- https://polyhaven.com/a/red_brick_03
+- https://polyhaven.com/a/plastered_wall_05
+- https://polyhaven.com/a/plaster_grey_04
+- https://polyhaven.com/a/rough_plaster_03
+- https://polyhaven.com/a/red_brick_floor
+- https://polyhaven.com/a/rough_wood
