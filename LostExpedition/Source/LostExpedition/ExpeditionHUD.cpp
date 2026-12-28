@@ -373,7 +373,13 @@ void AExpeditionHUD::DrawHUD()
     if (Player->Exhausted) Text(TEXT("Exhausted"),30,93,1.08f);
     DrawRect(Ink,W-470*S,20*S,450*S,56*S);
     FitText(Raid->Objective(),W/S-456,28,420,1.25,Paper);
-    if (PC->ShowHints) Text(TEXT("T    Field tablet       M    Map"),W/S-456,52,1.1);
+    if (!Raid->Front.Title.IsEmpty())
+    {
+        DrawRect(Ink,W-470*S,76*S,450*S,27*S);
+        FitText(Raid->Front.Title,W/S-456,52,420,1.1,Gold);
+        FitText(Raid->Front.Hint,W/S-456,76,420,1.08,Paper);
+    }
+    else if (PC->ShowHints) Text(TEXT("T    Field tablet       M    Map"),W/S-456,52,1.1);
     DrawRect(Paper,W*.5f-2*S,H*.5f-2*S,4*S,4*S);
     if (Player->bAiming)
         for (int Side : {-1,1}) DrawRect(Paper,W*.5f+(Side*10-3)*S,H*.5f-S,6*S,2*S);
