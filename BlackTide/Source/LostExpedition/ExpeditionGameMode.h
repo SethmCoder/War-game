@@ -50,7 +50,14 @@ public:
     bool UseStation(FName Key,class AExpeditionCharacter* Player);
     void Sound(FName Key,FVector Where);
 private:
-    UPROPERTY() TObjectPtr<AActor> InsertionTruck;
+    void BuildTransport();
+    void FlyIn(AExpeditionCharacter* Player,float Delta);
+    void EndInsertion();
+    UPROPERTY() TObjectPtr<AActor> Transport;
+    UPROPERTY() TObjectPtr<class USceneComponent> MainRotor;
+    UPROPERTY() TObjectPtr<class USceneComponent> TailRotor;
+    UPROPERTY() TObjectPtr<class USceneComponent> CabinDoor;
+    UPROPERTY() TObjectPtr<class UAudioComponent> RotorSound;
     UPROPERTY() TObjectPtr<AActor> VaultDoor;
     UPROPERTY() TArray<TObjectPtr<AActor>> ArchiveDoors;
     void RestoreArchiveDoors();
