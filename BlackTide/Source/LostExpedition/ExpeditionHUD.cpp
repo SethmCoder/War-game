@@ -267,6 +267,9 @@ void AExpeditionHUD::DrawHUD()
         const FString Action=Key.ToString().StartsWith(TEXT("BT.Cache."))?
             (Done.Contains(Key)?TEXT("Cache empty"):TEXT("Search field supplies")):Key=="BT.Down"?TEXT("Elevator to F-4"):
             Key=="BT.Up"?TEXT("Return to ground floor"):Key=="BT.Dispatch"?TEXT("Read arrival log"):
+            Key=="BT.R40"?TEXT("Tune 40 kHz"):Key=="BT.R20"?TEXT("Tune 20 kHz"):Key=="BT.R60"?TEXT("Tune 60 kHz"):
+            Key=="BT.P2"?TEXT("Toggle 2 bar"):Key=="BT.P4"?TEXT("Toggle 4 bar"):Key=="BT.P5"?TEXT("Toggle 5 bar"):
+            Key=="BT.AmmoInner"?TEXT("Refill ammunition"):
             Key=="BT.Vault"?(Done.Contains("BT.Vault")?TEXT("Vault open"):TEXT("Use vault keypad")):
             Key=="BT.Kit" || Key=="BT.Ammo"?TEXT("Refill ammunition"):Key=="BT.Bypass"?TEXT("Disable scanner"):
             Key=="BT.Reader"?TEXT("Use archive pass"):Key=="BT.Research"?TEXT("Copy trial seal register"):

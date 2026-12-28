@@ -23,6 +23,17 @@ void AExpeditionGameMode::DeployGuards()
     Post(4,"BT.DetailA",{1580,0,-1910},390,.97f);
     Post(5,"BT.DetailB",{2470,0,-1910},370,.82f);
     Post(6,"BT.DetailC",{3180,0,-1910},340,.76f);
+    Post(7,"BT.Scout",{1750,520,90},195,1.25f);
+    Post(8,"BT.Check",{2700,430,90},190,1.1f);
+    Post(9,"BT.Reserve",{3880,420,90},170,1.05f);
+    Post(10,"BT.RelayWatch",{1050,-220,-1910},150,1.1f);
+    Post(11,"BT.PumpWatch",{2280,-300,-1910},200,1.05f);
+    Post(12,"BT.CipherWatch",{3410,355,-1910},165,1.05f);
+    Post(13,"BT.Inner1",{4050,-265,-1910},220,.9f);
+    Post(14,"BT.Inner2",{4620,230,-1910},170,1.1f);
+    Post(15,"BT.Inner3",{5540,0,-1910},380,.94f);
+    Post(16,"BT.Inner4",{6180,-250,-1910},160,1.15f);
+    Post(17,"BT.Inner5",{7100,0,-1910},420,.88f);
     Post(2,"BT.Watch",{4080,0,90},580,.72f);
 }
 

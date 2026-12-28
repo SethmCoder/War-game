@@ -7,7 +7,7 @@ struct Flags:std::set<std::string_view>{
 };
 int main(){
     Flags done;
-    for(auto id:{"BT.Descent","BT.DetailA","BT.DetailB","BT.DetailC","BT.Research","BT.Dispatch"}){
+    for(auto id:{"BT.Descent","BT.DetailA","BT.DetailB","BT.DetailC","BT.Research","BT.Dispatch","BT.Relay","BT.Pressure","BT.CipherWatch"}){
         assert(!TideVault::Ready(done));
         done.insert(id);
     }

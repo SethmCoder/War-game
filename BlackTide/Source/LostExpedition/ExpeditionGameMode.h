@@ -52,6 +52,8 @@ public:
 private:
     UPROPERTY() TObjectPtr<AActor> InsertionTruck;
     UPROPERTY() TObjectPtr<AActor> VaultDoor;
+    UPROPERTY() TArray<TObjectPtr<AActor>> ArchiveDoors;
+    void RestoreArchiveDoors();
     UPROPERTY() TMap<FIntPoint,TObjectPtr<AActor>> Woods;
     UPROPERTY() TArray<TObjectPtr<AActor>> Animals;
     FIntPoint ForestCenter=FIntPoint(MAX_int32,MAX_int32);
