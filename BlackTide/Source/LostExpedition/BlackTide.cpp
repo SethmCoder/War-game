@@ -6,6 +6,7 @@
 #include "ProceduralMeshComponent.h"
 #include "BlackTideRules.h"
 #include "ForestRules.h"
+#include "ArchiveLocks.h"
 #include "GameFramework/WorldSettings.h"
 #include "ArchiveGuard.h"
 
@@ -35,7 +36,7 @@
 
 namespace
 {
-    const FVector Pass(1000,-480,112), Files(4420,0,-1888);
+    const FVector Pass(1000,-480,112), Files(7590,0,-1888);
 
     BlackTide::Phase Stage(const UExpeditionGameInstance& State)
     {
@@ -305,7 +306,33 @@ void AExpeditionGameMode::StartPlay()
         Detail.Place(TEXT("hanging_industrial_lamp"),{4250,Side*310,-1670},0,.75);
     }
     Box({460,0,-1790},{80,1500,420},Concrete);
-    Box({5030,0,-1790},{80,1500,420},Concrete);
+    // Doorways alternate after the keypad, breaking sightlines into the inner stacks.
+    for(double X:{1830.,2710.})
+    {
+        for(double Side:{-1.,1.}) Box({X,Side*435,-1790},{52,570,420},Concrete);
+        ArchiveDoors.Add(Box({X,0,-1790},{56,300,420},Steel));
+    }
+    Station("BT.R40","Terminal",{1540,-600,-2000},{68,68,122});
+    Station("BT.R20","Terminal",{1050,585,-2000},{68,68,122});
+    Station("BT.R60","Terminal",{1580,585,-2000},{68,68,122});
+    Station("BT.P2","Security",{2010,-600,-2000},{62,64,128});
+    Station("BT.P4","Security",{2460,-600,-2000},{62,64,128});
+    Station("BT.P5","Security",{2520,570,-2000},{62,64,128});
+    Station("BT.AmmoInner","StoresChest",{3900,560,-2000},{110,100,92});
+    Box({6500,0,-2060},{2900,1500,120},Concrete);
+    Box({6500,0,-1560},{2900,1500,60},Concrete);
+    Skin(TEXT("metal_plate"),{6500,0,-1999},{2900,1420,2},185);
+    for(double Side:{-1.,1.})
+    {
+        Box({6500,735*Side,-1790},{2900,50,420},Concrete);
+        Skin(TEXT("painted_concrete"),{6500,709*Side,-1790},{2900,3,420},290);
+        Detail.Place(TEXT("worn_metal_rack"),{7350,Side*570,-2000},90,1,true);
+    }
+    Box({7950,0,-1790},{80,1500,420},Concrete);
+    Box({5030,-160,-1790},{80,1100,420},Concrete);
+    Box({6490,160,-1790},{80,1100,420},Concrete);
+    Box({5810,-265,-1945},{100,460,110},Steel);
+    Detail.Place(TEXT("wooden_military_crate"),{6840,290,-2000},0,1,true);
     VaultDoor=Box({3620,0,-1790},{82,300,420},Steel);
     FExpeditionScenery::Finish(CastChecked<AStaticMeshActor>(VaultDoor.Get())->GetStaticMeshComponent(),TEXT("metal_plate"),{82,300,420});
     Station("BT.Dispatch","Dispatch",{2220,600,-2000},{74,84,137});
@@ -317,7 +344,7 @@ void AExpeditionGameMode::StartPlay()
         Box({X,Y,-1945},{120,470,110},Concrete);
         Detail.Place(TEXT("ammo_box"),{X,Y,-1890},0);
     }
-    for(double X:{920.,1850.,2750.,4220.})
+    for(double X:{920.,1850.,2750.,4220.,5520.,6240.,7280.})
     {
         auto* Lamp=World->SpawnActor<APointLight>(Landing+FVector(X,0,-1670),FRotator::ZeroRotator);
         Lamp->GetLightComponent()->SetMobility(EComponentMobility::Movable);
@@ -328,7 +355,7 @@ void AExpeditionGameMode::StartPlay()
     Pickup({800,480,112},"BT.Med","Field dressing");
     FieldKit::Attach(Box({480,-260,68},{85,235,136},Steel)->GetStaticMeshComponent(),"FuelBank");
     ShotCamera = World->SpawnActor<ACameraActor>();
-    for (int Index=0; Index<7; ++Index)
+    for (int Index=0; Index<ArchiveLocks::Count; ++Index)
         Guards.Add(World->SpawnActor<AArchiveGuard>());
     for (int Index=0;Index<7;++Index)
         Squad.Add(World->SpawnActor<AArchiveGuard>());
@@ -353,7 +380,13 @@ FVector AExpeditionGameMode::Target() const
         return Landing+FVector(X,TideForest::Trail(X),80);
     }
     const bool Below=Local.Z<-1000;
-    if((Below && !TideForest::VaultClear(Done)) ||
+    const int Sector=ArchiveLocks::Stage(Done);
+    if(Below && !S->CollectedPickups.Contains("BT.Files") && ArchiveLocks::Secure(Done,Sector))
+    {
+        if(Sector==0)return Landing+FVector(1350,0,-1920);
+        if(Sector==1 && Done.Contains("BT.Dispatch"))return Landing+FVector(2280,-330,-1920);
+    }
+    if((Below && !S->CollectedPickups.Contains("BT.Files") && !ArchiveLocks::Secure(Done,Sector)) ||
         (!Below && Done.Contains("BT.Research") && !TideForest::LiftClear(Done)))
     {
         double Best=1.e12;
@@ -363,6 +396,7 @@ FVector AExpeditionGameMode::Target() const
             if(Guard->Brain.State==RaidCombat::Mode::Down)continue;
             const FVector Other=Guard->GetActorLocation()-Landing;
             if((Other.Z<-1000)!=Below)continue;
+            if(Below && (Other.X<1830?0:Other.X<2710?1:Other.X<3620?2:3)!=Sector)continue;
             const double Distance=FVector::DistSquared(Local,Other);
             if(Distance<Best){Best=Distance;Point=Guard->GetActorLocation();}
         }
@@ -392,7 +426,10 @@ FString AExpeditionGameMode::Objective() const
     if(Below)
     {
         if(S->CollectedPickups.Contains("BT.Files"))return TEXT("02   Return to the F-4 lift");
-        if(!TideForest::VaultClear(Done))return TEXT("02   F-4   /   Clear the vault patrol");
+        const int Room=ArchiveLocks::Stage(Done);
+        if(!ArchiveLocks::Secure(Done,Room))return Room==3?TEXT("02   Fight through the inner stacks"):TEXT("02   F-4   /   Clear this room");
+        if(Room==0)return TEXT("02   Relay bank   /   Tune low to high");
+        if(Room==1 && Done.Contains("BT.Dispatch"))return FString::Printf(TEXT("02   Pressure   /   %d of 7 bar"),ArchiveLocks::Total(ArchiveLocks::Mask(Done)));
         if(Done.Contains("BT.Vault"))return TEXT("02   Recover the critical documents");
         if(!Done.Contains("BT.Dispatch"))return TEXT("02   Read the F-4 dispatch log");
         return TEXT("02   Decode the vault keypad");
@@ -419,7 +456,7 @@ bool AExpeditionGameMode::UseStation(FName Key,AExpeditionCharacter* Player)
         Notify(Key.ToString().Mid(9)+TEXT("    /    Reserve filled and dressing recovered"));
         return true;
     }
-    if(Key=="BT.Kit" || Key=="BT.Ammo")
+    if(Key=="BT.Kit" || Key=="BT.Ammo" || Key=="BT.AmmoInner")
     {
         Player->Gun.Spare=36;
         Done.AddUnique("BT.Kit");
@@ -427,6 +464,33 @@ bool AExpeditionGameMode::UseStation(FName Key,AExpeditionCharacter* Player)
         Notify(TEXT("Reserve replenished"));
         return true;
     }
+    const FName Banks[]={"BT.R40","BT.R20","BT.R60","BT.P2","BT.P4","BT.P5"};
+    for(int I=0;I<6;I++) if(Key==Banks[I])
+    {
+        const int Sector=I/3;
+        if(ArchiveLocks::Stage(Done)!=Sector || !ArchiveLocks::Secure(Done,Sector) ||
+            (Sector==1 && !Done.Contains("BT.Dispatch"))){Notify(Objective());return true;}
+        if(Sector==0)
+        {
+            const int Next=ArchiveLocks::Tune(Done.Contains("BT.Tune2")?2:Done.Contains("BT.Tune1")?1:0,I);
+            Done.Remove(FName("BT.Tune1"));Done.Remove(FName("BT.Tune2"));
+            if(Next)Done.AddUnique(FName(Next==1?"BT.Tune1":Next==2?"BT.Tune2":"BT.Relay"));
+            Notify(Next?FString::Printf(TEXT("Relay sequence   %d / 3"),Next):FString(TEXT("Reset   /   Start at the lowest frequency")));
+        }
+        else
+        {
+            if(Done.Contains(Key))Done.Remove(Key);else Done.AddUnique(Key);
+            const int Bar=ArchiveLocks::Total(ArchiveLocks::Mask(Done));
+            if(Bar==7)Done.AddUnique("BT.Pressure");
+            Notify(FString::Printf(TEXT("Pump manifold   %d / 7 bar"),Bar));
+        }
+        RestoreArchiveDoors();
+        Sound("Receiver",Player->GetActorLocation());
+        Checkpoint();
+        return true;
+    }
+    if(Key=="BT.Files" && (!Done.Contains("BT.Vault") || !ArchiveLocks::Secure(Done,3)))
+    {Notify(Objective());return true;}
     if(Key=="BT.Dispatch")
     {
         if(!Done.Contains("BT.Descent"))return true;
@@ -480,6 +544,16 @@ void AExpeditionGameMode::StartRaid()
     BeginScene(RaidCombat::Scene::Contact);
 }
 
+void AExpeditionGameMode::RestoreArchiveDoors()
+{
+    const int StageIndex=ArchiveLocks::Stage(GetGameInstance<UExpeditionGameInstance>()->CompletedObjectives);
+    for(int I=0;I<ArchiveDoors.Num();I++)
+    {
+        ArchiveDoors[I]->SetActorHiddenInGame(I<StageIndex);
+        ArchiveDoors[I]->SetActorEnableCollision(I>=StageIndex);
+    }
+}
+
 void AExpeditionGameMode::SyncWorld()
 {
     if (!Gate) return;
@@ -497,6 +571,7 @@ void AExpeditionGameMode::SyncWorld()
     const bool Unlocked=GetGameInstance<UExpeditionGameInstance>()->CompletedObjectives.Contains("BT.Vault");
     VaultDoor->SetActorHiddenInGame(Unlocked);
     VaultDoor->SetActorEnableCollision(!Unlocked);
+    RestoreArchiveDoors();
     DeployGuards();
     Gunshot = UnderAim = false;
     RaidOver = Stage(*GetGameInstance<UExpeditionGameInstance>()) == BlackTide::Phase::Extracted;

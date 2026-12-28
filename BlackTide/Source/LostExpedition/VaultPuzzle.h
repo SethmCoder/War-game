@@ -1,5 +1,6 @@
 #pragma once
 #include "ForestRules.h"
+#include "ArchiveLocks.h"
 
 namespace TideVault
 {
@@ -19,7 +20,7 @@ namespace TideVault
     }
     template<class Flags> bool Ready(const Flags& done)
     {
-        return TideForest::VaultClear(done) && done.Contains("BT.Research") &&
+        return ArchiveLocks::Stage(done)==2 && ArchiveLocks::Secure(done,2) && TideForest::VaultClear(done) && done.Contains("BT.Research") &&
             done.Contains("BT.Dispatch") && !done.Contains("BT.Vault") && !done.Contains("BT.Extracted");
     }
     struct Entry
