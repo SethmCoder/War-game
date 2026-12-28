@@ -338,6 +338,7 @@ void AExpeditionGameMode::StartRaid(const UExpeditionSaveGame* Prior)
 
 void AExpeditionGameMode::SyncWorld()
 {
+    Front.Reset();
     if (!Gate) return;
     FinishScene();
     DeployGuards();
@@ -409,6 +410,7 @@ void AExpeditionGameMode::Tick(float Delta)
     MixEnvironment(Delta,P->GetActorLocation());
     if (ShotLeft>0) { CityShotTick(Delta); return; }
     if (InScene()) { Direct(Delta); return; }
+    Front.Tick(*this,*P,Delta);
     if (!DrivingAid && !InAircraft && Now>=NextRecall)
     {
         NextRecall=Now+.2f;
