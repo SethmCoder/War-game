@@ -490,6 +490,8 @@ bool AExpeditionCharacter::FocusPrompt(FExpeditionPrompt& Info)
 
 void AExpeditionCharacter::Interact()
 {
+    if (auto* Mode=GetWorld()->GetAuthGameMode<AExpeditionGameMode>())
+        if (!UGameplayStatics::IsGamePaused(this) && !Mode->InScene() && Mode->Front.Decode(*this)) return;
     // Revalidate the displayed actor before committing. Never transfer an input
     // to a different object that just entered the crosshair.
     const auto Previous=FocusActor;
@@ -505,6 +507,7 @@ void AExpeditionCharacter::Interact()
     }
     if (AActor* Target=FocusActor.Get())
     {
+        if (Raid && Raid->Front.Intercept(*Raid,*this,Target)) return;
         ReachTime=.64f;
         IExpeditionInteractable::Execute_Interact(Target,this);
     }
