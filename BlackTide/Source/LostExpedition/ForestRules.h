@@ -40,8 +40,9 @@ namespace TideForest
     inline bool Inside(double x,double y){return std::hypot(x-Drop,y)<=Radius;}
     inline bool Compound(double x,double y){return x>=-700 && x<=5100 && std::abs(y)<=1500;}
     enum class Response { Rest,Flee,Charge,Bite };
-    inline Response React(bool hostile,bool shot,double distance)
+    inline Response React(bool hostile,bool shot,double distance,bool quiet=false)
     {
+        if(hostile && quiet && !shot && distance>550)return Response::Rest;
         if(hostile && distance<1250)return distance<120?Response::Bite:Response::Charge;
         return shot || distance<1650 ? Response::Flee:Response::Rest;
     }

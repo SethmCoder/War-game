@@ -240,11 +240,6 @@ void AExpeditionGameMode::StartPlay()
         Prop({3040,Side*1300.,0},{215,132,108},"StoresChest");
     }
     for (int i=0;i<4;++i) Prop({3620.+350*i,1390,0},{220,100,66},"BarracksCot");
-    auto* Carrier=Box({TideForest::Drop-330,-425,119},{495,224,250},Steel,false);
-    FieldKit::Attach(Carrier->GetStaticMeshComponent(),"SaltwaterTruck");
-    Carrier->SetActorRotation(FRotator(0,180,0));
-    Carrier->SetActorHiddenInGame(true);
-    InsertionTruck=Carrier;
     Prop({290,-1260,0},{495,224,250},"SaltwaterTruck");
     Prop({4780,930,0},{130,70,192},"Locker");
     Prop({4880,-1410,0},{195,78,330},"SwitchRack");
@@ -278,6 +273,22 @@ void AExpeditionGameMode::StartPlay()
         Prop(Foot+FVector(0,330,-15),{48,48,820},"LatticeMast");
         Prop(Foot+FVector(0,330,755),{80,470,170},"RelayArray");
         Detail.Place(TEXT("wooden_military_crate"),Foot+FVector(165,40,0),35,1,true);
+    }
+    // The roadside clues have physical landmarks even when the radio is muted.
+    for(int Index=1;Index<=2;++Index)
+    {
+        const double X=TideForest::Drop+45000.*Index;
+        const double Y=TideForest::Trail(X);
+        if(Index==1)
+        {
+            Prop({X,Y+523,0},{495,224,250},"SaltwaterTruck");
+            Detail.Place(TEXT("wooden_military_crate"),{X+350,Y+480,0},24,1,true);
+        }
+        else
+        {
+            Prop({X,Y-505,-15},{48,48,820},"LatticeMast");
+            Prop({X,Y-505,755},{80,470,170},"RelayArray");
+        }
     }
     Station("BT.Reader","Security",{3280,-227,0},{55,50,145});
     Station("BT.Kit","StoresChest",{190,390,0},{220,132,108});
@@ -418,7 +429,12 @@ FString AExpeditionGameMode::Objective() const
 {
     const auto* S=GetGameInstance<UExpeditionGameInstance>();
     const auto& Done=S->CompletedObjectives;
-    if(!Done.Contains("BT.Base"))return TEXT("01   Find Saltwater   /   Follow the tracks");
+    if(!Done.Contains("BT.Base"))
+    {
+        if(Done.Contains("BT.Power"))return TEXT("01   Trace the power line to Saltwater");
+        if(Done.Contains("BT.Ruts"))return TEXT("01   Find the relay   /   Check dry creek");
+        return TEXT("01   Find Saltwater   /   Tracks or logging spur");
+    }
     if(!Done.Contains("BT.Access") && !S->CollectedPickups.Contains("BT.Files"))
         return S->CollectedPickups.Contains("BT.Pass")?TEXT("02   Unlock the archive gate"):
             Done.Contains("BT.Observed")?TEXT("02   Take the checkpoint pass"):TEXT("02   Check the perimeter feed");
@@ -449,11 +465,22 @@ bool AExpeditionGameMode::UseStation(FName Key,AExpeditionCharacter* Player)
         if(Done.Contains(Key)){Notify(TEXT("Cache empty"));return true;}
         Done.AddUnique(Key);
         S->DiscoveredLocations.AddUnique(Key);
+        const bool Logging=Key=="BT.Cache.Logging spur";
+        const bool Creek=Key=="BT.Cache.Dry creek camp";
+        if(Logging)Done.AddUnique("BT.Ruts");
+        if(Creek)Done.AddUnique("BT.Power");
         Player->Gun.Spare=36;
         Player->AddItem("Field dressing",1);
         Sound("Receiver",Player->GetActorLocation());
         Checkpoint();
-        Notify(Key.ToString().Mid(9)+TEXT("    /    Reserve filled and dressing recovered"));
+        if((Logging || Creek) && TideInsertion::HasTiming(Done))
+        {
+            Notify(TEXT("Park    Both schedules match. I can delay the yard scanner."));
+            return true;
+        }
+        Notify(Logging ? TEXT("Truck manifest recovered. The next stretch is on your map.") :
+            Creek ? TEXT("Relay chart recovered. Final approach mapped.") :
+            Key.ToString().Mid(9)+TEXT("    /    Reserve filled and dressing recovered"));
         return true;
     }
     if(Key=="BT.Kit" || Key=="BT.Ammo" || Key=="BT.AmmoInner")
@@ -540,8 +567,7 @@ void AExpeditionGameMode::StartRaid()
     Feedback.Empty();
     SyncWorld();
     Checkpoint();
-    InsertionTruck->SetActorHiddenInGame(false);
-    BeginScene(RaidCombat::Scene::Contact);
+    BeginScene(RaidCombat::Scene::Insertion);
 }
 
 void AExpeditionGameMode::RestoreArchiveDoors()
@@ -644,7 +670,7 @@ void AExpeditionGameMode::Tick(float Delta)
                 State->CompletedObjectives.AddUnique(Clue);
                 Checkpoint();
                 Notify(Index==1?TEXT("Park    Fresh tire tracks. Heavy trucks, heading east."):
-                    TEXT("Moss    Short-range traffic ahead. We're close."));
+                    TEXT("Moss    Relay ahead. Keep following the service road east."));
             }
         }
     }
@@ -700,7 +726,8 @@ void AExpeditionGameMode::Tick(float Delta)
     const bool Seen = Active && BlackTide::InScanner(Local.X,Local.Y,Local.Z,Sweep) &&
         !GetWorld()->LineTraceTestByChannel(Landing+FVector(3160,Sweep,150),P->GetActorLocation(),
             ECC_Visibility,FCollisionQueryParams(NAME_None,false,P));
-    Exposure = BlackTide::Exposure(Exposure,Seen,Delta);
+    const bool Delayed=Seen && TideInsertion::HasTiming(State->CompletedObjectives);
+    Exposure = BlackTide::Exposure(Exposure,Seen,Delayed ? Delta*.5f : Delta);
     if (Exposure >= 1)
     {
         Exposure = 0;
@@ -711,7 +738,9 @@ void AExpeditionGameMode::Tick(float Delta)
     {
         if(State->LoadCampaign(P,1)){SyncWorld();Feedback=TEXT("Checkpoint restored");return;}
         P->Health = 100;
-        P->SetActorLocation(Landing+FVector(Phase == BlackTide::Phase::Escape ? 3900 : 0,0,100));
+        const double Rally=State->CompletedObjectives.Contains("BT.Base") ?
+            (Phase==BlackTide::Phase::Escape ? 3900. : 0.) : TideForest::Drop;
+        P->SetActorLocation(Landing+FVector(Rally,0,100));
         SyncWorld();
         Feedback = TEXT("Regrouped");
     }
