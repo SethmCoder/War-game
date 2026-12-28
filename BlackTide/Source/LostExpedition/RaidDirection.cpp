@@ -56,11 +56,16 @@ void AExpeditionGameMode::FinishScene()
 {
     if (!InScene()) return;
     auto* PC = UGameplayStatics::GetPlayerController(this,0);
-    if (Sequence == RaidCombat::Scene::Contact)
+    if (Sequence == RaidCombat::Scene::Insertion)
     {
-        InsertionTruck->SetActorHiddenInGame(true);
-        DeployGuards();
+        if(PC && PC->GetPawn())
+        {
+            PC->GetPawn()->SetActorHiddenInGame(false);
+            PC->GetPawn()->SetActorLocationAndRotation(Landing+FVector(TideForest::Drop,0,100),FRotator::ZeroRotator);
+        }
+        EndInsertion();
     }
+    if (Sequence == RaidCombat::Scene::Contact)DeployGuards();
     Sequence = RaidCombat::Scene::Gameplay;
     Subtitle.Empty();
     if (!PC || !PC->GetPawn()) return;
@@ -72,6 +77,13 @@ void AExpeditionGameMode::Direct(float Delta)
 {
     auto* Hale = Cast<AExpeditionCharacter>(UGameplayStatics::GetPlayerPawn(this,0));
     if (!Hale) { FinishScene(); return; }
+    if(Sequence==RaidCombat::Scene::Insertion)
+    {
+        Elapsed+=Delta;
+        FlyIn(Hale,Delta);
+        if(Elapsed>=RaidCombat::Duration(Sequence))FinishScene();
+        return;
+    }
     const float Before = Elapsed;
     Elapsed += Delta;
     const double T = Elapsed;
@@ -83,17 +95,6 @@ void AExpeditionGameMode::Direct(float Delta)
     };
     if (Sequence == RaidCombat::Scene::Contact)
     {
-        if(Hale->GetActorLocation().X-Landing.X<-10000)
-        {
-            const FVector DZ(TideForest::Drop,0,0);
-            InsertionTruck->SetActorLocation(Landing+DZ+FVector(-330-25*T*T,-425,119));
-            if(T<2.4)Frame(DZ+FVector(260,340,520-65*T),DZ+FVector(-270,-190,95),70);
-            else Frame(DZ+FVector(-580+60*T,370-65*T,700-95*T),DZ+FVector(140,0,80),65);
-            Subtitle=T<2.5?TEXT("Park    Eight on the ground. Tracks east of the clearing."):
-                TEXT("Ward    Follow the service trail. Find Saltwater.");
-        }
-        else
-        {
         auto* Sentry = Guards[0].Get();
         const FVector Cover(525,-260,122);
         if (T < 2)
@@ -113,7 +114,6 @@ void AExpeditionGameMode::Direct(float Delta)
             else Frame({250,-40,80+8*T},Cover,62);
             Subtitle = TEXT("Ward    Contact left! Arlen, keep the rear pair together.");
         }
-    }
     }
     else if(Sequence==RaidCombat::Scene::Blast)
     {

@@ -113,7 +113,7 @@ void AExpeditionGameMode::BuildGrove(FIntPoint Cell)
     for(int I=0;I<135;++I)
     {
         const double X=(Cell.X+R.FRand())*Tile,Y=(Cell.Y+R.FRand())*Tile;
-        if((X>-950 && X<5400 && std::abs(Y)<2000) || std::hypot(X-Drop,Y)<990 ||
+        if((X>-950 && X<5400 && std::abs(Y)<2000) || std::hypot(X-Drop,Y)<1700 ||
            (X>Drop && X<0 && std::abs(Y-Trail(X))<330))continue;
         bool Clearing=false;
         for(const auto& Post:Sites)
@@ -210,7 +210,19 @@ void AExpeditionGameMode::WildlifeTick(float Delta,AExpeditionCharacter* Player)
         const double Range=Gap.Size2D();
         if(Range>4000)continue;
         const bool Boar=A->ActorHasTag("Boar");
-        const auto Mode=React(Boar,Gunshot,Range);
+        const bool Quiet=Player->bIsCrouched && Player->GetVelocity().Size2D()<230;
+        const auto Mode=React(Boar,Gunshot,Range,Quiet && !A->ActorHasTag("Charging"));
+        if(Mode==Response::Charge && !A->ActorHasTag("Charging"))
+        {
+            A->Tags.Add("Charging");
+            Notify(TEXT("Boar charging    /    Break away or fire"));
+        }
+        if(Range>1650)A->Tags.Remove("Charging");
+        if(!Boar && Mode==Response::Flee && !A->ActorHasTag("Spooked"))
+        {
+            A->Tags.Add("Spooked");
+            Notify(TEXT("Park    Deer in the brush. Stay low to slip past boars."));
+        }
         if(Mode==Response::Rest)continue;
         if(Mode==Response::Bite)
         {

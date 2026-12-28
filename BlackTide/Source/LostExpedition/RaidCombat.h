@@ -1,13 +1,15 @@
 #pragma once
+#include "LandingPath.h"
 
 namespace RaidCombat
 {
-    enum class Scene { Gameplay, Contact, Dossier, Extraction, Blast };
+    enum class Scene { Gameplay, Contact, Dossier, Extraction, Blast, Insertion };
 
     inline float Duration(Scene Current)
     {
         switch (Current)
         {
+            case Scene::Insertion: return float(TideInsertion::Duration);
             case Scene::Blast: return 6.5f;
             case Scene::Contact: return 5.3f;
             case Scene::Dossier: return 5.6f;

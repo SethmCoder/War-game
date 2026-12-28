@@ -166,7 +166,8 @@ void AExpeditionHUD::DrawHUD()
                 {
                     DrawRect(Color,(640+(X-CX)*Zoom-Size*.5)*S,(390+(Y-CY)*Zoom-Size*.5)*S,Size*S,Size*S);
                 };
-                for(double X=TideForest::Drop;X<0;X+=500)
+                const double RoadEnd=TideInsertion::KnownRoad(Done.Contains("BT.Base"),Done.Contains("BT.Power"),Done.Contains("BT.Ruts"));
+                for(double X=TideForest::Drop;X<RoadEnd;X+=500)
                     if(FMath::Abs((X-CX)*Zoom)<530)Dot(X,TideForest::Trail(X),4,FLinearColor(.38,.41,.29));
                 if(FMath::Abs((TideForest::Drop-CX)*Zoom)<530)Dot(TideForest::Drop,0,12,Gold);
                 if(Done.Contains("BT.Base") && FMath::Abs(CX*Zoom)<530)Dot(0,0,14,FLinearColor(.9,.25,.1));
@@ -258,8 +259,16 @@ void AExpeditionHUD::DrawHUD()
     DrawRect(Ink,W-470*S,20*S,450*S,56*S);
     Text(Raid->Objective(),W/S-456,28,1.25);
     const float Turn=FRotator::NormalizeAxis((Goal-Here).Rotation().Yaw-PC->GetControlRotation().Yaw);
-    Text(FString::Printf(TEXT("%.0f m   /   %s   /   M   Map"),FVector::Dist2D(Here,Goal)/100.,
+    if(!Done.Contains("BT.Base") && FMath::Abs((Here-Raid->Landing).Y-TideForest::Trail((Here-Raid->Landing).X))<950)
+        Text(TEXT("Read the road    /    M   Field map"),W/S-456,52,1.1);
+    else Text(FString::Printf(TEXT("%.0f m   /   %s   /   M   Map"),FVector::Dist2D(Here,Goal)/100.,
         FMath::Abs(Turn)<15?TEXT("Ahead"):Turn>0?TEXT("Turn right"):TEXT("Turn left")),W/S-456,52,1.1);
+    if(Raid->Exposure>0)
+    {
+        const bool Delay=TideInsertion::HasTiming(Done);
+        Text(Delay ? TEXT("Scanner delayed") : TEXT("Scanner tracking"),W/S-255,89,1.05);
+        DrawRect(Gold,W-255*S,111*S,210*S*Raid->Exposure,4*S);
+    }
     DrawRect(Paper,W/2-2,H/2-2,4,4);
     if (auto* Pickup = Cast<AExpeditionPickup>(Player->InteractionTarget()))
     {
