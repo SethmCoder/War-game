@@ -38,7 +38,7 @@ template<class Keys> struct Progress {
  bool Has(int i)const{return K.Contains(Posts[i].Id);}
  bool Eligible()const{return K.Contains("DB.Depart")&&K.Contains("DB.Solo")&&K.Contains("DB.Home")&&K.Contains("JO.Start");}
  bool Damaged()const{return K.Contains("JO.Damage");}
- bool PierClear()const{return Has(14)||K.Contains("JO.Watch")||K.Contains("Evidence.508.2");}
+ bool PierClear()const{return Has(14)||K.Contains("Work.5010.3")||K.Contains("Work.5012.3")||K.Contains("JO.Watch")||K.Contains("Evidence.508.2");}
  bool CanUse(int i,bool memoryComplete)const{
     return Ready(i) && (i!=7||PierClear()) && (i!=9||memoryComplete);
  }

@@ -45,6 +45,13 @@ FExpeditionPrompt AExpeditionPickup::GetPrompt_Implementation(AExpeditionCharact
         Info.bAvailable=false;
         return Info;
     }
+    if(PersistentId.ToString().StartsWith(TEXT("Work.")))
+    {
+        const auto* Mode=GetWorld()->GetAuthGameMode<AExpeditionGameMode>();
+        Info.Action=FText::FromString(TEXT("Examine field packet"));
+        Info.bAvailable=Mode && Mode->WorkAvailable(Mode->ActiveWork()) && !State->CompletedObjectives.Contains(PersistentId);
+        return Info;
+    }
     const auto& Found=State->CollectedPickups;
     const auto& Done=State->CompletedObjectives;
     const int Joint=Narrows::Find(TCHAR_TO_UTF8(*PersistentId.ToString()));
@@ -133,6 +140,7 @@ void AExpeditionPickup::Interact_Implementation(AExpeditionCharacter* Player)
         return;
     }
     const int Facility=Underworks::Find(TCHAR_TO_UTF8(*PersistentId.ToString()));
+    if(PersistentId.ToString().StartsWith(TEXT("Work."))){if(Raid)Raid->ReadWork(this,Player);return;}
     if (Facility>=0) { if (Raid) Raid->UseComplex(Facility,Player); return; }
     const int Post=DryLake::Find(TCHAR_TO_UTF8(*PersistentId.ToString()));
     if (Post>=0) { if (Raid) Raid->UseDesert(Post,Player); return; }
