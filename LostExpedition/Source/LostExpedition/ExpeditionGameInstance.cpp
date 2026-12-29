@@ -1,4 +1,5 @@
 #include "ExpeditionGameMode.h"
+#include "WorkRules.h"
 #include "GameFramework/PlayerController.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "CityPlan.h"
@@ -48,7 +49,7 @@ namespace
                     S->CampaignEvents.Contains(FString(UTF8_TO_TCHAR(Source.Id)))) R.Archive.AddUnique(Key);
             }
         }
-        if(R.MarketBalance<0 || R.MarketBalance>80)return nullptr;
+        if(!ExpeditionWork::Wallet(R.MarketBalance))return nullptr;
         for(const auto& Pair:R.Recollections) if(Pair.Value<1||Pair.Value>5) return nullptr;
         for(const auto& Pair:R.Responses) if(Pair.Value<1||Pair.Value>2||!R.Recollections.Contains(Pair.Key)) return nullptr;
         R.RemoveRetiredCard();
