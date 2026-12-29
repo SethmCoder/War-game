@@ -460,9 +460,25 @@ bool AExpeditionGameMode::UseStation(FName Key,AExpeditionCharacter* Player)
     auto* S=GetGameInstance<UExpeditionGameInstance>();
     auto& Done=S->CompletedObjectives;
     auto& Taken=S->CollectedPickups;
+    // Each record is tied to a physical site. Supplies and original controls remain usable.
+    auto Read=[&](int CaseId,bool Alternate)
+    {
+        if(!FExpeditionDesk::Solved(Done,CaseId))
+            Inquiry.Open(*Player,CaseId,Alternate,nullptr);
+    };
+    if(Key=="BT.AmmoInner")Read(4,false);
+    if(Key=="BT.Ammo" && Done.Contains("BT.Descent"))Read(4,true);
+    if(Key=="BT.Observed" && Done.Contains(Key)){Read(2,false);return true;}
+    if(Key=="BT.Bypass" && Done.Contains(Key)){Read(2,true);return true;}
+    if(Key=="BT.Research" && Done.Contains(Key)){Read(3,false);return true;}
     if(Key.ToString().StartsWith(TEXT("BT.Cache.")))
     {
-        if(Done.Contains(Key)){Notify(TEXT("Cache empty"));return true;}
+        if(Done.Contains(Key))
+        {
+            if(Key=="BT.Cache.Logging spur" || Key=="BT.Cache.Dry creek camp")Read(1,Key=="BT.Cache.Dry creek camp");
+            else Notify(TEXT("Cache empty"));
+            return true;
+        }
         Done.AddUnique(Key);
         S->DiscoveredLocations.AddUnique(Key);
         const bool Logging=Key=="BT.Cache.Logging spur";
@@ -473,6 +489,7 @@ bool AExpeditionGameMode::UseStation(FName Key,AExpeditionCharacter* Player)
         Player->AddItem("Field dressing",1);
         Sound("Receiver",Player->GetActorLocation());
         Checkpoint();
+        if(Logging || Creek)Read(1,Creek);
         if((Logging || Creek) && TideInsertion::HasTiming(Done))
         {
             Notify(TEXT("Park    Both schedules match. I can delay the yard scanner."));
@@ -522,6 +539,7 @@ bool AExpeditionGameMode::UseStation(FName Key,AExpeditionCharacter* Player)
     {
         if(!Done.Contains("BT.Descent"))return true;
         if(!Done.Contains(Key)){Done.AddUnique(Key);Checkpoint();}
+        Read(3,true);
         Notify(TEXT("Arrival log copied    /    J to compare records"));
         Sound("Receiver",Player->GetActorLocation());
         return true;
@@ -537,6 +555,8 @@ bool AExpeditionGameMode::UseStation(FName Key,AExpeditionCharacter* Player)
     else if(Key=="BT.Research")S->DiscoveredLocations.AddUnique("Saltwater");
     else if(Key!="BT.Bypass")return false;
     Done.AddUnique(Flag);
+    if(Key=="BT.Observed" || Key=="BT.Bypass")Read(2,Key=="BT.Bypass");
+    if(Key=="BT.Research")Read(3,false);
     Sound("Receiver",Player->GetActorLocation());
     Checkpoint();
     Feedback=(Key=="BT.Bypass"?FString(TEXT("Moss    Sweep disabled.  ")):Key=="BT.Research"?FString(TEXT("Seal register copied   /   J for records.  ")):FString())+Feedback;
@@ -582,6 +602,7 @@ void AExpeditionGameMode::RestoreArchiveDoors()
 
 void AExpeditionGameMode::SyncWorld()
 {
+    Inquiry.Restore(GetGameInstance<UExpeditionGameInstance>()->CompletedObjectives);
     if (!Gate) return;
     FinishScene();
     LiftTime=0;
@@ -754,6 +775,15 @@ bool AExpeditionGameMode::LiftStation(FName Key,AExpeditionCharacter* Player)
         if(!TideForest::VaultClear(Done)){Notify(TEXT("Vault locked    /    Clear F-4"));return true;}
         if(Done.Contains(Key)){Notify(TEXT("Vault already open"));return true;}
         if(!TideVault::Ready(Done)){Notify(Objective());return true;}
+        if(Done.Contains("Evidence.3.1"))
+        {
+            Done.AddUnique("BT.Vault");
+            VaultDoor->SetActorHiddenInGame(true);
+            VaultDoor->SetActorEnableCollision(false);
+            Sound("Receiver",Player->GetActorLocation());
+            Checkpoint();
+            return true;
+        }
         if(auto* PC=Cast<AExpeditionPlayerController>(Player->GetController()))PC->ShowPanel("Keypad");
         return true;
     }

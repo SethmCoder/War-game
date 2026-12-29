@@ -39,3 +39,6 @@ disturbing boars. Deer will scatter. The helicopter is cinematic only.
 Editor check: skip during approach, dismount and departure, then replay uninterrupted.
 Verify the eight-person clearing formation, silent rotors after skip, on-foot controls,
 trail discoveries after reload and the later compound contact sequence.
+
+Field investigations
+Examine records around the forest, perimeter and archive. Compare accounts with 5 when available. Choose a response with 1-3 or leave with 0. Alternate clearances still require physical evidence and extraction.
