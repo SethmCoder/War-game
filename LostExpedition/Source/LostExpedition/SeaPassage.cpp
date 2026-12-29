@@ -118,7 +118,10 @@ void AExpeditionGameMode::RefreshSea()
             const bool Reassigned=(BuiltZone==SeaRoute::Glass && Done.Contains("Evidence.107.2")) ||
                 (BuiltZone==SeaRoute::Graycap && Done.Contains("Evidence.108.2")) ||
                 (BuiltZone==SeaRoute::Blackwater && Done.Contains("Evidence.109.2"));
-            const bool Away=Reassigned || Route.Released || Done.Contains(Key) || (BuiltZone==SeaRoute::Graycap && Route.Diverted && i==1);
+            // A corroborated routing discrepancy pulls the receiving watch off the quay.
+            const bool Audit=i==0 && ((BuiltZone==SeaRoute::Graycap && Done.Contains("Evidence.108.7")) ||
+                (BuiltZone==SeaRoute::Blackwater && Done.Contains("Evidence.109.7")));
+            const bool Away=Audit || Reassigned || Route.Released || Done.Contains(Key) || (BuiltZone==SeaRoute::Graycap && Route.Diverted && i==1);
             Watch[i]->Deploy(Key,SeaOrigin()+FVector(i ? 5510 : 2170,-4400,90),1160,i ? .72f : .95f,Away);
         }
     }

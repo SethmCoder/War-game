@@ -2,7 +2,7 @@
 
 namespace Kestrel
 {
-    enum Stop { Imani, Cargo, Clinic, Courier, Safehouse, Prison, Repair, Ledger, Report, Tools, Packet, Count };
+    enum Stop { Imani, Cargo, Clinic, Courier, Safehouse, Prison, Repair, Ledger, Report, Tools, Packet, Meter, Count };
     struct Place
     {
         const char* Id;
@@ -22,7 +22,8 @@ namespace Kestrel
         {"PK.Ledger","Copy the ledger","Copy the depot ledger","Ward    Our coordinates. Copied under Saran's clearance. Who sent them?",13020,1050},
         {"PK.Report","Decode manifest","Take the ledger back to Rook","Rook    Saran signs the movements. Glass orders the test lots. Follow the refrigerated freight.",2090,-480},
         {"PK.Tools","Recover tool case","Return the case to market","Ward    The repair union mark. They'll want this back.",8190,860},
-        {"PK.Packet","Recover dispatch","Return the dispatch to market","Ward    Still sealed. The dock office will pay on delivery.",10980,1660}
+        {"PK.Packet","Recover dispatch","Return the dispatch to market","Ward    Still sealed. The dock office will pay on delivery.",10980,1660},
+        {"PK.Meter","Recover meter","Return the meter to market","Ward    Still in its padded case. The clinic mark is legible.",12400,1770}
     };
     struct Progress
     {
@@ -36,7 +37,7 @@ namespace Kestrel
             switch (S)
             {
                 case Imani: return true;
-                case Cargo: case Courier: case Tools: case Packet: return true;
+                case Cargo: case Courier: case Tools: case Packet: case Meter: return true;
                 case Clinic: return Has(Cargo);
                 case Safehouse: return Has(Clinic) && Has(Courier);
                 case Prison: return Access();

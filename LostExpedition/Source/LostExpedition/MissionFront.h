@@ -11,6 +11,7 @@ struct FMissionFront
     bool Decode(AExpeditionCharacter& Player);
     void Tick(AExpeditionGameMode& Game,AExpeditionCharacter& Player,float Delta);
     void Reset();
+    bool Active() const { return Mission!=0; }
 private:
     int Mission=0,Stage=0,Cursor=0;
     float Wait=0,Lost[10]={};

@@ -1,4 +1,9 @@
 #include "FieldDesk.h"
+#include "ExpeditionPickup.h"
+#include "CitySite.h"
+#include "SeaStation.h"
+#include "CityPlan.h"
+#include "ComplexRules.h"
 #include "FieldInquiry.h"
 #include "ExpeditionCharacter.h"
 #include "ExpeditionGameMode.h"
@@ -12,7 +17,7 @@ FName FExpeditionDesk::Token(int Id,int Route)
 }
 bool FExpeditionDesk::Solved(const TArray<FName>& Done,int Id)
 {
-    return Done.Contains(Token(Id,1)) || Done.Contains(Token(Id,2));
+    return Done.Contains(Token(Id,1)) || Done.Contains(Token(Id,2)) || Done.Contains(Token(Id,7));
 }
 void FExpeditionDesk::Restore(const TArray<FName>& Done)
 {
@@ -52,6 +57,40 @@ bool FExpeditionDesk::Secondary(AExpeditionCharacter& Player,AActor* Site)
     if(!Current || Current/100!=State->CampaignPart() || !Site || !Player.bIsCrouched || !State->CompletedObjectives.Contains(Token(Current,5))
         || Solved(State->CompletedObjectives,Current) || Site==Source.Get())return false;
     if(Source.IsValid() && FVector::Dist2D(Site->GetActorLocation(),Source->GetActorLocation())<250)return false;
+    // A second account must come from a relevant station, never an arbitrary prop.
+    bool Related=false;
+    if(auto* Pickup=Cast<AExpeditionPickup>(Site))
+    {
+        const FString Key=Pickup->PersistentId.ToString();
+        const int Part=Current/100;
+        if(Part==1)
+        {
+            const TCHAR* const Leads[]={TEXT("NE.Relay"),TEXT("FA.Fuse"),TEXT("FA.Plan"),TEXT("FA.Radio"),
+                TEXT("PK.Courier"),TEXT("PK.Ledger"),TEXT(""),TEXT(""),TEXT(""),TEXT(""),TEXT("PK.Cargo"),TEXT("FA.Fuse")};
+            Related=Current>=101 && Current<=112 && !Key.IsEmpty() && Key==Leads[Current-101];
+        }
+        if(Part==3)
+        {
+            const int Index=Underworks::Find(TCHAR_TO_UTF8(*Key));
+            Related=Index>=Underworks::Photograph && Underworks::Missions[Current-301].Optional==Index;
+        }
+        if(Part==4)Related=Key==FString::Printf(TEXT("DB.Note%d"),Current-401);
+        if(Part==5)Related=Current==508 && (Key=="JO.13" || Key=="JO.14");
+    }
+    if(auto* Station=Cast<ASeaStation>(Site))
+        Related=(Current==107 && Station->Station==SeaRoute::Clinic) ||
+            (Current==108 && Station->Station==SeaRoute::Diversion) ||
+            (Current==109 && Station->Station==SeaRoute::Recall) ||
+            (Current==110 && Station->Station==SeaRoute::Orders) ||
+            (Current==201 && Station->Station==SeaRoute::Berth);
+    if(auto* City=Cast<ACitySite>(Site))
+        if(Current>=201 && Current<=212 && City->Index>=0 && City->Index<Aegis::SiteCount)
+        {
+            const auto& Point=Aegis::Sites[City->Index];
+            for(const auto& Step:Aegis::Steps)
+                if(Step.Mission==Current-200 && std::string_view(Step.Id)==Point.Event)Related=true;
+        }
+    if(!Related)return false;
     Open(Player,Current,true,nullptr);
     return true;
 }
@@ -104,4 +143,14 @@ void FExpeditionDesk::Choose(AExpeditionGameMode& Game,AExpeditionCharacter& Pla
     }
     Game.Checkpoint();
     Game.Notify(TEXT("Record verified. Original site available."));
+}
+
+bool FExpeditionDesk::ApplyFinding(AExpeditionGameMode& Game,int Id)
+{
+    auto* State=Game.GetGameInstance<UExpeditionGameInstance>();
+    if(!State || !FieldInquiry::Lookup(Id) || Id/100!=State->CampaignPart() ||
+        Game.Front.Active() || Solved(State->CompletedObjectives,Id))return false;
+    State->CompletedObjectives.AddUnique(Token(Id,7));
+    if(Id==108 || Id==109)Game.RefreshSea();
+    return true;
 }
