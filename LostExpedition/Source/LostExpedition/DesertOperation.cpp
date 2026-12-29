@@ -1,3 +1,4 @@
+#include "WorkRules.h"
 #include "ExpeditionGameMode.h"
 #include "ExpeditionGameInstance.h"
 #include "ExpeditionCharacter.h"
@@ -225,6 +226,10 @@ void AExpeditionGameMode::DesertTick(float Delta,AExpeditionCharacter* Ward)
         }
         Remaining-=Dt;
     }
+    if(F.Engine && F.Air && !F.Passed && JointSites.IsEmpty() && F.Leg>0 &&
+        F.Along()>F.Marker()-45 && F.Along()<F.Marker()+45 &&
+        ExpeditionWork::SurveyGate(F.Along()-F.Marker(),F.Y,F.Z,F.Leg==1 && WorkComplete(4021),
+            F.Leg==1 && WorkComplete(4022),F.Leg==2 && WorkComplete(4027)))F.Passed=true;
     if(F.Engine && F.Air && !F.Passed && F.Along()>F.Marker()+45)
     {
         ParkDesert(Ward,true);

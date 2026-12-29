@@ -331,6 +331,7 @@ void AExpeditionGameMode::SyncWorld()
     RefreshSea();
     RestoreBoat(Cast<AExpeditionCharacter>(UGameplayStatics::GetPlayerPawn(this,0)));
     RestoreDrops();
+    RefreshWork();
     if (BuiltZone!=SeaRoute::Port) RaidOver=true;
     SurveyDelay=0;
     Muster();
