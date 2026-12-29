@@ -11,11 +11,16 @@ namespace BlackTide
             HasPass ? Phase::Archive : Phase::Approach;
     }
 
+    template<class Keys> bool Clearance(const Keys& found,const Keys& done)
+    {
+        return found.Contains("BT.Pass") || done.Contains("Evidence.1.1") || done.Contains("Evidence.1.2") ||
+            (done.Contains("BT.Observed") && done.Contains("BT.Bypass"));
+    }
     template<class Keys> bool Allowed(std::string_view key,const Keys& found,const Keys& done)
     {
         if(done.Contains("BT.Extracted"))return false;
         if(key=="BT.Pass")return done.Contains("BT.Kit") && !found.Contains("BT.Pass");
-        if(key=="BT.Reader")return (found.Contains("BT.Pass") || done.Contains("Evidence.1.1") || done.Contains("Evidence.1.2")) && !done.Contains("BT.Access");
+        if(key=="BT.Reader")return Clearance(found,done) && !done.Contains("BT.Access");
         if(key=="BT.Research")return done.Contains("BT.Access") && !done.Contains("BT.Research");
         if(key=="BT.Files")return done.Contains("BT.Research") && done.Contains("BT.Vault") && !found.Contains("BT.Files");
         if(key=="BT.Observed")return !done.Contains("BT.Observed");
@@ -54,7 +59,7 @@ namespace BlackTide
         // Older saves can already be inside the archive or carrying the routing copy.
         if (Found.Contains("BT.Files")) return Done.Contains("BT.Concussion") ? Task::Return : Task::Withdrawal;
         if (Done.Contains("BT.Access")) return Done.Contains("BT.Research") ? Task::Files : Task::Research;
-        if (Found.Contains("BT.Pass")) return Task::Breach;
+        if (Clearance(Found,Done)) return Task::Breach;
         if (!Done.Contains("BT.Kit")) return Task::Kit;
         if (!Done.Contains("BT.Observed")) return Task::Observe;
         return Task::Pass;
