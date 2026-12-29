@@ -1,4 +1,5 @@
 #include "MissionLedger.h"
+#include "WorkRules.h"
 #include "FieldInquiry.h"
 #include "FieldDesk.h"
 #include "ExpeditionPlayerController.h"
@@ -69,6 +70,7 @@ private:
     TSharedPtr<SHorizontalBox> Tabs;
     TWeakPtr<SWidget> FirstButton;
     TSharedPtr<SScrollBox> Content;
+    #include "WorkTablet.inl"
     int Tens=0,Units=0;
     int Section=0,Filter=FieldOps::Total,Rank=1;
     FName Left,Right;
@@ -108,8 +110,8 @@ private:
         Content->ScrollToStart();
         const TCHAR* Labels[]={TEXT("Major Missions"),TEXT("Files"),TEXT("Comms"),TEXT("Board"),TEXT("Storage")};
         for (int i=0;i<(PC->DeskSite.IsNone() ? 4 : 5);++i)
-            Button(FString(Section==i ? TEXT("> ") : TEXT(""))+Labels[i],[this,i]{ Section=i; Message.Reset(); Refresh(); },true);
-        Button(TEXT("Side Quests"),[this]{Section=7;Message.Reset();Refresh();},true);
+            Button(FString(Section==i ? TEXT("> ") : TEXT(""))+Labels[i],[this,i]{ Section=i; WorkPage=WorkDetail=0;WorkPast=false;Message.Reset(); Refresh(); },true);
+        Button(TEXT("Side Quests"),[this]{Section=7;WorkPage=WorkDetail=0;WorkPast=false;Message.Reset();Refresh();},true);
         Button(TEXT("Memory Archive"),[this]{ Section=6; Refresh(); },true);
         Button(TEXT("Field report"),[this]{ Section=5; Refresh(); },true);
         Button(TEXT("Map"),[this]{
@@ -137,6 +139,7 @@ private:
             Line(FString(TEXT("Final goal    /    "))+UTF8_TO_TCHAR(Brief.Goal));
             Line(FString(TEXT("Initial lead    /    "))+UTF8_TO_TCHAR(Brief.Lead));
             if(!Complete)Line(TEXT("Current objective    /    ")+Game->Objective(),true);
+            WorkList(Game,Ward,State,false);
             for(int Past=0;Past<Part;++Past)
                 Line(FString(TEXT("Complete    /    "))+UTF8_TO_TCHAR(LedgerRules::Campaign[Past].Name));
             Line(TEXT("FIELD ACCOUNTS    /    Only recovered material is shown"),true);
@@ -222,6 +225,7 @@ private:
         else if(Section==7)
         {
             Line(FString::Printf(TEXT("MARKET ACCOUNT    /    $%d"),R.MarketBalance),true);
+            WorkList(Game,Ward,State,true);
             const FVector Local=Ward->GetActorLocation()-Game->RegionOrigin();
             const bool Nearby=State->StorySection()==1 && Game->AtFort && Game->PortOpen &&
                 LedgerRules::AtMarket(Local.X,Local.Y);
@@ -248,8 +252,15 @@ private:
                     Refresh();
                 });
             }
-            if(!Any)Line(TEXT("No local requests received."));
-            if(Nearby)
+            if(!Any && State->CampaignPart()==1)Line(TEXT("No Kestrel counter requests received."));
+            const int Chapter=State->CampaignPart();
+            const FVector SeaLocal=Ward->GetActorLocation()-Game->SeaOrigin();
+            const bool Supply=(Chapter==2 && FVector::Dist2D(SeaLocal,FVector(1860,0,0))<420) ||
+                (Chapter==3 && State->CompletedObjectives.Contains("HC.Base") && FVector::Dist2D(SeaLocal,FVector(1470,1020,0))<420) ||
+                (Chapter==4 && FVector::Dist2D(SeaLocal,FVector(2100,-3150,0))<420) ||
+                (Chapter==5 && (FVector::Dist2D(SeaLocal,FVector(5000,-3200,0))<420 ||
+                FVector::Dist2D(SeaLocal,FVector(403300,4900,0))<420));
+            if(Nearby || (Supply && !Game->InAircraft && !Game->DrivingAid))
             {
                 Line(TEXT("MARKET    /    Purchases and repairs"),true);
                 for(const auto& Offer:LedgerRules::Stock)

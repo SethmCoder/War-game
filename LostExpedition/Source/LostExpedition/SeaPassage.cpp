@@ -8,6 +8,7 @@
 #include "ArchiveGuard.h"
 #include "IslandRules.h"
 #include "Namarra.h"
+#include "WorkRules.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Kismet/GameplayStatics.h"
 
@@ -122,7 +123,9 @@ void AExpeditionGameMode::RefreshSea()
             // A corroborated routing discrepancy pulls the receiving watch off the quay.
             const bool Audit=i==0 && ((BuiltZone==SeaRoute::Graycap && Done.Contains("Evidence.108.7")) ||
                 (BuiltZone==SeaRoute::Blackwater && Done.Contains("Evidence.109.7")));
-            const bool Away=Audit || Reassigned || Route.Released || Done.Contains(Key) || (BuiltZone==SeaRoute::Graycap && Route.Diverted && i==1);
+            const bool RecalledByEvidence=(BuiltZone==SeaRoute::Glass && i==0 && WorkComplete(1015)) ||
+                (BuiltZone==SeaRoute::Blackwater && ((i==0 && WorkComplete(1023)) || (i==1 && WorkComplete(1022))));
+            const bool Away=RecalledByEvidence || Audit || Reassigned || Route.Released || Done.Contains(Key) || (BuiltZone==SeaRoute::Graycap && Route.Diverted && i==1);
             Watch[i]->Deploy(Key,SeaOrigin()+FVector(i ? 5510 : 2170,-4400,90),1160,i ? .72f : .95f,Away);
         }
     }
@@ -131,7 +134,7 @@ void AExpeditionGameMode::RefreshSea()
         const FName Key=BuiltZone==SeaRoute::Glass ? FName("GF.Guard") :
             BuiltZone==SeaRoute::Blackwater ? FName("BW.Guard") : BuiltZone==SeaRoute::Graycap ? FName("GC.Guard") : FName("DC.Guard");
         SeaGuard->Deploy(Key,SeaOrigin()+FVector(3120,0,90),0,.95f,
-            Route.Released || (BuiltZone==SeaRoute::Blackwater && Route.Recalled) || GetGameInstance<UExpeditionGameInstance>()->CompletedObjectives.Contains(Key));
+            Route.Released || (BuiltZone==SeaRoute::Blackwater && (Route.Recalled || WorkComplete(1024))) || GetGameInstance<UExpeditionGameInstance>()->CompletedObjectives.Contains(Key));
     }
 }
 
@@ -193,8 +196,7 @@ void AExpeditionGameMode::UseStation(SeaRoute::Point Id,AExpeditionCharacter* Ha
     auto* S=GetGameInstance<UExpeditionGameInstance>();
     const auto& Site=SeaRoute::Sites[Id];
     if (!S->Records.Helming && FVector::Dist2D(Hale->GetActorLocation(),SeaOrigin()+FVector(Site.X,Site.Y,0))>330) return;
-    if (S->Records.Helming && (Id!=SeaRoute::Vessel || S->Records.PassagePose.X<14800 ||
-        FMath::Abs(S->Records.PassagePose.Y-1400)>=850)) return;
+    if (S->Records.Helming && (Id!=SeaRoute::Vessel || !ExpeditionWork::Channel(S->Records.PassagePose.X,S->Records.PassagePose.Y,WorkComplete(1019),WorkComplete(1027)))) return;
     switch (Id)
     {
         case SeaRoute::Ferry:
@@ -233,6 +235,13 @@ void AExpeditionGameMode::UseStation(SeaRoute::Point Id,AExpeditionCharacter* Ha
             Notify(TEXT("A fragment of Nadir's research log survived."));
             break;
         case SeaRoute::Launch:
+            if(Hale->bIsCrouched && WorkComplete(1021))
+            {
+                S->CompletedObjectives.AddUnique("BW.Arrived");
+                S->CompletedObjectives.AddUnique("Work.Dredger");
+                Notify(TEXT("Blackwater    /    Maintenance berth clearance accepted"));
+                break;
+            }
             S->CompletedObjectives.AddUnique("GC.Arrived");
             Notify(TEXT("Graycap    /    No aircraft on the apron."));
             break;
@@ -417,7 +426,8 @@ void AExpeditionGameMode::Pilot(float Delta,AExpeditionCharacter* Ward)
     Namarra::Boat B{R.PassagePose.X,R.PassagePose.Y,R.PassagePose.Z,R.PassageSpeed};
     const double OldYaw=B.Yaw;
     B.Move(Ward->GetInputAxisValue("MoveForward"),Ward->GetInputAxisValue("MoveRight"),FMath::Min(Delta,.1f));
-    if (B.X>=14800 && !B.Clear())
+    const bool ClearChannel=ExpeditionWork::Channel(B.X,B.Y,WorkComplete(1019),WorkComplete(1027));
+    if (B.X>=14800 && !ClearChannel)
     {
         B={};
         Notify(TEXT("Outside the channel   /   Back at the berth"));
@@ -433,5 +443,5 @@ void AExpeditionGameMode::Pilot(float Delta,AExpeditionCharacter* Ward)
         View.Yaw+=B.Yaw-OldYaw;
         Ward->GetController()->SetControlRotation(View);
     }
-    if (B.Clear()) UseStation(SeaRoute::Vessel,Ward);
+    if (ClearChannel) UseStation(SeaRoute::Vessel,Ward);
 }

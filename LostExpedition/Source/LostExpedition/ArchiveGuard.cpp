@@ -176,6 +176,7 @@ bool AArchiveGuard::Observe(AExpeditionCharacter* Player,float Delta,float Range
     if(const auto* Game=GetWorld()->GetAuthGameMode<AExpeditionGameMode>())
     {
         const auto* State=GetGameInstance<UExpeditionGameInstance>();
+        if(State->CompletedObjectives.Contains(Game->WorkKey(State->CampaignPart()*1000,9)) && Player->bIsCrouched)Range*=.82f;
         Range*=Game->Inquiry.Sight(State->CompletedObjectives,State->CampaignPart(),Player->bIsCrouched,GetWorld()->GetTimeSeconds());
     }
     const FVector Eye = GetActorLocation()+FVector(0,0,50);
