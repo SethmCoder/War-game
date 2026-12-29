@@ -21,6 +21,9 @@ template<class Flags> int Stage(const Flags& k){
     return k.Contains("BT.Pressure")?2:1;
 }
 template<class Flags> bool Secure(const Flags& k,int zone){
+    if(zone==3 && (k.Contains("Evidence.4.1")||k.Contains("Evidence.4.2")))return true;
+    if(zone>=0 && zone<=2 && (k.Contains("Evidence.2.1")||k.Contains("Evidence.2.2")||
+        k.Contains("Evidence.3.1")||k.Contains("Evidence.3.2")))return true;
     if(zone==0)return k.Contains("BT.DetailA")&&k.Contains("BT.RelayWatch");
     if(zone==1)return k.Contains("BT.DetailB")&&k.Contains("BT.PumpWatch");
     if(zone==2)return k.Contains("BT.DetailC")&&k.Contains("BT.CipherWatch");

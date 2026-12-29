@@ -79,6 +79,12 @@ void AExpeditionPlayerController::Order()
 }
 void AExpeditionPlayerController::Keypad(int Key)
 {
+    if(Panel=="Inquiry")
+    {
+        if(auto* Game=GetWorld()->GetAuthGameMode<AExpeditionGameMode>())
+            if(auto* PawnActor=Cast<AExpeditionCharacter>(GetPawn())) Game->Inquiry.Choose(*Game,*PawnActor,Key);
+        return;
+    }
     if(Panel!="Keypad")return;
     if(Key!=10){VaultEntry.Press(Key);VaultMessage.Reset();return;}
     if(VaultEntry.Count!=4){VaultMessage=TEXT("Enter all four digits.");return;}

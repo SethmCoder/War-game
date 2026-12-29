@@ -128,7 +128,9 @@ void AArchiveGuard::Advance(float Delta,AExpeditionCharacter* Player,bool Noise,
     const bool Heard = Noise || (Player->GetVelocity().Size2D()>550 && Range<1100);
     FCollisionQueryParams Params(NAME_None,false,this);
     Params.AddIgnoredActor(Player);
-    const bool Visible = !Staging && Range < (Player->bIsCrouched ? 950 : 1800)
+    const auto* Director=GetWorld()->GetAuthGameMode<AExpeditionGameMode>();
+    const float Scale=Director ? Director->Inquiry.Sight(GetGameInstance<UExpeditionGameInstance>()->CompletedObjectives,0,Player->bIsCrouched,GetWorld()->GetTimeSeconds()) : 1.f;
+    const bool Visible = !Staging && Range < Scale*(Player->bIsCrouched ? 950 : 1800)
         && (Range < 320 || FVector::DotProduct(GetActorForwardVector(), Offset.GetSafeNormal2D()) > .42)
         && !GetWorld()->LineTraceTestByChannel(Eye,Target,ECC_Visibility,Params);
     const bool Track=Senses.Update(Delta,Range,FVector::DotProduct(GetActorForwardVector(),Offset.GetSafeNormal2D()),1800,Player->bIsCrouched,Visible,Heard);

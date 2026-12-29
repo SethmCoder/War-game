@@ -9,3 +9,6 @@ Close the editor. Run .\BuildWindows.ps1 -Stage Development
 Test the whole archived Windows folder under Builds. Keep source, Art and AssetIntake private.
 The five held voices are omitted. Do not import the separate candidate library wholesale.
 The Windows steps have not been executed on the development Mac.
+
+Field investigations
+Interact at mission sites to examine records. Choose with 1-3 or leave with 0. Investigate other field intel or crouch and interact with a different object away from an unresolved site for another account. Compare with 5. Press 4 twice and interact again for optional combat waves. Crouch and interact at the original site to disengage. Story prerequisites still apply.

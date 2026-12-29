@@ -3,6 +3,7 @@
 #include "GameFramework/GameModeBase.h"
 #include "RaidCombat.h"
 #include "SquadRules.h"
+#include "FieldDesk.h"
 #include "ExpeditionGameMode.generated.h"
 
 class AExpeditionCharacter;
@@ -17,6 +18,7 @@ public:
     virtual void InitGame(const FString& MapName, const FString& Options, FString& ErrorMessage) override;
     virtual void StartPlay() override;
     virtual void Tick(float Delta) override;
+    FExpeditionDesk Inquiry;
     void SyncWorld();
     void StartRaid();
     FString Objective() const;
@@ -60,6 +62,7 @@ private:
     UPROPERTY() TObjectPtr<class UAudioComponent> RotorSound;
     UPROPERTY() TObjectPtr<AActor> VaultDoor;
     UPROPERTY() TArray<TObjectPtr<AActor>> ArchiveDoors;
+    friend struct FExpeditionDesk;
     void RestoreArchiveDoors();
     UPROPERTY() TMap<FIntPoint,TObjectPtr<AActor>> Woods;
     UPROPERTY() TArray<TObjectPtr<AActor>> Animals;
