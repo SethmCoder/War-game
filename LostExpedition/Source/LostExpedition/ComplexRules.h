@@ -86,7 +86,7 @@ namespace Underworks
         bool Has(Point P) const { return Done.Contains(Sites[P].Key); }
         bool Access() const { return Has(Card)||Has(Bypass); }
         bool Stable() const { return Has(Drain)||Has(Rescue); }
-        bool Aligned() const { return Has(Compare) || (Minute(Done,0)==13 && Minute(Done,1)==12); }
+        bool Aligned() const { return Has(Compare) || Done.Contains("Evidence.Sync") || (Minute(Done,0)==13 && Minute(Done,1)==12); }
         bool Crisis() const { return Has(Compare) && !Stable(); }
         int Chapter() const
         {
