@@ -37,7 +37,7 @@ if(PC->Panel=="Inquiry")
     Print(Board.Response,401,1.25f);
     if(Flags.Contains(FExpeditionDesk::Token(Board.Current,Board.Remote?5:6)))Print(TEXT("5    Compare the other record"),456,1.15f);
     else Print(Board.Current<100?TEXT("Different sites hold different accounts."):
-        TEXT("Crouch and interact at a separate site to investigate a second source."),456,1.15f);
+        TEXT("Related records can support a second account. Review the tablet for leads."),456,1.15f);
     Print(TEXT("1 - 3    Commit"),513,1.15f);
     if(Board.Current>=100)DrawText(TEXT("4    Stand and fight"),Ink,X+330*S,Y+513*S,nullptr,1.15f*S);
     DrawText(TEXT("0    Leave"),Ink,X+908*S,Y+513*S,nullptr,1.15f*S);

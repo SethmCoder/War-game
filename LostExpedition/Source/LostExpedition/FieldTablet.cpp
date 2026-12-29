@@ -1,4 +1,6 @@
 #include "MissionLedger.h"
+#include "FieldInquiry.h"
+#include "FieldDesk.h"
 #include "ExpeditionPlayerController.h"
 #include "ExpeditionGameInstance.h"
 #include "ExpeditionGameMode.h"
@@ -137,14 +139,29 @@ private:
             if(!Complete)Line(TEXT("Current objective    /    ")+Game->Objective(),true);
             for(int Past=0;Past<Part;++Past)
                 Line(FString(TEXT("Complete    /    "))+UTF8_TO_TCHAR(LedgerRules::Campaign[Past].Name));
+            Line(TEXT("FIELD ACCOUNTS    /    Only recovered material is shown"),true);
+            for(const auto& File:FieldInquiry::Files)
+            {
+                const auto Seen=[&](int Route){return Done.Contains(FExpeditionDesk::Token(File.Id,Route));};
+                if(!Seen(5) && !Seen(6) && !Seen(7))continue;
+                const bool Settled=FExpeditionDesk::Solved(Done,File.Id);
+                Line(FString(UTF8_TO_TCHAR(File.Name))+(Settled?TEXT("    /    Reading accepted"):TEXT("    /    Open question")),true);
+                if(Seen(5))Line(UTF8_TO_TCHAR(File.Local));
+                if(Seen(6))Line(UTF8_TO_TCHAR(File.Remote));
+                else if(!Settled && Seen(5) && File.Id%100>1 && FExpeditionDesk::Solved(Done,File.Id-1))
+                    Line(TEXT("Prior testimony available. Crouch while inspecting the site to request another account."));
+                if(Seen(7))Line(TEXT("Independent conclusion from the evidence board"));
+                else if(Seen(1))Line(UTF8_TO_TCHAR(File.First));
+                else if(Seen(2))Line(UTF8_TO_TCHAR(File.Second));
+            }
             Line(TEXT("KNOWN INTELLIGENCE"),true);
             if(Part==1 && Game->PortOpen)
             {
                 Line(Found.Contains("PK.Report") ? TEXT("Kestrel    /    Complete") : TEXT("Kestrel    /    Identify who moved the freight"));
                 if(Found.Contains("PK.Imani"))Line(TEXT("Imani offered help in exchange for relief work."));
                 if(Found.Contains("PK.Courier"))Line(TEXT("The courier's card opens detention."));
-                if(Found.Contains("PK.Ledger"))Line(TEXT("Transit ledger    /    Lot 46. Service locks use the incoming lot number."));
-                if(Found.Contains("PK.Cargo"))Line(TEXT("Cold chain seal    /    Lot 46. Service locks follow the shipment."));
+                if(Found.Contains("PK.Ledger"))Line(TEXT("Transit ledger    /    The incoming lot appears on service credentials."));
+                if(Found.Contains("PK.Cargo"))Line(TEXT("Cold chain seal    /    Cold chain 46, return pallet 19. Service crews use the inbound number."));
                 if(Done.Contains("PK.Override"))Line(TEXT("Detention service lock released."));
                 else if(!Found.Contains("PK.Rook") && (Found.Contains("PK.Cargo")||Found.Contains("PK.Ledger")))
                 {
@@ -218,7 +235,7 @@ private:
                 Any=true;
                 Line(FString::Printf(TEXT("%s    /    $%d    /    %s"),UTF8_TO_TCHAR(Job.Name),Job.Pay,
                     Delivered?TEXT("Complete"):TEXT("Open")),true);
-                Line(UTF8_TO_TCHAR(Job.Lead));
+                if(!Found && !Delivered)Line(UTF8_TO_TCHAR(Job.Lead));
                 if(Delivered)continue;
                 Line(Found?TEXT("Recovered    /    Return to the market counters"):TEXT("Find the missing property."));
                 if(Nearby && Found)Button(TEXT("Return property and collect payment"),[this,State,Game,Paid,Job]{
@@ -338,6 +355,7 @@ private:
                 Line(FString(UTF8_TO_TCHAR(M.Id))+TEXT("   /   ")+UTF8_TO_TCHAR(M.Title),true);
                 Line(FString(UTF8_TO_TCHAR(History::Sections[M.Part]))+TEXT("   /   ")+UTF8_TO_TCHAR(M.Event));
                 if(Beat<5){Line(TEXT("Incomplete    /    Return to the field to resume"));continue;}
+                Line(TEXT("Complete    /    Personal account. Compare with independent records."));
                 Line(FString(UTF8_TO_TCHAR(M.People))+TEXT("   /   ")+UTF8_TO_TCHAR(M.Status));
                 if(i==3 && R.Responses.FindRef(Key)==2)Line(TEXT("Daughter    You do the mixing."));
                 if(i==5 && R.Responses.FindRef(Key)==2)Line(TEXT("Arlen    Rear count entrusted to Tom."));
@@ -382,6 +400,7 @@ private:
     {
         const TCHAR* Grades[]={TEXT("Unknown"),TEXT("Suspected"),TEXT("Confirmed"),TEXT("Contradictory")};
         Line(TEXT("PLAYER ANNOTATIONS    /    Classifications do not grant mission progress."));
+        Line(TEXT("A filed theory needs two examined records, a classification and a reason. Your notes stay private."));
         if (R.Analyzed.IsEmpty()) Line(TEXT("Use B while inspecting an archived record before pinning it."));
         auto Order=R.Analyzed;
         Order.StableSort([&](FName A,FName B){return R.PinOrder.FindRef(A)<R.PinOrder.FindRef(B);});
@@ -419,7 +438,19 @@ private:
             Line(Right.ToString()+TEXT("    /    ")+UTF8_TO_TCHAR(B.Summary));
             Edit(false);
             Button(FString(TEXT("Classification    /    "))+Grades[Rank],[this]{Rank=(Rank+1)%4; Refresh();});
-            Button(TEXT("Save connection"),[this,&R]{R.Links.Add(Pair(),Rank); R.Notes.Add(Pair(),Note); Refresh();});
+            Button(TEXT("Save connection"),[this,&R]{R.Links.Add(Pair(),Rank); R.Notes.Add(Pair(),Note);
+                auto* Session=PC->GetGameInstance<UExpeditionGameInstance>();
+                auto* Mode=PC->GetWorld()->GetAuthGameMode<AExpeditionGameMode>();
+                const int Id=LedgerRules::Corroborate(TCHAR_TO_UTF8(*Left.ToString()),TCHAR_TO_UTF8(*Right.ToString()),Rank,
+                    R.Analyzed.Contains(Left) && R.Analyzed.Contains(Right),!Note.TrimStartAndEnd().IsEmpty());
+                Message=TEXT("Filed as a personal interpretation.");
+                if(Session && Mode)
+                {
+                    if(FExpeditionDesk::ApplyFinding(*Mode,Id))
+                        Message=TEXT("Independent finding accepted. The original site can now be investigated directly.");
+                    Mode->Checkpoint();
+                }
+                Refresh();});
             if (R.Links.Contains(Pair())) Button(TEXT("Remove connection"),[this,&R]{
                 R.Links.Remove(Pair()); R.Notes.Remove(Pair()); Note.Reset(); Refresh();
             });

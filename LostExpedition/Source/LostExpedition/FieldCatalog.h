@@ -51,7 +51,7 @@ namespace Pack
          "North wing    /    Stores and barracks. South wing    /    Workshop.\n\nLast inventory    /    Receiver supply fuse out of service. Equipment bay stocks unverified."},
         {"Radio transcript",Documents,"A call from the occupied harbor.",Read,
          "Recovered transmission","Port Kestrel clinic","Fort Ardent receiver",
-         "Port Kestrel clinic calling. Anyone receiving?\n\nKeep this channel open."},
+         "Port Kestrel clinic calling on circuit 03. Anyone receiving?\n\nKeep this channel open."},
         {"Station codes",Documents,"Three nodes on the occupation network.",Read,
          "Network routing table","Surveillance station","Jungle relay",
          "01    Research\n02    Logistics\n03    Communications\n\nLocal surveillance feed disconnected."},
@@ -60,7 +60,7 @@ namespace Pack
          "Keep clear of the main lane. The processing yard is north of the depot. Check the safe room for Imani's instructions."},
         {"Transit ledger",Documents,"The expedition route appears in a freight record.",Read,
          "Ledger extract","Directorate logistics","Kestrel depot",
-         "The recorded shipment weights do not match the cargo.\n\nThe expedition coordinates were copied under Saran's clearance. The ledger does not identify who sent them."},
+         "Inbound 46    /    Returns 19    /    Bay 07\nThe recorded shipment weights do not match the cargo.\n\nThe expedition coordinates were copied under Saran's clearance. The ledger does not identify who sent them."},
         {"Transfer register",Documents,"Glass Facility dispatch register.",Read,
          "Test lot 46","Glass Facility","Laboratory dispatch",
          "Lot 46 matches the missing freight in the Kestrel ledger. Consigned to Graycap Airfield. Test reports list response times, but no yield."},
@@ -117,7 +117,7 @@ namespace Pack
         {"Archive pass",Mission,"Access credential for the archive security door."},
         {"Receiver fuse",Mission,"Restores power to the radio when fitted at signals."},
         {"Arlen's tag",Mission,"Expedition security lead.",Read,"Stamped service tag","Sergeant Tom Arlen","Fort perimeter","T. ARLEN   /   SECURITY\nThe edge is split. Ward remembers his friend pulling him toward cover."},
-        {"Clinic shipment",Mission,"Sealed medicines. Deliver them to the clinic."},
+        {"Clinic shipment",Mission,"Cold chain 46. Return pallet 19. Keep sealed for the clinic."},
         {"Test route marker",Mission,"The stamp matches the archive transit order.",Read,"Test marker rub","Shore survey","Namarra landing","The same broken ring as the archive seal. The lower inscription is unreadable."}
     };
     constexpr const char* Relevance(std::string_view Item)

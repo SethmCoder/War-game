@@ -1,8 +1,29 @@
 #include "../Source/LostExpedition/FieldInquiry.h"
+#include "../Source/LostExpedition/CampaignTrail.h"
 #include <cassert>
 #include <set>
 int main()
 {
+    // Each lead can be taken first. A lone record never suffices to close the district.
+    for(bool reverse:{false,true}){
+        Aegis::Trail trail;
+        assert(trail.Begin(true));
+        for(int chapter=1;chapter<=7;++chapter){
+            assert(trail.Mission==chapter);
+            if(chapter==3 || chapter==7){
+                const char* first=chapter==3?"Census":"Reroute";
+                const char* second=chapter==3?"Imani":"Saran";
+                const char* finish=chapter==3?"Shelter":"Silence";
+                assert(trail.Record(reverse?second:first));
+                assert(!trail.Record(finish));
+                auto resumed=trail;
+                assert(resumed.Record(reverse?first:second));
+                assert(resumed.Record(finish));
+                trail=resumed;
+            }else for(const auto& step:Aegis::Steps)if(step.Mission==chapter)assert(trail.Record(step.Id));
+        }
+        assert(trail.Mission==8);
+    }
     using namespace FieldInquiry;
     std::set<int> ids;
     std::set<std::string_view> texts;
