@@ -51,7 +51,7 @@ namespace Aegis
             if (Id=="StopProduction" || Id=="StopResearch" || Id=="Silence" ||
                 Id=="Ground" || Id=="Isolate" || Id=="DefenseOff" || Id=="ClosePort")
                 World.ShutDown(Area);
-            if (Id=="Saran") { World.Alarm=true; State=Condition::Threatened; }
+            if (Id=="Saran") { World.Alarm=true; if(!Has("Reroute"))State=Condition::Threatened; }
             if (Id=="Reroute") State=Condition::Damaged;
             if (Id=="StandDown") World.ShutDown(Military);
             if (Id=="DefenseOff") World.Alarm=false;
