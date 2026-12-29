@@ -21,6 +21,7 @@ namespace
         {
             if(Site->Index<0 || Site->Index>=Aegis::SiteCount)return 0;
             const auto Type=Aegis::Sites[Site->Index].Type;
+            if(Type==Aegis::Witness || Type==Aegis::Pump || Type==Aegis::Range)return 0;
             if(std::string_view(Aegis::Sites[Site->Index].Event)=="City.LabKit" || Type==Aegis::Optional)return 0;
         }
         const auto& Done=State.CompletedObjectives;
@@ -55,6 +56,9 @@ namespace
             if(Key=="FA.Radio")return 112;
             for(int i=0;i<6;++i)if(Key==Sites[i])return 101+i;
         }
+        // Optional intel and maintenance remain available during an investigation.
+        if(Key.StartsWith(TEXT("DB.Note")) || Key=="JO.13" || Key=="JO.14" || Key=="JO.15")return 0;
+        if(Part==3 && Underworks::Find(TCHAR_TO_UTF8(*Key))>=Underworks::Photograph)return 0;
         if(Part==3 && Key.StartsWith(TEXT("HC.")))
         {
             const int Index=Underworks::Read(Done).Chapter();
@@ -102,12 +106,56 @@ bool FMissionFront::Intercept(AExpeditionGameMode& Game,AExpeditionCharacter& Pl
 {
     auto& State=*Player.GetGameInstance<UExpeditionGameInstance>();
     if(Game.InAircraft || Game.DrivingAid || State.Records.Helming)return false;
+    // Collected independent reports can settle a case before its principal site is visited.
+    if(auto* Item=Cast<AExpeditionPickup>(Target))
+    {
+        const FString Name=Item->PersistentId.ToString();
+        int Survey=0;
+        const int Dry=DryLake::Find(TCHAR_TO_UTF8(*Name));
+        const int Deep=Underworks::Find(TCHAR_TO_UTF8(*Name));
+        if(Dry>=DryLake::Optional && State.CampaignPart()==4)Survey=401+Dry-DryLake::Optional;
+        if(Deep>=Underworks::Photograph && State.CampaignPart()==3)
+            for(int i=0;i<10;++i)if(Underworks::Missions[i].Optional==Deep)Survey=301+i;
+        if(Name=="JO.13" || Name=="JO.14")Survey=508;
+        if(Name=="PK.Cargo")Survey=111;
+        if(Name=="PK.Ledger")Survey=106;
+        if(Name=="PK.Courier")Survey=105;
+        if(Name=="FA.Fuse")Survey=112;
+        if(Survey && !FExpeditionDesk::Solved(State.CompletedObjectives,Survey) && !State.CompletedObjectives.Contains(FExpeditionDesk::Token(Survey,6)))
+        {
+            Game.Inquiry.Open(Player,Survey,true,Target);
+            return true;
+        }
+    }
     const int Id=SectorFor(State,Target);
     if(!Id)return false;
-    if(Mission)return true;
+    if(Mission)
+    {
+        if(Mission==Id && Player.bIsCrouched)
+        {
+            Reset();
+            State.CompletedObjectives.Remove(FExpeditionDesk::Token(Id,4));
+            Game.Inquiry.Open(Player,Id,false,Target);
+            return true;
+        }
+        else return true;
+    }
+    if(FExpeditionDesk::Solved(State.CompletedObjectives,Id))return false;
     int Index=0;
     while(Index<ExpeditionSector::Challenges && State.CompletedObjectives.Contains(SectorKey(Id,Index)))++Index;
     if(Index==ExpeditionSector::Challenges)return false;
+    if(!State.CompletedObjectives.Contains(FExpeditionDesk::Token(Id,4)) && Index==0)
+    {
+    const auto* Item=Cast<AExpeditionPickup>(Target);
+        const bool Other=Item && (Item->PersistentId=="HC.Bypass" || Item->PersistentId=="HC.Drain" || Item->PersistentId=="JO.12");
+        if(Other)
+        {
+            Game.Inquiry.Open(Player,Id,true,Target);
+            return true;
+        }
+        Game.Inquiry.Open(Player,Id,false,Target);
+        return true;
+    }
     Mission=Id;
     Stage=Index;
     Wait=2;
@@ -218,7 +266,7 @@ void FMissionFront::Tick(AExpeditionGameMode& Game,AExpeditionCharacter& Player,
         return;
     }
     Wait-=Delta;
-    Hint=Live ? TEXT("Clear the patrol    /    Watch the flanks") : TEXT("Regroup    /    Move to clear ground");
+    Hint=Live ? TEXT("Crouch + interact at the original site to disengage") : TEXT("Regroup    /    Move to clear ground");
     if(Next<0 || Live>=Setup.Limit || Wait>0)return;
     Wait=.6f;
     const FVector Here=Player.GetActorLocation();
