@@ -31,7 +31,7 @@ This source release has not yet been compiled or playtested in Unreal.
 
 Forest insertion
 Start a new game for the landing. Enter skips the flight. Existing saves resume on foot.
-Follow the tire tracks east or open M and search the two nearby teal markers with E.
+Use tracks and landmarks. M records searched caches. J shows the current goal and recovered records.
 The logging spur and dry creek supplies also contain schedules. Recover both to double
 the time before scanner damage in the yard. Move slowly while crouched to avoid
 disturbing boars. Deer will scatter. The helicopter is cinematic only.
