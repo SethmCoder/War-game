@@ -114,7 +114,9 @@ void AExpeditionGameMode::UseCitySite(int32 Index,AExpeditionCharacter* Ward)
         Ward->Gun.Spare=FMath::Min(36,12*FMath::Max(0,Pack::Capacity-Ward->LoadUnits()+Pack::AmmoUnits(Ward->Gun.Spare)));
         if (T.Has("Issue")) { Notify(TEXT("Reserve replenished")); return; }
     }
-    if (Site.Type==Aegis::Quiet)
+    const bool Trusted=FExpeditionDesk::Solved(S->CompletedObjectives,200+T.Mission) &&
+        S->CompletedObjectives.Contains(FExpeditionDesk::Token(200+T.Mission,2));
+    if (Site.Type==Aegis::Quiet || (Trusted && (Id=="StopProduction" || Id=="StopResearch" || Id=="Ground" || Id=="Isolate" || Id=="Reroute")))
     {
         S->CompletedObjectives.AddUnique(FName(*(FString(TEXT("Quiet."))+UTF8_TO_TCHAR(Site.Event))));
         if (Id=="Shelter") S->CompletedObjectives.AddUnique("City.Trust");

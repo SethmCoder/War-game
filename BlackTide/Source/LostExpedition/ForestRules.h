@@ -48,11 +48,13 @@ namespace TideForest
     }
     template<class Flags> bool LiftClear(const Flags& done)
     {
+        if(done.Contains("Evidence.2.1") || done.Contains("Evidence.2.2"))return done.Contains("BT.Research");
         return done.Contains("BT.Research") && done.Contains("BT.Sentry") &&
             done.Contains("BT.Yard") && done.Contains("BT.Watch") && done.Contains("BT.Lobby");
     }
     template<class Flags> bool VaultClear(const Flags& done)
     {
+        if(done.Contains("Evidence.2.1") || done.Contains("Evidence.2.2") || done.Contains("Evidence.3.1") || done.Contains("Evidence.3.2"))return done.Contains("BT.Descent");
         return done.Contains("BT.Descent") && done.Contains("BT.DetailA") &&
             done.Contains("BT.DetailB") && done.Contains("BT.DetailC");
     }

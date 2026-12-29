@@ -8,6 +8,7 @@
 #include "SquadRules.h"
 #include "SeaRoute.h"
 #include "MissionFront.h"
+#include "FieldDesk.h"
 #include "ExpeditionGameMode.generated.h"
 
 UCLASS()
@@ -20,6 +21,8 @@ public:
     virtual void StartPlay() override;
     virtual void Tick(float Delta) override;
     FMissionFront Front;
+    friend struct FExpeditionDesk;
+    FExpeditionDesk Inquiry;
     void SyncWorld();
     void CommandSquad();
     bool EngageDetail(class AArchiveGuard* Shooter,FVector Target);

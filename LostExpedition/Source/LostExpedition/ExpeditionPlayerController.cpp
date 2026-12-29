@@ -14,9 +14,22 @@ static bool SceneActive(AExpeditionPlayerController* PC)
     return Raid && Raid->InScene();
 }
 
+void AExpeditionPlayerController::EvidenceKey(int Key)
+{
+    if(Panel!="Inquiry")return;
+    if(auto* Game=GetWorld()->GetAuthGameMode<AExpeditionGameMode>())
+        if(auto* PawnActor=Cast<AExpeditionCharacter>(GetPawn())) Game->Inquiry.Choose(*Game,*PawnActor,Key);
+}
+
 void AExpeditionPlayerController::SetupInputComponent()
 {
     Super::SetupInputComponent();
+    InputComponent->BindKey(EKeys::Zero,IE_Pressed,this,&AExpeditionPlayerController::EvidenceDigit<0>).bExecuteWhenPaused=true;
+    InputComponent->BindKey(EKeys::One,IE_Pressed,this,&AExpeditionPlayerController::EvidenceDigit<1>).bExecuteWhenPaused=true;
+    InputComponent->BindKey(EKeys::Two,IE_Pressed,this,&AExpeditionPlayerController::EvidenceDigit<2>).bExecuteWhenPaused=true;
+    InputComponent->BindKey(EKeys::Three,IE_Pressed,this,&AExpeditionPlayerController::EvidenceDigit<3>).bExecuteWhenPaused=true;
+    InputComponent->BindKey(EKeys::Four,IE_Pressed,this,&AExpeditionPlayerController::EvidenceDigit<4>).bExecuteWhenPaused=true;
+    InputComponent->BindKey(EKeys::Five,IE_Pressed,this,&AExpeditionPlayerController::EvidenceDigit<5>).bExecuteWhenPaused=true;
     InputComponent->BindAction("QuickWheel",IE_Pressed,this,&AExpeditionPlayerController::QuickWheel);
     InputComponent->BindAction("MarkPosition",IE_Pressed,this,&AExpeditionPlayerController::MarkPosition);
     InputComponent->BindAction("ContinueGame",IE_Pressed,this,&AExpeditionPlayerController::ContinueGame).bExecuteWhenPaused = true;
@@ -89,7 +102,7 @@ void AExpeditionPlayerController::ShowPanel(FName Name)
         SelectRow(Prior);
     }
     Panel = Name;
-    SetPause(Name=="Title" || Name=="Paused" || Name=="Settings" || Name=="Confirm");
+    SetPause(Name=="Inquiry" || Name=="Title" || Name=="Paused" || Name=="Settings" || Name=="Confirm");
     bShowMouseCursor=true;
     bEnableClickEvents=true;
     bEnableMouseOverEvents=true;

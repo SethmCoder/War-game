@@ -500,6 +500,7 @@ void AExpeditionCharacter::Interact()
     FExpeditionPrompt Info;
     if (!FocusPrompt(Info) || Previous.IsStale() || (Previous.IsValid() && Previous!=FocusActor)) return;
     auto* Raid=GetWorld()->GetAuthGameMode<AExpeditionGameMode>();
+    if(Raid && Raid->Inquiry.Secondary(*this,FocusActor.Get()))return;
     if (!Info.bAvailable)
     {
         if (Raid) Raid->Notify(Info.Reason.IsEmpty() ? TEXT("Unavailable") : Info.Reason.ToString());

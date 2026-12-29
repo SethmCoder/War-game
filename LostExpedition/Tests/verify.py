@@ -60,7 +60,7 @@ pad={action:key for action,key in bindings if key.startswith('Gamepad_')}
 assert keyboard['Map']=='M' and keyboard['Photograph']=='P'
 assert keyboard['QuickWheel']=='V' and pad['QuickWheel']=='Gamepad_LeftShoulder'
 assert {'Inventory','Tablet','Map','OptionLeft','OptionRight','OptionUp','OptionDown','BeginRaid','Pause'}<=pad.keys()
-assert 'SetPause(Name=="Title" || Name=="Paused" || Name=="Settings" || Name=="Confirm")' in cpp
+assert 'SetPause(Name=="Inquiry" || Name=="Title" || Name=="Paused" || Name=="Settings" || Name=="Confirm")' in cpp
 assert 'Care::Advance(' in cpp
 # Parts 1–3 are played on foot. Old save fields must never enable aircraft access.
 runtime='\n'.join(p.read_text() for p in source.iterdir() if p.suffix in ('.cpp','.h') and p.name!='FieldSaveTest.cpp')

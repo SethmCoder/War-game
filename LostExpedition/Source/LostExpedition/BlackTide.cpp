@@ -338,6 +338,7 @@ void AExpeditionGameMode::StartRaid(const UExpeditionSaveGame* Prior)
 
 void AExpeditionGameMode::SyncWorld()
 {
+    Inquiry.Restore(GetGameInstance<UExpeditionGameInstance>()->CompletedObjectives);
     Front.Reset();
     if (!Gate) return;
     FinishScene();

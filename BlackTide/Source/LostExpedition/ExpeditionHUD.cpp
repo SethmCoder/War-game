@@ -1,3 +1,4 @@
+#include "FieldInquiry.h"
 #include "ExpeditionHUD.h"
 #include "ForestRules.h"
 #include "ExpeditionGameInstance.h"
@@ -42,7 +43,8 @@ void AExpeditionHUD::DrawHUD()
     const auto* Campaign=PC->GetGameInstance<UExpeditionGameInstance>();
     const auto& Done=Campaign->CompletedObjectives;
     const FVector Here = Player->GetActorLocation();
-    const FVector Goal = Raid->Target();
+    #include "DeskHUD.inl"
+
     if (PC->Panel != NAME_None)
     {
         DrawRect(Ink,0,0,W,H);
@@ -193,9 +195,9 @@ void AExpeditionHUD::DrawHUD()
                 DrawRect(Gold,800*S,260*S,5*S,Done.Contains("BT.Vault")?90*S:252*S);
                 Text(TEXT("Lift"),204,214);
                 Text(TEXT("Vault"),820,214);
-                Pin(Goal-Raid->Landing,Gold);
+
                 Pin(Local,Paper);
-                Text(TEXT("White    Ward        Gold    Objective"),550,640);
+                Text(TEXT("White    Ward"),550,640);
                 return;
             }
             Text(TEXT("LOCAL PLAN    /    Archive to the east"),100,140);
@@ -212,10 +214,9 @@ void AExpeditionHUD::DrawHUD()
                 Mark(Raid->Landing+FVector(2750,-1080,0),140,140,Done.Contains("BT.Bypass")?Paper:Gold);
                 Text(TEXT("Signals"),704,187,1.0);
             }
-            if(Done.Contains("BT.Observed") || Done.Contains("BT.Access") || !Done.Contains("BT.Kit"))
-                Mark(Goal,130,130,Gold);
+
             Mark(Here,75,75,Paper);
-            Text(TEXT("White    Ward        Gold    Objective"),600,640);
+            Text(TEXT("White    Ward"),600,640);
         }
         else
         {
@@ -257,12 +258,8 @@ void AExpeditionHUD::DrawHUD()
     DrawRect(FLinearColor(.75,.14,.1),32*S,32*S,2*S*Player->Health,12*S);
     DrawRect(FLinearColor(.36,.68,.32),32*S,54*S,2*S*Player->Stamina,8*S);
     DrawRect(Ink,W-470*S,20*S,450*S,56*S);
-    Text(Raid->Objective(),W/S-456,28,1.25);
-    const float Turn=FRotator::NormalizeAxis((Goal-Here).Rotation().Yaw-PC->GetControlRotation().Yaw);
-    if(!Done.Contains("BT.Base") && FMath::Abs((Here-Raid->Landing).Y-TideForest::Trail((Here-Raid->Landing).X))<950)
-        Text(TEXT("Read the road    /    M   Field map"),W/S-456,52,1.1);
-    else Text(FString::Printf(TEXT("%.0f m   /   %s   /   M   Map"),FVector::Dist2D(Here,Goal)/100.,
-        FMath::Abs(Turn)<15?TEXT("Ahead"):Turn>0?TEXT("Turn right"):TEXT("Turn left")),W/S-456,52,1.1);
+    Text(Done.Contains("BT.Base")?TEXT("02    SALTWATER ARCHIVE"):TEXT("01    FOREST INSERTION"),W/S-456,28,1.25);
+    Text(TEXT("J    Records      M    Survey"),W/S-456,52,1.1);
     if(Raid->Exposure>0)
     {
         const bool Delay=TideInsertion::HasTiming(Done);
@@ -303,6 +300,11 @@ void AExpeditionHUD::NotifyHitBoxClick(FName Key)
 {
     auto* PC=Cast<AExpeditionPlayerController>(GetOwningPlayerController());
     if(!PC || PC->Panel.IsNone())return;
+    if(PC->Panel=="Inquiry" && Key.ToString().StartsWith(TEXT("Proof")))
+    {
+        PC->Keypad(FCString::Atoi(*Key.ToString().Mid(5)));
+        return;
+    }
     if(PC->Panel=="Keypad" && Key.ToString().StartsWith(TEXT("Pad")))
     {
         PC->Keypad(FCString::Atoi(*Key.ToString().Mid(3))-1);

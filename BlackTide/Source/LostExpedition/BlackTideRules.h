@@ -15,7 +15,7 @@ namespace BlackTide
     {
         if(done.Contains("BT.Extracted"))return false;
         if(key=="BT.Pass")return done.Contains("BT.Kit") && !found.Contains("BT.Pass");
-        if(key=="BT.Reader")return found.Contains("BT.Pass") && !done.Contains("BT.Access");
+        if(key=="BT.Reader")return (found.Contains("BT.Pass") || done.Contains("Evidence.1.1") || done.Contains("Evidence.1.2")) && !done.Contains("BT.Access");
         if(key=="BT.Research")return done.Contains("BT.Access") && !done.Contains("BT.Research");
         if(key=="BT.Files")return done.Contains("BT.Research") && done.Contains("BT.Vault") && !found.Contains("BT.Files");
         if(key=="BT.Observed")return !done.Contains("BT.Observed");
