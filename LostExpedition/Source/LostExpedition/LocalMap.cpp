@@ -212,7 +212,10 @@ void AExpeditionHUD::DrawLocalMap(AExpeditionGameMode* Raid,FVector Here,FVector
         Strip(142,Mid-490*ScaleY,226,980*ScaleY,FLinearColor(.12,.25,.26));
         Strip(368,Mid-180*ScaleY,99,360*ScaleY,Grey);
         Strip(467,Mid-1900*ScaleY,620,3800*ScaleY,FLinearColor(.105,.164,.174));
-        if (Expanded)
+        const bool Surveyed=(Passage.Zone==SeaRoute::Glass && Passage.Research) ||
+            (Passage.Zone==SeaRoute::Graycap && Passage.Flight) ||
+            (Passage.Zone==SeaRoute::Blackwater && Passage.Naval);
+        if (Expanded && Surveyed)
         {
             // Derive walls and cover from the same footprint as gameplay collision.
             Strip(467,Mid-6160*ScaleY,620,4260*ScaleY,FLinearColor(.15,.22,.23));
@@ -222,15 +225,13 @@ void AExpeditionHUD::DrawLocalMap(AExpeditionGameMode* Raid,FVector Here,FVector
                 Strip(255+float(P.X-Size.X*.5)*.141f,Mid+float(P.Y-Size.Y*.5)*ScaleY,
                     float(Size.X)*.141f,float(Size.Y)*ScaleY,FLinearColor(.29,.37,.38));
             });
-            const auto& Next=SeaRoute::Sites[Passage.Next()];
-            Pin(FVector(Next.X,Next.Y,0),Blue,UTF8_TO_TCHAR(Next.Label));
-            Label(TEXT("Blue    /    Current objective"),655,592,Blue);
+            Label(TEXT("Field survey    /    Unverified sites omitted"),655,592,Blue);
         }
         for (int i=0;i<SeaRoute::Count;++i)
         {
             const auto& Site=SeaRoute::Sites[i];
             if (Site.Zone!=Passage.Zone || i==Passage.Next()) continue;
-            if (i==SeaRoute::Board || (i==SeaRoute::Samples && Passage.Research) ||
+            if ((i==SeaRoute::Board && (Passage.Freight || Passage.Terminal)) || (i==SeaRoute::Samples && Passage.Research) ||
                 (i==SeaRoute::Plan && Passage.Flight) || (i==SeaRoute::Command && Passage.Released) ||
                 (i==SeaRoute::Clinic && Passage.Treated) || (i==SeaRoute::Diversion && Passage.Diverted) ||
                 (i==SeaRoute::Recall && Passage.Recalled) || (i==SeaRoute::Orders && Passage.Naval) || (i==SeaRoute::Manifest && Passage.Freight) ||
