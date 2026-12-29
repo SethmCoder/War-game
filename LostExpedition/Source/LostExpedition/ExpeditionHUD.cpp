@@ -1,4 +1,5 @@
 #include "Engine/TextureRenderTarget2D.h"
+#include "FieldInquiry.h"
 #include "ExpeditionHUD.h"
 #include "ExpeditionCharacter.h"
 #include "ArchiveGuard.h"
@@ -16,6 +17,11 @@ void AExpeditionHUD::NotifyHitBoxClick(FName BoxName)
     Super::NotifyHitBoxClick(BoxName);
     auto* PC=Cast<AExpeditionPlayerController>(GetOwningPlayerController());
     if (!PC || PC->Panel.IsNone()) return;
+    if(PC->Panel=="Inquiry" && BoxName.ToString().StartsWith(TEXT("Proof")))
+    {
+        PC->EvidenceKey(FCString::Atoi(*BoxName.ToString().Mid(5)));
+        return;
+    }
     PC->Activate(BoxName);
 }
 
@@ -68,6 +74,7 @@ void AExpeditionHUD::DrawHUD()
     }
     const auto& Records=PC->GetGameInstance<UExpeditionGameInstance>()->Records;
     const FVector Here = Player->GetActorLocation();
+    #include "DeskHUD.inl"
     const FVector Goal = Raid->Target();
     const auto Route=Raid->Passage();
     const bool AtSea=Route.Zone!=SeaRoute::Port;
@@ -375,7 +382,13 @@ void AExpeditionHUD::DrawHUD()
     }
     if (Player->Exhausted) Text(TEXT("Exhausted"),30,93,1.08f);
     DrawRect(Ink,W-470*S,20*S,450*S,56*S);
-    FitText(Raid->Objective(),W/S-456,28,420,1.25,Paper);
+    const auto* CaseState=PC->GetGameInstance<UExpeditionGameInstance>();
+    const auto* Lead=FieldInquiry::Lookup(Raid->Inquiry.Current);
+    if(CaseState->CampaignPart()==0 || Raid->InAircraft || Raid->DrivingAid || CaseState->Records.Helming)
+        FitText(Raid->Objective(),W/S-456,28,420,1.25,Paper);
+    else if(Lead && Lead->Id/100==CaseState->CampaignPart() && !FExpeditionDesk::Solved(CaseState->CompletedObjectives,Lead->Id))
+        FitText(UTF8_TO_TCHAR(Lead->Name),W/S-456,28,420,1.25,Paper);
+    else FitText(TEXT("FIELD INVESTIGATION"),W/S-456,28,420,1.15,Paper);
     if (!Raid->Front.Title.IsEmpty())
     {
         DrawRect(Ink,W-470*S,76*S,450*S,27*S);
