@@ -319,6 +319,7 @@ void AExpeditionGameMode::StartRaid(bool StartNamarra)
 
 void AExpeditionGameMode::SyncWorld()
 {
+    Inquiry.Restore(GetGameInstance<UExpeditionGameInstance>()->CompletedObjectives);
     Front.Reset();
     if (!Gate) return;
     FinishScene();
