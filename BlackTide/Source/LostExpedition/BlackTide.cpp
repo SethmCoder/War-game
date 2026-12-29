@@ -40,7 +40,7 @@ namespace
 
     BlackTide::Phase Stage(const UExpeditionGameInstance& State)
     {
-        return BlackTide::Current(State.CollectedPickups.Contains("BT.Pass"),
+        return BlackTide::Current(BlackTide::Clearance(State.CollectedPickups,State.CompletedObjectives) || State.CompletedObjectives.Contains("BT.Access"),
             State.CollectedPickups.Contains("BT.Files"), State.CompletedObjectives.Contains("BT.Extracted"));
     }
 
@@ -429,30 +429,12 @@ FString AExpeditionGameMode::Objective() const
 {
     const auto* S=GetGameInstance<UExpeditionGameInstance>();
     const auto& Done=S->CompletedObjectives;
-    if(!Done.Contains("BT.Base"))
-    {
-        if(Done.Contains("BT.Power"))return TEXT("01   Trace the power line to Saltwater");
-        if(Done.Contains("BT.Ruts"))return TEXT("01   Find the relay   /   Check dry creek");
-        return TEXT("01   Find Saltwater   /   Tracks or logging spur");
-    }
-    if(!Done.Contains("BT.Access") && !S->CollectedPickups.Contains("BT.Files"))
-        return S->CollectedPickups.Contains("BT.Pass")?TEXT("02   Unlock the archive gate"):
-            Done.Contains("BT.Observed")?TEXT("02   Take the checkpoint pass"):TEXT("02   Check the perimeter feed");
-    const bool Below=UGameplayStatics::GetPlayerPawn(this,0)->GetActorLocation().Z-Landing.Z<-1000;
-    if(Below)
-    {
-        if(S->CollectedPickups.Contains("BT.Files"))return TEXT("02   Return to the F-4 lift");
-        const int Room=ArchiveLocks::Stage(Done);
-        if(!ArchiveLocks::Secure(Done,Room))return Room==3?TEXT("02   Fight through the inner stacks"):TEXT("02   F-4   /   Clear this room");
-        if(Room==0)return TEXT("02   Relay bank   /   Tune low to high");
-        if(Room==1 && Done.Contains("BT.Dispatch"))return FString::Printf(TEXT("02   Pressure   /   %d of 7 bar"),ArchiveLocks::Total(ArchiveLocks::Mask(Done)));
-        if(Done.Contains("BT.Vault"))return TEXT("02   Recover the critical documents");
-        if(!Done.Contains("BT.Dispatch"))return TEXT("02   Read the F-4 dispatch log");
-        return TEXT("02   Decode the vault keypad");
-    }
-    if(Done.Contains("BT.Research") && !S->CollectedPickups.Contains("BT.Files"))
-        return TideForest::LiftClear(Done)?TEXT("02   Take the elevator to F-4"):TEXT("02   Clear perimeter and lobby guards");
-    return UTF8_TO_TCHAR(BlackTide::Briefs[int(BlackTide::Next(S->CollectedPickups,S->CompletedObjectives))].Text);
+    if(!Done.Contains("BT.Base"))return TEXT("01   Locate the Saltwater installation");
+    if(Done.Contains("BT.Extracted"))return TEXT("02   Evidence delivered");
+    if(S->CollectedPickups.Contains("BT.Files"))return TEXT("02   Extract with the signed orders");
+    if(!Done.Contains("BT.Access"))return TEXT("02   Establish archive clearance");
+    if(!Done.Contains("BT.Research"))return TEXT("02   Identify the subject of the trials");
+    return TEXT("02   Recover the signed order that matches the trials");
 }
 
 bool AExpeditionGameMode::UseStation(FName Key,AExpeditionCharacter* Player)
@@ -519,7 +501,7 @@ bool AExpeditionGameMode::UseStation(FName Key,AExpeditionCharacter* Player)
             const int Next=ArchiveLocks::Tune(Done.Contains("BT.Tune2")?2:Done.Contains("BT.Tune1")?1:0,I);
             Done.Remove(FName("BT.Tune1"));Done.Remove(FName("BT.Tune2"));
             if(Next)Done.AddUnique(FName(Next==1?"BT.Tune1":Next==2?"BT.Tune2":"BT.Relay"));
-            Notify(Next?FString::Printf(TEXT("Relay sequence   %d / 3"),Next):FString(TEXT("Reset   /   Start at the lowest frequency")));
+            Notify(Next?FString::Printf(TEXT("Relay sequence   %d / 3"),Next):FString(TEXT("Relay sequence rejected. Bank reset.")));
         }
         else
         {

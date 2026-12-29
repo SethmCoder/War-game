@@ -65,14 +65,14 @@ void AExpeditionHUD::DrawHUD()
                 Seals+=FString::Printf(TEXT("%s  %d       "),UTF8_TO_TCHAR(Row.Label),Row.Seal);
                 Times+=FString::Printf(TEXT("%s  %02d:%02d       "),UTF8_TO_TCHAR(Row.Label),Row.Arrival/100,Row.Arrival%100);
             }
-            Text(Seals,100,Y,1.3);
+            Text(Done.Contains("BT.Research") ? Seals : FString(TEXT("Trial register unavailable")),100,Y,1.3);
             Text(Done.Contains("BT.Dispatch")?Times:FString(TEXT("F-4      /     Arrival log missing. Check dispatch on the vault floor.")),100,Y+38,1.3);
         };
         if(PC->Panel=="Keypad")
         {
             Text(TEXT("SALTWATER    /    F-4     +     SECURE RECORDS"),100,74,1.45);
             DrawRect(Gold,100*S,119*S,1080*S,2*S);
-            Text(TEXT("Enter one seal digit per shipment, earliest arrival first."),100,153,1.65);
+            Text(TEXT("Receiving clerk    /    First through the door, first in the register."),100,153,1.4);
             Records(208);
             const auto& Entry=PC->VaultEntry;
             for(int I=0;I<4;++I)
@@ -136,7 +136,12 @@ void AExpeditionHUD::DrawHUD()
         }
         else if (PC->Panel=="Journal")
         {
-            Text(TEXT("MEMORY ARCHIVE    /    CAPTAIN ELIAS WARD"),100,142,1.65);
+            Text(Raid->Objective(),100,119,1.22);
+            Text(Done.Contains("BT.Dispatch") ? TEXT("Arrival register recovered") :
+                Done.Contains("BT.Observed") && Done.Contains("BT.Bypass") ? TEXT("Signals desk and perimeter feed agree on the duty change.") :
+                Done.Contains("BT.Power") ? TEXT("A live supply line crosses the forest") :
+                Done.Contains("BT.Ruts") ? TEXT("Heavy traffic passed the clearing") :
+                TEXT("No verified route on file"),100,155,1.1);
             if(!Done.Contains("BT.Kit") && !Done.Contains("BT.Observed"))Text(TEXT("No recollections recorded."),100,217);
             if(Done.Contains("BT.Kit")){
                 Text(TEXT("The military past    /    Personal account"),100,210);
@@ -150,7 +155,11 @@ void AExpeditionHUD::DrawHUD()
                 Text(TEXT("The archive door    /    Incomplete"),100,430);
                 Text(TEXT("Moss heard me give the all clear twice. I cannot account for the interval."),100,467,1.17);
             }
-            if(Done.Contains("BT.Research") && !Done.Contains("BT.Archive"))Records(520);
+            if(Done.Contains("BT.Research") && !Done.Contains("BT.Archive"))
+            {
+                Records(520);
+                Text(TEXT("Maintenance slip    /    Each relay must be higher than the last. Pump relief opens above 7 bar."),100,604,1.05);
+            }
             if(Done.Contains("BT.Archive"))Text(TEXT("Independent record    /    Transit order recovered. Open Tab to inspect."),100,561,1.15);
         }
         else if (PC->Panel == "Map")
@@ -176,11 +185,11 @@ void AExpeditionHUD::DrawHUD()
                 for(const auto& Post:TideForest::Sites)
                 {
                     const FName Key(*FString::Printf(TEXT("BT.Cache.%s"),UTF8_TO_TCHAR(Post.Name)));
-                    if(!Done.Contains(Key) && std::hypot(Local.X-Post.X,Local.Y-Post.Y)>40000)continue;
+                    if(!Done.Contains(Key))continue;
                     if(FMath::Abs((Post.X-CX)*Zoom)>530 || FMath::Abs((Post.Y-CY)*Zoom)>195)continue;
                     Dot(Post.X,Post.Y,8,Done.Contains(Key)?FLinearColor::Gray:FLinearColor(.23,.84,.72));
                 }
-                Text(TEXT("Teal   Nearby supplies      Grey   Searched"),710,150,1.05);
+                Text(TEXT("Grey   Searched supplies"),710,150,1.05);
                 Dot(Local.X,Local.Y,10,Paper);
                 Text(FString::Printf(TEXT("White   Ward      Gold   Drop zone       %.2f mi from insertion"),std::hypot(Local.X-TideForest::Drop,Local.Y)/160934.4),320,640,1.15);
                 return;
@@ -278,7 +287,7 @@ void AExpeditionHUD::DrawHUD()
             Key=="BT.AmmoInner"?TEXT("Refill ammunition"):
             Key=="BT.Vault"?(Done.Contains("BT.Vault")?TEXT("Vault open"):TEXT("Use vault keypad")):
             Key=="BT.Kit" || Key=="BT.Ammo"?TEXT("Refill ammunition"):Key=="BT.Bypass"?TEXT("Disable scanner"):
-            Key=="BT.Reader"?TEXT("Use archive pass"):Key=="BT.Research"?TEXT("Copy trial seal register"):
+            Key=="BT.Reader"?TEXT("Present clearance"):Key=="BT.Research"?TEXT("Copy trial seal register"):
             Key=="BT.Observed"?TEXT("View perimeter feed"):Pickup->ItemId.ToString();
         Text(TEXT("E    ")+Action,W/S/2-100,H/S/2+36);
     }

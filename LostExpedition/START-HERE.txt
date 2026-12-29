@@ -18,4 +18,4 @@ The Windows steps have not been executed on the development Mac.
 The Hidden Complex follows the Aegis departure. See HIDDEN_COMPLEX.md for mission and clock checks.
 
 Field investigations
-Interact at mission sites to examine records. Choose with 1-3 or leave with 0. Investigate other field intel or crouch and interact with a different object away from an unresolved site for another account. Compare with 5. Press 4 twice and interact again for optional combat waves. Crouch and interact at the original site to disengage. Story prerequisites still apply.
+Interact at mission sites to examine records. Choose with 1-3 or leave with 0. Examine related field intel. Crouch and interact at a related source or follow up at the original site when supported by earlier testimony. T shows recovered accounts. Compare examined records on the board and file a classification with a note. Side quests pay at the market. Compare with 5. Press 4 twice and interact again for optional combat waves. Crouch and interact at the original site to disengage. Story prerequisites still apply.

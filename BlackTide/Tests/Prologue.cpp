@@ -34,7 +34,7 @@ int main()
         done.insert("BT.Observed");
         if (bypass) done.insert("BT.Bypass");
         assert(SensorActive(done.Contains("BT.Bypass"))!=bypass);
-        resume(Task::Pass);
+        resume(bypass?Task::Breach:Task::Pass);
         found.insert("BT.Pass");
         resume(Task::Breach);
         done.insert("BT.Access");
