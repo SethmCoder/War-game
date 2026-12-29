@@ -204,7 +204,7 @@ void AExpeditionGameMode::SyncComplex()
         const FVector At=Post ? FVector(1120+i*220,1260,90) : FVector(-405,-340+i*270,90);
         Person->SetActorLocationAndRotation(SeaOrigin()+At,FRotator(0,Post?-90:0,0));
     }
-    const bool Duty=P.Has(Underworks::Card) && !P.Has(Underworks::Seal) && !Done.Contains("HC.Watch");
+    const bool Duty=!WorkComplete(3012) && P.Has(Underworks::Card) && !P.Has(Underworks::Seal) && !Done.Contains("HC.Watch");
     if (SeaGuard->Id!="HC.Watch" || SeaGuard->IsHidden()==Duty)
         SeaGuard->Deploy("HC.Watch",SeaOrigin()+FVector(3150,0,90),0,1.25f,!Duty);
 }

@@ -21,6 +21,17 @@ public:
     virtual void StartPlay() override;
     virtual void Tick(float Delta) override;
     FMissionFront Front;
+    static FName WorkKey(int Id,int Step);
+    int ActiveWork() const;
+    bool WorkComplete(int Id) const;
+    bool WorkAvailable(int Id) const;
+    FVector WorkPoint(int Id,int Index) const;
+    bool AtWorkDesk(int Id,const class AExpeditionCharacter* Ward) const;
+    void SelectWork(int Id);
+    void ReadWork(class AExpeditionPickup* Object,class AExpeditionCharacter* Ward);
+    FString SettleWork(int Id,int Option,class AExpeditionCharacter* Ward);
+    void RefreshWork();
+    TArray<TWeakObjectPtr<class AExpeditionPickup>> WorkActors;
     friend struct FExpeditionDesk;
     FExpeditionDesk Inquiry;
     void SyncWorld();

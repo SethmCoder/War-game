@@ -99,7 +99,7 @@ void AExpeditionGameMode::ComplexTick(float Delta,AExpeditionCharacter* Ward)
     }
     if (DispatchTravel>0)
     {
-        DispatchTravel=FMath::Max(0.f,DispatchTravel-Delta*90.f);
+        DispatchTravel=FMath::Max(0.f,DispatchTravel-Delta*(WorkComplete(3028)?180.f:90.f));
         ComplexSites[Underworks::Dispatch]->SetActorLocation(SeaOrigin()+FVector(1500,480,107+DispatchTravel));
         if (DispatchTravel==0) Sound("Receiver",SeaOrigin()+FVector(1500,480,107));
     }
