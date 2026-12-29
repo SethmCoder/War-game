@@ -146,9 +146,15 @@ bool FMissionFront::Intercept(AExpeditionGameMode& Game,AExpeditionCharacter& Pl
     if(Index==ExpeditionSector::Challenges)return false;
     if(!State.CompletedObjectives.Contains(FExpeditionDesk::Token(Id,4)) && Index==0)
     {
-    const auto* Item=Cast<AExpeditionPickup>(Target);
+        const auto* Item=Cast<AExpeditionPickup>(Target);
         const bool Other=Item && (Item->PersistentId=="HC.Bypass" || Item->PersistentId=="HC.Drain" || Item->PersistentId=="JO.12");
-        if(Other)
+        // A previous verified file from this operation gives the team a basis
+        // for a follow-up interview at the live site, even after a reload.
+        const bool FollowUp=Player.bIsCrouched &&
+            State.CompletedObjectives.Contains(FExpeditionDesk::Token(Id,5)) &&
+            (State.CompletedObjectives.Contains(FExpeditionDesk::Token(Id,6)) ||
+             (Id%100>1 && FExpeditionDesk::Solved(State.CompletedObjectives,Id-1)));
+        if(Other || FollowUp)
         {
             Game.Inquiry.Open(Player,Id,true,Target);
             return true;

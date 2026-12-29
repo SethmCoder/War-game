@@ -15,7 +15,7 @@ namespace Interaction
         {"PK.Safe","Read","Imani's note"}, {"PK.Rook","Release","Rook"},
         {"PK.Repair","Talk","Rook"}, {"PK.Ledger","Copy","Transit ledger"},
         {"PK.Report","Decode manifest with","Rook"},
-        {"PK.Tools","Recover","Union tool case"}, {"PK.Packet","Recover","Sealed dispatch"}
+        {"PK.Tools","Recover","Union tool case"}, {"PK.Packet","Recover","Sealed dispatch"}, {"PK.Meter","Recover","Clinic meter"}
     };
     constexpr Label Lookup(std::string_view Id)
     {
