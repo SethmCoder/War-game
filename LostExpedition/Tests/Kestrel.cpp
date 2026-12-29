@@ -42,6 +42,13 @@ int main()
     }
     assert(early.Next()==Count && early.Open(Cargo));
     using namespace LedgerRules;
+    static_assert(Corroborate("Night manifest","Berth log",3,true,true)==202);
+    static_assert(Corroborate("Berth log","Night manifest",2,true,true)==0);
+    static_assert(Corroborate("Transfer register","Transit ledger",2,true,true)==108);
+    static_assert(Corroborate("Transfer register","Flight plan",2,false,true)==0);
+    static_assert(Corroborate("Radio transcript","Station codes",2,true,false)==0);
+    static_assert(Corroborate("Transit ledger","Night manifest",2,true,true)==0);
+    assert(Progress{}.Open(Meter));
     assert(AtMarket(6880,-300) && !AtMarket(12000,0));
     static_assert(std::size(Campaign)==6);
     static_assert(std::size(RaidGoals)==std::size(BlackTide::Briefs));
@@ -54,12 +61,12 @@ int main()
         bool paid=false;
         for(int i=0;i<3;i++)if(CanRedeem(true,paid,true)){cash+=job.Pay;paid=true;}
     }
-    assert(cash==80);
+    assert(cash==110);
     for(auto offer:Stock){
         assert(!CanBuy(cash,offer.Cost,false,true)&&!CanBuy(cash,offer.Cost,true,false));
         assert(CanBuy(cash,offer.Cost,true,true));
         cash-=offer.Cost;
     }
-    assert(cash==10 && !CanBuy(cash,15,true,true));
+    assert(cash==40 && !CanBuy(cash,41,true,true));
     for(int code=0;code<100;code++)assert(Decode(code/10,code%10)==(code==46));
 }

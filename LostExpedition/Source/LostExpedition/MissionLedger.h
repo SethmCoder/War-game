@@ -1,5 +1,6 @@
 #pragma once
 #include "KestrelRules.h"
+#include <string_view>
 namespace LedgerRules
 {
 struct Brief { const char *Name,*Goal,*Lead; };
@@ -32,10 +33,22 @@ inline constexpr const char* JointGoals[]={
  "Establish who originally controlled the harbor","Secure the ferry landing","Regain access to the exchange",
  "Confront the Signal with independent records","Decide the fate of the exchange","Deliver the final account",
  "Disable the primary machinery","Protect the clinic convoy","Settle the watch dispute","Restore the aircraft"};
+// A field conclusion is usable only with both original, examined records.
+constexpr int Corroborate(std::string_view a,std::string_view b,int rank,bool studied,bool annotated)
+{
+    if(!studied || !annotated)return 0;
+    auto pair=[&](std::string_view x,std::string_view y){return (a==x && b==y)||(a==y && b==x);};
+    if(rank==2 && pair("Transit ledger","Transfer register"))return 108;
+    if(rank==2 && pair("Transfer register","Flight plan"))return 109;
+    if(rank==3 && pair("Night manifest","Berth log"))return 202;
+    if(rank==2 && pair("Radio transcript","Station codes"))return 111;
+    return 0;
+}
 struct Contract { const char *Pickup,*Paid,*Name,*Lead; int Pay; };
 inline constexpr Contract Jobs[]={
  {"PK.Tools","Job.Tools","Return the missing tool case","The repair crew last worked along the market promenade.",35},
- {"PK.Packet","Job.Packet","Recover the sealed dispatch","The last runner followed the waterfront beyond the shipment.",45}
+ {"PK.Packet","Job.Packet","Recover the sealed dispatch","The last runner followed the waterfront beyond the shipment.",45},
+ {"PK.Meter","Job.Meter","Recover the clinic meter","A medic lost the meter on the southern approach to the depot.",30}
 };
 struct Offer { const char* Item; int Cost; };
 inline constexpr Offer Stock[]={{"Water and rations",10},{"Field dressing",15},{"Headlamp",25},{"Machete",20}};

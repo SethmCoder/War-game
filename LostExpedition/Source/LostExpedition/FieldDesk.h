@@ -14,6 +14,7 @@ struct FExpeditionDesk
     void Open(AExpeditionCharacter& Player,int Id,bool Other,AActor* Site);
     void Choose(AExpeditionGameMode& Game,AExpeditionCharacter& Player,int Digit);
     bool Secondary(AExpeditionCharacter& Player,AActor* Site);
+    static bool ApplyFinding(AExpeditionGameMode& Game,int Id);
     void Restore(const TArray<FName>& Done);
     float Sight(const TArray<FName>& Done,int Part,bool Low,float Now) const;
 };
