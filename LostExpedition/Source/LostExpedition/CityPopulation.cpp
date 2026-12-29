@@ -331,7 +331,10 @@ void AExpeditionGameMode::RefreshCity()
         const bool Duty=Aegis::OnWatch(T,D,Alert) ||
             (T.Mission==11 && Relief.NeedSecurity() && D==Aegis::Residential && !T.Has("Homes"));
         auto* Guard=Watch[j].Get();
-        const bool Absent=!Duty || S->CompletedObjectives.Contains(Key);
+        const bool Diverted=(D==Aegis::Industry && (WorkComplete(2007)||WorkComplete(2008))) ||
+            (D==Aegis::Military && WorkComplete(2016)) || (D==Aegis::Cargo && WorkComplete(2024)) ||
+            (D==Aegis::Residential && WorkComplete(2019));
+        const bool Absent=Diverted || !Duty || S->CompletedObjectives.Contains(Key);
         if (Guard->Id!=Key || Guard->IsHidden()!=Absent)
             Guard->Deploy(Key,SeaOrigin()+Deck(D)+FVector(-250,0,90),j==Aegis::Aviation ? 0.f : 1100.f,T.Mission==11 ? 1.5f : T.World.Resupply() ? .84f : 1.15f,Absent);
         Beacons[j]->SetActorHiddenInGame(!T.World.Running(D));

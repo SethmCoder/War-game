@@ -19,3 +19,14 @@ The Hidden Complex follows the Aegis departure. See HIDDEN_COMPLEX.md for missio
 
 Field investigations
 Interact at mission sites to examine records. Choose with 1-3 or leave with 0. Examine related field intel. Crouch and interact at a related source or follow up at the original site when supported by earlier testimony. T shows recovered accounts. Compare examined records on the board and file a classification with a note. Side quests pay at the market. Compare with 5. Press 4 twice and interact again for optional combat waves. Crouch and interact at the original site to disengage. Story prerequisites still apply.
+
+Field packets
+Use T and Major Missions or Side Quests. Track a locally available assignment.
+Inspect the physical packets near the named landmarks with E. Evidence can be
+recovered in either order. Reopen the tablet for the finding or sign the receipt
+near the named return desk. Tracking something else preserves recovered records.
+Most new side jobs are client dispatches. Ward handles the paperwork in the field,
+not every trade or vehicle activity described in the client's request.
+Glass launch: after verifying The Dredger's Wake, crouch to travel directly to
+Blackwater or stand for Graycap. The transfer register is required either way.
+Developer source only. Windows UE 5.5 compilation and gameplay testing pending.
