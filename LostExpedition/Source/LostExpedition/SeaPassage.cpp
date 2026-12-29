@@ -116,7 +116,10 @@ void AExpeditionGameMode::RefreshSea()
         for (int i=0;i<Watch.Num();++i)
         {
             const FName Key(*FString::Printf(TEXT("Island.Watch.%d.%d"),int(BuiltZone),i));
-            const bool Away=Route.Released || Done.Contains(Key) || (BuiltZone==SeaRoute::Graycap && Route.Diverted && i==1);
+            const bool Reassigned=(BuiltZone==SeaRoute::Glass && Done.Contains("Evidence.107.2")) ||
+                (BuiltZone==SeaRoute::Graycap && Done.Contains("Evidence.108.2")) ||
+                (BuiltZone==SeaRoute::Blackwater && Done.Contains("Evidence.109.2"));
+            const bool Away=Reassigned || Route.Released || Done.Contains(Key) || (BuiltZone==SeaRoute::Graycap && Route.Diverted && i==1);
             Watch[i]->Deploy(Key,SeaOrigin()+FVector(i ? 5510 : 2170,-4400,90),1160,i ? .72f : .95f,Away);
         }
     }

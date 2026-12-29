@@ -173,6 +173,11 @@ void AArchiveGuard::Pose(float Delta,float Speed,bool Raised)
 
 bool AArchiveGuard::Observe(AExpeditionCharacter* Player,float Delta,float Range,bool& Heard)
 {
+    if(const auto* Game=GetWorld()->GetAuthGameMode<AExpeditionGameMode>())
+    {
+        const auto* State=GetGameInstance<UExpeditionGameInstance>();
+        Range*=Game->Inquiry.Sight(State->CompletedObjectives,State->CampaignPart(),Player->bIsCrouched,GetWorld()->GetTimeSeconds());
+    }
     const FVector Eye = GetActorLocation()+FVector(0,0,50);
     const FVector Target = Player->GetActorLocation()+FVector(0,0,22);
     const FVector Offset = Target-Eye;

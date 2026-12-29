@@ -70,6 +70,8 @@ public:
     UPROPERTY(Transient) TObjectPtr<class UFieldReader> Reader;
     void Fullscreen();
     void ShowPanel(FName Name);
+    void EvidenceKey(int Key);
+    template<int Digit> void EvidenceDigit(){EvidenceKey(Digit);}
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="UI") TSubclassOf<UUserWidget> PauseWidgetClass;
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="UI") TSubclassOf<UUserWidget> InventoryWidgetClass;
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="UI") TSubclassOf<UUserWidget> MapWidgetClass;
